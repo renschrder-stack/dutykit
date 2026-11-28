@@ -57,3 +57,13 @@ dazwischen darunter fallen.
 Fear&Greed <= 20, Gesamtmarkt 24h <= -5 %, negative Meldungen ab Relevanz 4. Erst wenn alles ruhig ist,
 wird freigegeben; sonst Wiederholung alle 30 min, nach 6 Fehlversuchen Pause bis zum nächsten Tag und dann
 eine neue Prüfrunde (kein automatisches Freigeben). Fehlende oder veraltete Daten = keine Freigabe.
+
+# Teil 3: Backtest (Regeln an alten Kursen prüfen)
+    python -m backtest.daten         # 15-Minuten-Kurse BTC/ETH/SOL seit 2020 laden (einmalig ca. 10 min)
+    python -m backtest.run           # Bericht: Regeln gegen "USDC liegen lassen" und "ETH halten"
+    python tests/test_backtest.py    # Tests
+Rechnet mit Gebühr, Kursrutsch und 6 % Zins auf ruhendes USDC. Signal aus dem Schlusskurs, Handel erst
+zur nächsten Eröffnung (kein Blick in die Zukunft). Teil 3 des Berichts wählt die Einstellung jedes Jahr
+nur aus den Jahren davor - das ist die ehrlichste Zahl. Nachrichten und Termine lassen sich nicht
+rücktesten. Kurse stammen von Binance gegen USDT (praktisch gleich USDC); liegen in `daten/historie/`
+und sind nicht in Git.
