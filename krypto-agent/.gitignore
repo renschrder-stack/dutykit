@@ -1,4 +1,5 @@
 daten/wissen.db*
+daten/historie/
 __pycache__/
 UEBERGABE.md
 .env
