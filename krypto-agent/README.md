@@ -23,3 +23,20 @@ Nur Python-Standardbibliothek (3.10+), keine Installation, keine API-Keys.
 
 Die Bewertung (Relevanz 1-5, Richtung) ist regelbasiert (`bewertung.py`) und nur eine
 grobe Einschätzung. Gerüchte tragen Konfidenz "niedrig"/"mittel", offizielle Quellen "hoch".
+
+# Teil 2: Trade-Bot (nur Simulation)
+    python -m handel.bot --einmal            # ein Schritt
+    python -m handel.bot                     # läuft dauerhaft, alle 5 Minuten
+    python -m handel.bot --modus validieren  # zusätzlich Orders bei Kraken nur PRÜFEN lassen
+    python tests/test_handel.py              # Tests
+Virtuelles Konto mit 20 EUR, Spot, ohne Hebel. Echtes Handeln ist noch nicht eingebaut.
+Der Sammler muss parallel laufen (`python -m sammler.run`). Die Strategie braucht ca. 4 h Aufwärmzeit.
+
+Schutzschichten (alle in `handel/config.py` einstellbar): Stop-Loss 3 %, Take-Profit 6 %, max. 30 %
+pro Position, Tageslimit -10 %, Not-Aus bei 12 EUR, max. 6 Trades/Tag, Risikofenster (Termine/Hacks/Störung).
+
+**Regel "Prüfrunde nach Verlust"** (`handel/pruefung.py`): Nach einem Verlust sind Neueinstiege gesperrt
+(15 min, bei Verlust in Folge 60 min). Danach ruft der Bot den Sammler sofort auf und prüft: Risikofenster,
+Fear&Greed <= 20, Gesamtmarkt 24h <= -5 %, negative Meldungen ab Relevanz 4. Erst wenn alles ruhig ist,
+wird freigegeben; sonst Wiederholung alle 30 min, nach 6 Fehlversuchen Pause bis zum nächsten Tag.
+Sammler nicht erreichbar = keine Freigabe.

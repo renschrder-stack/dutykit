@@ -1,0 +1,163 @@
+"""Trade-Bot. Start:
+    python -m handel.bot --einmal            # ein Schritt (Simulation)
+    python -m handel.bot                     # Endlosschleife alle 5 Minuten (Simulation)
+    python -m handel.bot --modus validieren  # Simulation + Orders bei Kraken nur prüfen lassen
+Echtes Handeln ist absichtlich noch NICHT eingebaut (erst nach der Simulationsphase).
+"""
+import argparse
+import time
+
+from sammler import db, wissen
+from sammler.run import durchlauf as sammler_durchlauf
+
+from . import kraken, konto
+from .config import Config
+from .pruefung import pruefrunde
+from .strategie import signal_kaufen
+
+
+def _log(msg, jetzt):
+    print(f"[{time.strftime('%H:%M:%S', time.gmtime(jetzt))}] {msg}")
+
+
+def _verlust_registrieren(con, cfg, jetzt):
+    serie = konto.get(con, "verlustserie", 0) + 1
+    konto.setze(con, "verlustserie", serie)
+    warte = cfg.abkuehlung_s if serie == 1 else cfg.abkuehlung_serie_s
+    konto.setze(con, "pruefung_offen", 1)
+    konto.setze(con, "pruefung_naechste", jetzt + warte)
+    konto.setze(con, "pruefung_fehl", 0)
+    _log(f"Verlust -> Neueinstiege gesperrt, Prüfrunde in {warte // 60} min (Verlustserie {int(serie)})", jetzt)
+
+
+def _verkaufen(con, cfg, name, preis, grund, jetzt, privat=None):
+    if privat:
+        _validieren(privat, cfg, name, "sell", konto.positionen(con)[name]["menge"])
+    pnl = konto.verkaufen(con, cfg, name, preis, grund, jetzt)
+    _log(f"VERKAUF {name} @ {preis:.2f} ({grund}) Ergebnis {pnl:+.2f} EUR", jetzt)
+    if pnl < 0:
+        _verlust_registrieren(con, cfg, jetzt)
+    else:
+        konto.setze(con, "verlustserie", 0)
+    return pnl
+
+
+def _validieren(privat, cfg, name, seite, menge, stop=None):
+    try:
+        privat.order(cfg.paare[name], seite, menge, stop, nur_pruefen=True)
+        print(f"   Kraken-Prüfung ok ({seite} {name})")
+    except Exception as e:
+        print(f"   Kraken-Prüfung FEHLER ({seite} {name}): {e}")
+
+
+def schritt(con, cfg, preise, jetzt, sammler_lauf=sammler_durchlauf, privat=None):
+    """Ein Entscheidungsschritt. `preise`: {name: kurs}."""
+    for name, preis in preise.items():                       # Verlauf für die Strategie
+        con.execute("INSERT INTO messwerte (name,wert,zeit,quelle) VALUES (?,?,?,?)",
+                    (name, preis, jetzt, "bot"))
+    con.commit()
+    eq = konto.equity(con, preise)
+
+    # --- Tageswechsel ---
+    tag = jetzt // 86400
+    if konto.get(con, "tag") != tag:
+        konto.setze(con, "tag", tag)
+        konto.setze(con, "tagesstart_equity", eq)
+
+    # --- Not-Aus ---
+    if konto.get(con, "not_aus", 0) == 1:
+        return "not_aus"
+    if eq <= cfg.not_aus_eur:
+        for name in list(konto.positionen(con)):
+            _verkaufen(con, cfg, name, preise[name], "not-aus", jetzt, privat)
+        konto.setze(con, "not_aus", 1)
+        _log(f"NOT-AUS: Kapital {eq:.2f} EUR <= {cfg.not_aus_eur}. Bot gestoppt.", jetzt)
+        return "not_aus"
+
+    # --- Offene Positionen: Stop-Loss / Take-Profit ---
+    for name, p in konto.positionen(con).items():
+        kurs = preise[name]
+        if kurs <= p["stop"]:
+            _verkaufen(con, cfg, name, kurs, "stop-loss", jetzt, privat)
+        elif kurs >= p["ziel"]:
+            _verkaufen(con, cfg, name, kurs, "take-profit", jetzt, privat)
+
+    # --- Prüfrunde nach Verlust (Kontakt zum Sammler) ---
+    if konto.get(con, "pruefung_offen", 0) == 1 and jetzt >= konto.get(con, "pruefung_naechste", 0):
+        frei, gruende = pruefrunde(con, cfg, sammler_lauf)
+        if frei:
+            konto.setze(con, "pruefung_offen", 0)
+            _log("Prüfrunde bestanden -> Neueinstiege wieder erlaubt", jetzt)
+        else:
+            fehl = konto.get(con, "pruefung_fehl", 0) + 1
+            konto.setze(con, "pruefung_fehl", fehl)
+            _log(f"Prüfrunde NICHT bestanden ({int(fehl)}/{cfg.pruefung_max_fehlschlaege}): "
+                 + "; ".join(gruende), jetzt)
+            if fehl >= cfg.pruefung_max_fehlschlaege:
+                konto.setze(con, "pause_bis", (jetzt // 86400 + 1) * 86400)
+                konto.setze(con, "pruefung_offen", 0)
+                _log("Zu oft durchgefallen -> Pause bis morgen (UTC)", jetzt)
+            else:
+                konto.setze(con, "pruefung_naechste", jetzt + cfg.pruefung_wiederholung_s)
+
+    # --- Darf neu eingestiegen werden? ---
+    eq = konto.equity(con, preise)
+    start = konto.get(con, "tagesstart_equity", eq)
+    if konto.get(con, "pruefung_offen", 0) == 1:
+        return "gesperrt: Prüfrunde offen"
+    if jetzt < konto.get(con, "pause_bis", 0):
+        return "gesperrt: Pause bis morgen"
+    if start > 0 and (eq - start) / start <= -cfg.tageslimit:
+        return "gesperrt: Tageslimit erreicht"
+    if konto.trades_heute(con, jetzt) >= cfg.max_trades_pro_tag:
+        return "gesperrt: Trade-Limit des Tages"
+    sperre, grund = wissen.risikofenster(con)
+    if sperre:
+        return f"gesperrt: {grund}"
+    if len(konto.positionen(con)) >= cfg.max_offene_positionen:
+        return "voll"
+
+    # --- Signal ---
+    for name, preis in preise.items():
+        if name in konto.positionen(con):
+            continue
+        if signal_kaufen(con, cfg, name, preis, jetzt):
+            eur = min(eq * cfg.max_position_anteil, konto.get(con, "cash"))
+            if eur < 5.0:
+                return "zu wenig Geld"
+            menge = (eur / (1 + cfg.gebuehr)) / preis
+            if privat:
+                _validieren(privat, cfg, name, "buy", menge, preis * (1 - cfg.stop_loss))
+            konto.kaufen(con, cfg, name, preis, eur, jetzt)
+            _log(f"KAUF {name} @ {preis:.2f} für {eur:.2f} EUR (Stop {preis*(1-cfg.stop_loss):.2f})", jetzt)
+            return "gekauft"
+    return "kein Signal"
+
+
+def main():
+    p = argparse.ArgumentParser()
+    p.add_argument("--einmal", action="store_true")
+    p.add_argument("--minuten", type=int, default=5)
+    p.add_argument("--modus", choices=["simuliert", "validieren"], default="simuliert")
+    a = p.parse_args()
+    cfg = Config()
+    con = db.verbinden()
+    konto.init(con, cfg)
+    privat = kraken.Privat() if a.modus == "validieren" else None
+    while True:
+        jetzt = int(time.time())
+        try:
+            roh = kraken.ticker(list(cfg.paare.values()))
+            preise = {n: roh[k] for n, k in cfg.paare.items()}
+            ergebnis = schritt(con, cfg, preise, jetzt, privat=privat)
+            eq = konto.equity(con, preise)
+            _log(f"Kapital {eq:.2f} EUR | {ergebnis}", jetzt)
+        except Exception as e:
+            _log(f"Fehler im Schritt (nichts getan): {e}", jetzt)
+        if a.einmal:
+            break
+        time.sleep(a.minuten * 60)
+
+
+if __name__ == "__main__":
+    main()
