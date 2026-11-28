@@ -4,10 +4,11 @@ from ..http import json_holen
 
 FNG = "https://api.alternative.me/fng/?limit=1"
 GECKO_GLOBAL = "https://api.coingecko.com/api/v3/global"
-KRAKEN_TICKER = "https://api.kraken.com/0/public/Ticker?pair=XBTEUR,ETHEUR,SOLEUR"
+KRAKEN_TICKER = "https://api.kraken.com/0/public/Ticker?pair=XBTUSDC,ETHUSDC,SOLUSDC,USDCEUR"
 KRAKEN_STATUS = "https://status.kraken.com/api/v2/summary.json"
 
-KRAKEN_NAMEN = {"XXBTZEUR": "btc_eur", "XETHZEUR": "eth_eur", "SOLEUR": "sol_eur"}
+# Der Käufer handelt nur gegen USDC. usdc_eur ist nur zur Info (Umrechnung in Euro).
+KRAKEN_NAMEN = {"XBTUSDC": "btc_usdc", "ETHUSDC": "eth_usdc", "SOLUSDC": "sol_usdc", "USDCEUR": "usdc_eur"}
 
 
 def fear_greed(con, lader=json_holen):

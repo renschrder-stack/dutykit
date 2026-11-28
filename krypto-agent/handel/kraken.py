@@ -52,7 +52,7 @@ def ticker(paare):
 
 
 class Privat:
-    """Zugriff mit API-Key (nur für Modus 'validieren')."""
+    """Zugriff mit API-Key: Bestand lesen und Orders prüfen lassen."""
 
     def __init__(self, key=None, secret=None):
         env_laden()
@@ -75,13 +75,18 @@ class Privat:
     def guthaben(self):
         return self._post("/0/private/Balance", {})
 
-    def order(self, paar, seite, menge, stop_loss_preis=None, nur_pruefen=True):
-        """Market-Order. Mit nur_pruefen=True prüft Kraken sie nur und führt sie NICHT aus."""
+    def order_pruefen(self, paar, seite, menge, stop_loss_preis=None):
+        """Lässt Kraken eine Market-Order NUR PRÜFEN (validate=true). Führt nie etwas aus.
+        Eine Funktion für echte Orders gibt es absichtlich noch nicht."""
         d = {"pair": paar, "type": seite, "ordertype": "market",
-             "volume": f"{menge:.8f}"}
+             "volume": f"{menge:.8f}", "validate": "true"}
         if stop_loss_preis:
             d["close[ordertype]"] = "stop-loss"
             d["close[price]"] = f"{stop_loss_preis:.2f}"
-        if nur_pruefen:
-            d["validate"] = "true"
         return self._post("/0/private/AddOrder", d)
+
+
+if __name__ == "__main__":          # python -m handel.kraken  -> Key testen, Bestand zeigen
+    for name, menge in sorted(Privat().guthaben().items()):
+        if float(menge) > 0:
+            print(f"{name:10s} {float(menge):.8f}")

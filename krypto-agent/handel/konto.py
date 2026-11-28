@@ -15,7 +15,7 @@ CREATE TABLE IF NOT EXISTS trades (
 def init(con, cfg):
     con.executescript(SCHEMA)
     if get(con, "cash") is None:
-        setze(con, "cash", cfg.startkapital_eur)
+        setze(con, "cash", cfg.startkapital)
 
 
 def get(con, k, standard=None):
@@ -40,9 +40,9 @@ def equity(con, preise):
     return summe
 
 
-def kaufen(con, cfg, name, preis, eur, jetzt):
-    """Kauft für `eur` (inkl. Gebühr). Gibt die Menge zurück."""
-    menge = (eur / (1 + cfg.gebuehr)) / preis
+def kaufen(con, cfg, name, preis, betrag, jetzt):
+    """Kauft für `betrag` USDC (inkl. Gebühr). Gibt die Menge zurück."""
+    menge = (betrag / (1 + cfg.gebuehr)) / preis
     kosten = menge * preis * (1 + cfg.gebuehr)
     setze(con, "cash", get(con, "cash") - kosten)
     con.execute("INSERT OR REPLACE INTO positionen VALUES (?,?,?,?,?,?,?)",

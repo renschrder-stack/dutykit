@@ -6,11 +6,12 @@ LOCKDATEI = Path(__file__).resolve().parent.parent / "daten" / "TOT.lock"
 
 @dataclass
 class Config:
-    startkapital_eur: float = 700.0        # Wert des vom Bot verwalteten Vermögens
+    # Der Käufer arbeitet NUR mit USDC. Alle Beträge und Grenzen sind in USDC.
+    startkapital: float = 430.0            # USDC-Budget des Käufers
     gebuehr: float = 0.004                 # 0,4 % pro Order (Kraken Taker, vorsichtig)
     # Coins: Name in der Datenbank -> Kraken-Paar
     paare: dict = field(default_factory=lambda: {
-        "btc_eur": "XBTEUR", "eth_eur": "ETHEUR", "sol_eur": "SOLEUR"})
+        "btc_usdc": "XBTUSDC", "eth_usdc": "ETHUSDC", "sol_usdc": "SOLUSDC"})
     # Direkte Kraken-Tauschpaare (1 Gebühr statt 2). Standard leer = vorsichtig mit 2 Gebühren.
     direkte_tausch_paare: frozenset = frozenset()
     # Positionsgröße und Ausstieg
@@ -19,8 +20,9 @@ class Config:
     take_profit: float = 0.06              # +6 % -> verkaufen
     max_offene_positionen: int = 2
     # Schutzschichten
-    todesgrenze_eur: float = 600.0         # HARTE GRENZE: erreicht -> alles zu EUR, Bot stirbt endgültig
-    vorwarnung_eur: float = 640.0          # darunter: keine neuen Käufe mehr
+    todes_verlust: float = 0.25            # HARTE GRENZE: 25 % des Budgets weg -> alles zu USDC, Bot stirbt
+    vorwarn_verlust: float = 0.15          # 15 % weg: keine neuen Käufe mehr
+    daten_max_alter_s: int = 3600          # Beobachter-Daten älter als 1 h = keine Käufe, keine Freigabe
     lockdatei: object = LOCKDATEI          # existiert sie, startet der Bot nicht mehr
     tageslimit: float = 0.05               # -5 % am Tag -> Pause bis morgen
     max_trades_pro_tag: int = 6
@@ -38,3 +40,11 @@ class Config:
     kurz_s: int = 3600
     lang_s: int = 4 * 3600
     trend_schwelle: float = 0.002          # +0,2 %
+
+    @property
+    def todesgrenze(self):
+        return self.startkapital * (1 - self.todes_verlust)
+
+    @property
+    def vorwarnung(self):
+        return self.startkapital * (1 - self.vorwarn_verlust)

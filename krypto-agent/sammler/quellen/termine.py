@@ -18,11 +18,13 @@ ARTEN = {
 
 def sammeln(con, datei=None):
     daten = json.loads(Path(datei or DATEI).read_text(encoding="utf-8"))
-    neu = 0
+    neu, zukunft = 0, 0
+    jetzt = datetime.now(timezone.utc)
     for art, (titel, std, minute, url) in ARTEN.items():
         for tag in daten.get(art, []):
             d = datetime.strptime(tag, "%Y-%m-%d").replace(
                 hour=std, minute=minute, tzinfo=timezone.utc)
+            zukunft += d > jetzt
             if db.ereignis_speichern(
                 con, schluessel=f"termin:{art}:{tag}", quelle="termine.json",
                 kategorie="termin", titel=titel, url=url,
@@ -30,4 +32,6 @@ def sammeln(con, datei=None):
                 konfidenz="hoch",
                 text="Marktbewegende Zentralbank-Entscheidung. Rund um den Termin sind starke Schwankungen üblich."):
                 neu += 1
+    if not zukunft:
+        print("[termine] WARNUNG: kein künftiger Termin in termine.json - bitte nachtragen!")
     return neu

@@ -38,15 +38,17 @@ def verbinden(pfad=None):
     pfad = Path(pfad) if pfad else DB_STANDARD
     if str(pfad) != ":memory:":
         pfad.parent.mkdir(parents=True, exist_ok=True)
-    con = sqlite3.connect(str(pfad))
+    con = sqlite3.connect(str(pfad), timeout=30)
     con.row_factory = sqlite3.Row
+    if str(pfad) != ":memory:":
+        con.execute("PRAGMA journal_mode=WAL")   # Beobachter und Käufer schreiben gleichzeitig
     con.executescript(SCHEMA)
     return con
 
 
 def ereignis_speichern(con, *, schluessel, quelle, kategorie, titel, text="",
                        url="", ereignis_zeit=None, relevanz=1,
-                       richtung="unklar", konfidenz="mittel"):
+                       richtung="unklar", konfidenz="mittel", erfasst_zeit=None):
     """Gibt True zurück, wenn neu angelegt (False = gab es schon)."""
     cur = con.execute(
         """INSERT OR IGNORE INTO ereignisse
@@ -54,15 +56,15 @@ def ereignis_speichern(con, *, schluessel, quelle, kategorie, titel, text="",
             erfasst_zeit, relevanz, richtung, konfidenz)
            VALUES (?,?,?,?,?,?,?,?,?,?,?)""",
         (schluessel, quelle, kategorie, titel, text[:2000], url, ereignis_zeit,
-         int(time.time()), relevanz, richtung, konfidenz),
+         int(erfasst_zeit or time.time()), relevanz, richtung, konfidenz),
     )
     con.commit()
     return cur.rowcount == 1
 
 
-def messwert_speichern(con, name, wert, quelle):
+def messwert_speichern(con, name, wert, quelle, zeit=None):
     con.execute(
         "INSERT INTO messwerte (name, wert, zeit, quelle) VALUES (?,?,?,?)",
-        (name, float(wert), int(time.time()), quelle),
+        (name, float(wert), int(zeit or time.time()), quelle),
     )
     con.commit()

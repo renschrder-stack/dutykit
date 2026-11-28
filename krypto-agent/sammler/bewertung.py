@@ -1,21 +1,25 @@
 """Regelbasierte Bewertung von Meldungen (Relevanz 1-5, Richtung).
 
-Bewusst einfach und ohne API-Key. Später kann hier Claude eingehängt werden.
+Bewusst einfach und ohne API-Key. Ganze Wörter (mit Endungen), damit
+"hacked" trifft, "bank" aber nicht als "ban" zählt.
 """
 import re
 
 # (Muster, Relevanz) - der höchste Treffer gewinnt
 RELEVANZ_REGELN = [
-    (r"\b(hack|exploit|drained|stolen|rug ?pull|insolven|bankrupt|withdrawals? (paused|halted|suspended))\b", 5),
-    (r"\b(fomc|federal reserve|fed (cuts?|hikes?|holds?)|rate (cut|hike|decision)|interest rate|zinsentscheid)\b", 5),
-    (r"\b(sec (approv\w*|reject\w*|sues?|charges)|etf (approv|reject|launch)\w*|ban(s|ned)? crypto)\b", 5),
-    (r"\b(cpi|inflation|nonfarm|payrolls?|unemployment|gdp|powell|lagarde|ecb)\b", 4),
-    (r"\b(regulat|mica|bafin|esma|lawsuit|settlement|delist|listing|unlock|hard fork|upgrade)\b", 3),
-    (r"\b(bitcoin|btc|ethereum|eth|solana|sol|stablecoin|tether|usdc)\b", 2),
+    (r"\b(hack\w*|exploit\w*|drained|stolen|rug ?pull\w*|insolven\w*|bankrupt\w*|withdrawals? (paused|halted|suspended))\b", 5),
+    (r"\b(fomc|fed (cuts?|hikes?|holds?|raises?|lowers?)|rate (cut|hike|decision)s?|zinsentscheid\w*)\b", 5),
+    (r"\b(sec (approv\w*|reject\w*|sues?|charges)|etf (approv|reject|launch)\w*|bans? crypto|banned crypto)\b", 5),
+    (r"\b(cpi|inflation|nonfarm|payrolls?|unemployment|gdp|powell|lagarde|ecb|interest rates?)\b", 4),
+    (r"\b(regulat\w*|mica|bafin|esma|lawsuit\w*|settlement|delist\w*|listing|unlock\w*|hard fork|upgrade\w*)\b", 3),
+    (r"\b(bitcoin|btc|ethereum|eth|solana|sol|stablecoin\w*|tether|usdc)\b", 2),
 ]
 
-NEGATIV = r"\b(hack|exploit|crash|plunge|ban|sues?|lawsuit|insolven|bankrupt|delist|drop|falls?|sell-?off|hike|reject)"
-POSITIV = r"\b(approv|surge|rall(y|ies)|record|adopt|cuts?|launch|inflows?|all-time high)"
+NEGATIV = (r"\b(hack\w*|exploit\w*|drained|stolen|crash\w*|plung\w*|bans?|banned|sues?|sued|lawsuit\w*|"
+           r"insolven\w*|bankrupt\w*|delist\w*|drops?|dropped|falls?|fell|sell-?off|rate hikes?|hikes? rates|"
+           r"reject\w*|loss(es)?|paused|halted|suspended)\b")
+POSITIV = (r"\b(approv\w*|surg\w*|rall(y|ies|ied)|record highs?|all-time highs?|adopt\w*|"
+           r"rate cuts?|cuts? rates|launch\w*|inflows?)\b")
 
 
 def bewerten(titel, text=""):
