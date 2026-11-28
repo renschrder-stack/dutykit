@@ -7,6 +7,20 @@ import os
 import time
 import urllib.parse
 import urllib.request
+from pathlib import Path
+
+ENV_DATEI = Path(__file__).resolve().parent.parent / ".env"
+
+
+def env_laden(datei=ENV_DATEI):
+    """Liest KEY=WERT-Zeilen aus krypto-agent/.env (nicht in Git). Gesetzte Variablen gewinnen."""
+    if not Path(datei).exists():
+        return
+    for zeile in Path(datei).read_text(encoding="utf-8-sig").splitlines():
+        if "=" in zeile and not zeile.strip().startswith("#"):
+            k, v = zeile.split("=", 1)
+            os.environ.setdefault(k.strip(), v.strip().strip('"\''))
+
 
 BASIS = "https://api.kraken.com"
 
@@ -41,6 +55,7 @@ class Privat:
     """Zugriff mit API-Key (nur für Modus 'validieren')."""
 
     def __init__(self, key=None, secret=None):
+        env_laden()
         self.key = key or os.environ.get("KRAKEN_KEY", "")
         self.secret = secret or os.environ.get("KRAKEN_SECRET", "")
         if not (self.key and self.secret):

@@ -1,3 +1,5 @@
 daten/wissen.db
 __pycache__/
 UEBERGABE.md
+.env
+daten/TOT.lock
