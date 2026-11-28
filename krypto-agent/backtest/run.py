@@ -100,8 +100,10 @@ def bericht():
         ("Momentum BTC/ETH/SOL, 100 Tage", sim.momentum(kt, ["btc", "eth", "sol"], 100)),
     ]:
         _zeile(name, sim.simulieren(zt, kt, ziele, von, **S), cfg, **M)
-    z15, k15 = sim.ausrichten(roh)
-    _zeile("JETZIGE BOT-REGEL (1 h über 4 h)", sim.aktuelle_regel(z15, k15, cfg, _index(z15, AB)), cfg, **M)
+    coins = [n.split("_")[0] for n in cfg.paare]
+    _zeile(f"REGEL DES KÄUFERS ({'+'.join(coins)}, {cfg.trend_tage} T, {cfg.coin_anteil*100:.0f} %)",
+           sim.simulieren(zt, kt, sim.regime(kt, coins, cfg.trend_tage, cfg.band, cfg.coin_anteil), von, **S),
+           cfg, **M)
 
     # --- 2. Wie stark hängt das Ergebnis von den Einstellungen ab? ---
     enden = [(sim.kennzahlen(sim.simulieren(zt, kt, z, von, **S)["kurve"])["ende"], n) for n, z in _raster(kt)]

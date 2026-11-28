@@ -30,6 +30,14 @@ def kuerzlich(con, stunden=6, min_relevanz=3, jetzt=None):
         (jetzt - stunden * 3600, jetzt + 3600, min_relevanz)).fetchall()
 
 
+def tagesschluss(con, name, anzahl, jetzt=None):
+    """Die letzten `anzahl` abgeschlossenen Tage als [(tag, schlusskurs)], älteste zuerst."""
+    jetzt = int(jetzt or time.time())
+    r = con.execute("SELECT tag, schluss FROM tageskurse WHERE name=? AND tag<? ORDER BY tag DESC LIMIT ?",
+                    (name, jetzt - jetzt % 86400, anzahl)).fetchall()
+    return [(x["tag"], x["schluss"]) for x in reversed(r)]
+
+
 def letzter_wert(con, name, max_alter_s=None, jetzt=None):
     """Aktuellster Messwert. Mit `max_alter_s`: None, wenn der Wert älter ist."""
     jetzt = int(jetzt or time.time())

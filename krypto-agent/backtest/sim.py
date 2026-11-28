@@ -3,6 +3,8 @@
 Alles in USDC. Kein Blick in die Zukunft: Ein Signal entsteht aus dem Schlusskurs
 einer Kerze, gehandelt wird erst zum Eröffnungskurs der nächsten.
 """
+from handel import strategie
+
 JAHR = 365 * 86400
 
 
@@ -74,12 +76,7 @@ def regime(k, coins, tage, band=0.0, anteil=1.0):
     for i in range(n):
         z = {}
         for c in coins:
-            m, kurs = mittel[c][i], k[c]["c"][i]
-            if m is not None:
-                if kurs > m * (1 + band):
-                    drin[c] = True
-                elif kurs < m * (1 - band):
-                    drin[c] = False
+            drin[c] = strategie.regime(k[c]["c"][i], mittel[c][i], band, drin[c])   # dieselbe Regel wie im Käufer
             if drin[c]:
                 z[c] = anteil / len(coins)
         ziele.append(z)
@@ -139,79 +136,6 @@ def simulieren(zeiten, k, ziele, von=0, bis=None, start=430.0, gebuehr=0.004, ru
         kurve.append((zeiten[i], cash + sum(menge[c] * k[c]["c"][i] for c in k)))
         ziel = ziele[i]
     return {"kurve": kurve, "trades": trades, "kosten": kosten}
-
-
-# ---------- Die jetzige Bot-Regel (15-Minuten-Kerzen) ----------
-def aktuelle_regel(zeiten, k, cfg, von=0, bis=None, rutsch=0.0005, zins=0.06, kurz=4, lang=16):
-    """Bildet handel/bot.py nach: Mittel 1 h über Mittel 4 h (+Schwelle), Stop-Loss, Take-Profit,
-    Positionsgröße, max. Positionen, Tageslimit, Trade-Limit, Abkühlzeit nach Verlust, Vorwarnstufe,
-    Todesgrenze. NICHT nachgebildet: Nachrichten/Termine (keine alten Daten) und der Tausch."""
-    bis = len(zeiten) if bis is None else bis
-    coins = list(k)
-    m_kurz = {c: sma(k[c]["c"], kurz) for c in coins}
-    m_lang = {c: sma(k[c]["c"], lang) for c in coins}
-    kost = cfg.gebuehr + rutsch
-    cash, pos = cfg.startkapital, {}
-    trades = kosten = serie = 0
-    gesperrt_bis, tag, tagesstart, trades_heute, tot = 0, None, cfg.startkapital, 0, None
-    kurve = []
-
-    def verkaufen(c, kurs, t):
-        nonlocal cash, trades, kosten, serie, gesperrt_bis, trades_heute
-        p = pos.pop(c)
-        erloes = p["menge"] * kurs * (1 - kost)
-        cash += erloes
-        kosten += p["menge"] * kurs * kost
-        trades += 1
-        trades_heute += 1
-        if erloes < p["kosten"]:
-            serie += 1
-            gesperrt_bis = t + (cfg.abkuehlung_s if serie == 1 else cfg.abkuehlung_serie_s)
-        else:
-            serie = 0
-
-    for i in range(von, bis):
-        t = zeiten[i]
-        if i > von:
-            cash *= (1 + zins) ** ((t - zeiten[i - 1]) / JAHR)
-        if t // 86400 != tag:
-            tag, trades_heute = t // 86400, 0
-            tagesstart = cash + sum(p["menge"] * k[c]["o"][i] for c, p in pos.items())
-        for c in list(pos):                                    # Stop / Ziel innerhalb der Kerze
-            p, o, h, l = pos[c], k[c]["o"][i], k[c]["h"][i], k[c]["l"][i]
-            if l <= p["stop"]:
-                verkaufen(c, min(o, p["stop"]), t)
-            elif h >= p["ziel"]:
-                verkaufen(c, max(o, p["ziel"]), t)
-        eq = cash + sum(p["menge"] * k[c]["c"][i] for c, p in pos.items())
-        if eq <= cfg.todesgrenze:
-            for c in list(pos):
-                verkaufen(c, k[c]["c"][i], t)
-            eq, tot = cash, t
-            kurve.append((t, eq))
-            break
-        kurve.append((t, eq))
-        if (t < gesperrt_bis or eq <= cfg.vorwarnung or len(pos) >= cfg.max_offene_positionen
-                or trades_heute >= cfg.max_trades_pro_tag
-                or (eq - tagesstart) / tagesstart <= -cfg.tageslimit):
-            continue
-        for c in coins:
-            if c in pos or m_lang[c][i] is None:
-                continue
-            kurs = k[c]["c"][i]
-            if m_kurz[c][i] / m_lang[c][i] - 1 > cfg.trend_schwelle and kurs > m_kurz[c][i]:
-                betrag = min(eq * cfg.max_position_anteil, cash)
-                if betrag < 5.0:
-                    break
-                stueck = betrag / (1 + kost) / kurs
-                cash -= betrag
-                kosten += betrag - stueck * kurs
-                pos[c] = {"menge": stueck, "kosten": betrag, "stop": kurs * (1 - cfg.stop_loss),
-                          "ziel": kurs * (1 + cfg.take_profit)}
-                trades += 1
-                trades_heute += 1
-                break
-    return {"kurve": kurve, "trades": trades, "kosten": kosten, "tot": tot}
 
 
 # ---------- Kennzahlen ----------

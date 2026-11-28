@@ -75,15 +75,11 @@ class Privat:
     def guthaben(self):
         return self._post("/0/private/Balance", {})
 
-    def order_pruefen(self, paar, seite, menge, stop_loss_preis=None):
+    def order_pruefen(self, paar, seite, menge):
         """Lässt Kraken eine Market-Order NUR PRÜFEN (validate=true). Führt nie etwas aus.
         Eine Funktion für echte Orders gibt es absichtlich noch nicht."""
-        d = {"pair": paar, "type": seite, "ordertype": "market",
-             "volume": f"{menge:.8f}", "validate": "true"}
-        if stop_loss_preis:
-            d["close[ordertype]"] = "stop-loss"
-            d["close[price]"] = f"{stop_loss_preis:.2f}"
-        return self._post("/0/private/AddOrder", d)
+        return self._post("/0/private/AddOrder", {"pair": paar, "type": seite, "ordertype": "market",
+                                                  "volume": f"{menge:.8f}", "validate": "true"})
 
 
 if __name__ == "__main__":          # python -m handel.kraken  -> Key testen, Bestand zeigen

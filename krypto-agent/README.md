@@ -30,16 +30,24 @@ grobe Einschätzung. Gerüchte tragen Konfidenz "niedrig"/"mittel", offizielle Q
     python -m handel.bot --modus validieren  # zusätzlich Orders bei Kraken nur PRÜFEN lassen
     python tests/test_handel.py              # Tests
 Virtuelles Konto mit **430 USDC**, Spot, ohne Hebel. Der Käufer arbeitet nur mit USDC und handelt nur
-BTC/USDC, ETH/USDC, SOL/USDC. Alle Grenzen leiten sich vom USDC-Budget ab. Echtes Handeln ist nicht eingebaut.
-Der Sammler (Beobachter) muss parallel laufen (`python -m sammler.run`). Liefert er länger als 1 h keine
-frischen Daten, kauft der Bot nicht. Die Strategie braucht ca. 4 h Aufwärmzeit.
+BTC/USDC und ETH/USDC. Alle Grenzen leiten sich vom USDC-Budget ab. Echtes Handeln ist nicht eingebaut.
+
+**Langsame Trend-Regel** (`handel/strategie.py`, dieselbe Funktion wie im Backtest): Standard ist USDC.
+Ein Coin wird nur gehalten, solange sein Tagesschlusskurs über dem Durchschnitt der letzten 100 Tage liegt
+(rein erst 2 % darüber, raus erst 2 % darunter). Entschieden wird einmal pro Tag nach dem Tagesschluss (UTC).
+Höchstens die Hälfte des Budgets steckt in Coins (je Coin ein Viertel). Es gibt keinen Stop-Loss und kein
+Take-Profit mehr: der Ausstieg ist der Trendbruch, dazu die Todesgrenze.
+
+Der Sammler (Beobachter) muss parallel laufen (`python -m sammler.run`); er liefert auch die Tageskurse.
+Fehlen frische Daten (Messwerte älter als 1 h, Tageskurs von gestern fehlt), kauft der Bot nicht.
+Verkäufe sind immer erlaubt.
 
 **Kraken-Key** (nur Leserechte, nie Auszahlen): Datei `krypto-agent/.env` mit `KRAKEN_KEY=...` und
 `KRAKEN_SECRET=...` (bei Kraken "Private key"). Die Datei ist von Git ausgeschlossen.
 Test: `python -m handel.kraken` zeigt den Bestand.
 
-Schutzschichten (alle in `handel/config.py` einstellbar): Stop-Loss 3 %, Take-Profit 6 %, max. 25 %
-pro Position, Tageslimit -5 %, max. 6 Trades/Tag, Risikofenster (Termine/Hacks/Störung/veraltete Daten),
+Schutzschichten (alle in `handel/config.py` einstellbar): max. 50 % in Coins, Tageslimit -5 %,
+max. 6 Trades/Tag, Risikofenster (Termine/Hacks/Störung/veraltete Daten), Prüfrunde nach Verlust,
 Vorwarnstufe bei -15 % (365,50 USDC, keine neuen Käufe) und **Todesgrenze bei -25 % (322,50 USDC)**.
 
 **Todesgrenze:** Erreicht das Budget die Grenze, verkauft der Bot alles zu USDC, schreibt
@@ -48,12 +56,8 @@ startet er nicht mehr. Nur du kannst ihn bewusst neu starten (Datei und DB-Eintr
 nie selbst einen Nachfolger. Grenze wird alle 5 Minuten geprüft; bei einem plötzlichen Crash kann der Kurs
 dazwischen darunter fallen.
 
-**Tausch:** Der Bot wechselt einen Coin mit schwachem Trend direkt in einen Coin mit Kaufsignal (Trend mind.
-1 %-Punkt besser), aber nur aus dem Plus heraus, damit ein Tausch nie einen Verlust realisiert. Kosten:
-2 Gebühren, oder 1 Gebühr bei Paaren in `direkte_tausch_paare` (leer, bis per Validierung bestätigt).
-
 **Regel "Prüfrunde nach Verlust"** (`handel/pruefung.py`): Nach einem Verlust sind Neueinstiege gesperrt
-(15 min, bei Verlust in Folge 60 min). Danach ruft der Bot den Sammler sofort auf und prüft: Risikofenster,
+(mindestens 15 min, bei Verlust in Folge 60 min). Danach ruft der Bot den Sammler sofort auf und prüft: Risikofenster,
 Fear&Greed <= 20, Gesamtmarkt 24h <= -5 %, negative Meldungen ab Relevanz 4. Erst wenn alles ruhig ist,
 wird freigegeben; sonst Wiederholung alle 30 min, nach 6 Fehlversuchen Pause bis zum nächsten Tag und dann
 eine neue Prüfrunde (kein automatisches Freigeben). Fehlende oder veraltete Daten = keine Freigabe.

@@ -15,7 +15,7 @@ from sammler.run import durchlauf as sammler_durchlauf
 from . import kraken, konto
 from .config import Config
 from .pruefung import pruefrunde
-from .strategie import signal_kaufen, trend
+from .strategie import mittel, regime
 
 
 def _log(msg, jetzt):
@@ -38,22 +38,28 @@ def _sterben(con, cfg, preise, jetzt, eq, privat=None):
     _log(f"TODESGRENZE: {eq:.2f} USDC <= {cfg.todesgrenze:.0f} USDC. Alles verkauft. Bot ist tot.", jetzt)
 
 
-def _tausch_suchen(con, cfg, preise, jetzt):
-    """Findet (von, nach): schwacher Trend bei `von`, klares Kaufsignal bei `nach`,
-    und der Tausch passiert nur aus dem Plus heraus (kein Verlust -> keine Prüfrunde nötig)."""
-    pos = konto.positionen(con)
-    for b, pb in preise.items():
-        if b in pos or not signal_kaufen(con, cfg, b, pb, jetzt):
+def _trend_aktualisieren(con, cfg, jetzt):
+    """Einmal pro neuem Tagesschluss entscheiden, welche Coins gehalten werden sollen.
+    Gibt False zurück, wenn die Tageskurse des Beobachters fehlen oder veraltet sind."""
+    gestern = jetzt - jetzt % 86400 - 86400
+    frisch = True
+    for name in cfg.paare:
+        reihe = wissen.tagesschluss(con, name, cfg.trend_tage, jetzt)
+        if len(reihe) < cfg.trend_tage or reihe[-1][0] < gestern:
+            frisch = False
             continue
-        sb = trend(con, cfg, b, jetzt)[0]
-        for a, p in pos.items():
-            ta = trend(con, cfg, a, jetzt)
-            if ta is None or ta[0] >= 0 or sb - ta[0] < cfg.rotation_vorsprung:
-                continue
-            beine = 1 if ((a, b) in cfg.direkte_tausch_paare or (b, a) in cfg.direkte_tausch_paare) else 2
-            if konto.tausch_pnl(cfg, p, preise[a], beine) >= 0:
-                return a, b, beine
-    return None
+        if konto.get(con, "trend_tag_" + name) == reihe[-1][0]:
+            continue                                           # dieser Tag ist schon entschieden
+        schluss = [w for _, w in reihe]
+        m = mittel(schluss, cfg.trend_tage)
+        war = konto.get(con, "soll_" + name, 0) == 1
+        soll = regime(schluss[-1], m, cfg.band, war)
+        konto.setze(con, "soll_" + name, int(soll))
+        konto.setze(con, "trend_tag_" + name, reihe[-1][0])
+        if soll != war:
+            _log(f"TREND {name}: Schluss {schluss[-1]:.2f}, {cfg.trend_tage}-Tage-Mittel {m:.2f} -> "
+                 + ("halten" if soll else "raus in USDC"), jetzt)
+    return frisch
 
 
 def _verlust_registrieren(con, cfg, jetzt):
@@ -78,20 +84,16 @@ def _verkaufen(con, cfg, name, preis, grund, jetzt, privat=None):
     return pnl
 
 
-def _validieren(privat, cfg, name, seite, menge, stop=None):
+def _validieren(privat, cfg, name, seite, menge):
     try:
-        privat.order_pruefen(cfg.paare[name], seite, menge, stop)
+        privat.order_pruefen(cfg.paare[name], seite, menge)
         print(f"   Kraken-Prüfung ok ({seite} {name})")
     except Exception as e:
         print(f"   Kraken-Prüfung FEHLER ({seite} {name}): {e}")
 
 
 def schritt(con, cfg, preise, jetzt, sammler_lauf=sammler_durchlauf, privat=None):
-    """Ein Entscheidungsschritt. `preise`: {name: kurs}."""
-    for name, preis in preise.items():                       # Verlauf für die Strategie
-        con.execute("INSERT INTO messwerte (name,wert,zeit,quelle) VALUES (?,?,?,?)",
-                    (name, preis, jetzt, "bot"))
-    con.commit()
+    """Ein Entscheidungsschritt. `preise`: {name: aktueller Kurs in USDC}."""
     eq = konto.equity(con, preise)
 
     # --- Tageswechsel ---
@@ -107,13 +109,11 @@ def schritt(con, cfg, preise, jetzt, sammler_lauf=sammler_durchlauf, privat=None
         _sterben(con, cfg, preise, jetzt, eq, privat)
         return "tot"
 
-    # --- Offene Positionen: Stop-Loss / Take-Profit ---
-    for name, p in konto.positionen(con).items():
-        kurs = preise[name]
-        if kurs <= p["stop"]:
-            _verkaufen(con, cfg, name, kurs, "stop-loss", jetzt, privat)
-        elif kurs >= p["ziel"]:
-            _verkaufen(con, cfg, name, kurs, "take-profit", jetzt, privat)
+    # --- Trend-Regel: Verkäufe sind immer erlaubt ---
+    daten_frisch = _trend_aktualisieren(con, cfg, jetzt)
+    for name in list(konto.positionen(con)):
+        if konto.get(con, "soll_" + name, 0) == 0:
+            _verkaufen(con, cfg, name, preise[name], "trend", jetzt, privat)
 
     # --- Prüfrunde nach Verlust (Kontakt zum Sammler) ---
     if konto.get(con, "pruefung_offen", 0) == 1 and jetzt >= konto.get(con, "pruefung_naechste", 0):
@@ -133,13 +133,19 @@ def schritt(con, cfg, preise, jetzt, sammler_lauf=sammler_durchlauf, privat=None
             else:
                 konto.setze(con, "pruefung_naechste", jetzt + cfg.pruefung_wiederholung_s)
 
-    # --- Darf neu eingestiegen werden? ---
+    # --- Will die Regel überhaupt kaufen? ---
+    pos = konto.positionen(con)
+    wunsch = [n for n in preise if n not in pos and konto.get(con, "soll_" + n, 0) == 1]
+    if not wunsch:
+        return "hält " + "+".join(pos) if pos else "kein Trend, bleibt in USDC"
+
+    # --- Darf gekauft werden? ---
     eq = konto.equity(con, preise)
     start = konto.get(con, "tagesstart_equity", eq)
+    if not daten_frisch:
+        return "gesperrt: Tageskurse des Beobachters fehlen oder sind veraltet"
     if konto.get(con, "pruefung_offen", 0) == 1:
         return "gesperrt: Prüfrunde offen"
-    if jetzt < konto.get(con, "pause_bis", 0):
-        return "gesperrt: Pause bis morgen"
     if start > 0 and (eq - start) / start <= -cfg.tageslimit:
         return "gesperrt: Tageslimit erreicht"
     if konto.trades_heute(con, jetzt) >= cfg.max_trades_pro_tag:
@@ -150,35 +156,17 @@ def schritt(con, cfg, preise, jetzt, sammler_lauf=sammler_durchlauf, privat=None
     if sperre:
         return f"gesperrt: {grund}"
 
-    # --- Tausch: schwachen Coin direkt in einen stärkeren wechseln ---
-    tausch = _tausch_suchen(con, cfg, preise, jetzt)
-    if tausch:
-        a, b, beine = tausch
-        if privat:
-            menge_a = konto.positionen(con)[a]["menge"]
-            _validieren(privat, cfg, a, "sell", menge_a)
-            _validieren(privat, cfg, b, "buy", menge_a * preise[a] * (1 - cfg.gebuehr * beine) / preise[b])
-        pnl = konto.tauschen(con, cfg, a, b, preise[a], preise[b], jetzt, beine)
-        _log(f"TAUSCH {a} -> {b} ({beine} Gebühr(en), Ergebnis {pnl:+.2f} USDC)", jetzt)
-        return "getauscht"
-    if len(konto.positionen(con)) >= cfg.max_offene_positionen:
-        return "voll"
-
-    # --- Signal ---
-    for name, preis in preise.items():
-        if name in konto.positionen(con):
-            continue
-        if signal_kaufen(con, cfg, name, preis, jetzt):
-            betrag = min(eq * cfg.max_position_anteil, konto.get(con, "cash"))
-            if betrag < 5.0:
-                return "zu wenig Geld"
-            menge = (betrag / (1 + cfg.gebuehr)) / preis
-            if privat:
-                _validieren(privat, cfg, name, "buy", menge, preis * (1 - cfg.stop_loss))
-            konto.kaufen(con, cfg, name, preis, betrag, jetzt)
-            _log(f"KAUF {name} @ {preis:.2f} für {betrag:.2f} USDC (Stop {preis*(1-cfg.stop_loss):.2f})", jetzt)
-            return "gekauft"
-    return "kein Signal"
+    # --- Kauf: je Coin ein gleicher Teil vom erlaubten Coin-Anteil ---
+    name = wunsch[0]
+    preis = preise[name]
+    betrag = min(eq * cfg.coin_anteil / len(cfg.paare), konto.get(con, "cash"))
+    if betrag < 5.0:
+        return "zu wenig Geld"
+    if privat:
+        _validieren(privat, cfg, name, "buy", (betrag / (1 + cfg.gebuehr)) / preis)
+    konto.kaufen(con, cfg, name, preis, betrag, jetzt)
+    _log(f"KAUF {name} @ {preis:.2f} für {betrag:.2f} USDC (Trend)", jetzt)
+    return "gekauft"
 
 
 def main():

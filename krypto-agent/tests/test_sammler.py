@@ -65,6 +65,10 @@ def test_markt_und_kraken_stoerung():
     markt.kraken_preise(con, lader=lambda u: {"result": {"XBTUSDC": {"c": ["90000.0", "1"]}}})
     assert wissen.letzter_wert(con, "btc_usdc") == 90000.0
     assert wissen.letzter_wert(con, "btc_usdc", max_alter_s=600, jetzt=time.time() + 3600) is None   # zu alt
+    heute = int(time.time()) // 86400 * 86400                    # Tageskerzen: nur abgeschlossene Tage
+    kerzen = [[heute - 2 * 86400, 0, 0, 0, "100.0"], [heute - 86400, 0, 0, 0, "105.0"], [heute, 0, 0, 0, "999.0"]]
+    markt.tageskerzen(con, lader=lambda u: {"error": [], "result": {"X": kerzen, "last": 1}})
+    assert wissen.tagesschluss(con, "btc_usdc", 5) == [(heute - 2 * 86400, 100.0), (heute - 86400, 105.0)]
     con2 = db.verbinden(":memory:")                              # Beobachter stumm -> Sperre
     assert wissen.risikofenster(con2)[0] and "veraltet" in wissen.risikofenster(con2)[1]
 

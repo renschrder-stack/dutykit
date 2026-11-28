@@ -31,6 +31,13 @@ CREATE TABLE IF NOT EXISTS messwerte (
     quelle  TEXT NOT NULL
 );
 CREATE INDEX IF NOT EXISTS idx_mess ON messwerte(name, zeit);
+
+CREATE TABLE IF NOT EXISTS tageskurse (       -- abgeschlossene Tage (UTC) für die Trend-Regel
+    name    TEXT NOT NULL,                -- z. B. btc_usdc
+    tag     INTEGER NOT NULL,             -- Unix-Zeit des Tagesbeginns
+    schluss REAL NOT NULL,
+    PRIMARY KEY (name, tag)
+);
 """
 
 

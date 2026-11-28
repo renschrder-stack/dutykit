@@ -54,22 +54,6 @@ def test_regime_steigt_im_abwaertstrend_aus():
     assert sim.kennzahlen(regel["kurve"])["mdd"] < sim.kennzahlen(halten["kurve"])["mdd"]
 
 
-def test_aktuelle_regel_stop_und_todesgrenze():
-    cfg = Config()
-    # 15-min-Kerzen: Anstieg löst Kauf aus, dann Absturz -> Stop-Loss mit Verlust
-    kurse = [100.0] * 16 + [100.5, 101.0, 101.5, 102.0] + [90.0] * 10
-    zeiten = [i * 900 for i in range(len(kurse))]
-    o = [kurse[0]] + kurse[:-1]
-    k = {"eth": {"o": o, "h": [max(a, b) for a, b in zip(o, kurse)],
-                 "l": [min(a, b) for a, b in zip(o, kurse)], "c": kurse}}
-    erg = sim.aktuelle_regel(zeiten, k, cfg, zins=0.0)
-    assert erg["trades"] == 2 and erg["tot"] is None
-    verlust = cfg.startkapital - erg["kurve"][-1][1]
-    assert 0.03 * 107 < verlust < 0.05 * 108                                # ca. 3 % von 25 % des Budgets + Kosten
-    cfg2 = Config(todes_verlust=0.005)                                      # Grenze sehr eng -> Bot stirbt
-    assert sim.aktuelle_regel(zeiten, k, cfg2, zins=0.0)["tot"] is not None
-
-
 if __name__ == "__main__":
     for n, f in list(globals().items()):
         if n.startswith("test_"):

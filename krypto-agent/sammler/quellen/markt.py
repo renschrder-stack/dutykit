@@ -1,10 +1,14 @@
-"""Marktdaten und Stimmung: Fear&Greed, CoinGecko-Global, Kraken-Preise, Kraken-Status."""
+"""Marktdaten und Stimmung: Fear&Greed, CoinGecko-Global, Kraken-Preise, Tageskurse, Kraken-Status."""
+import time
+
 from .. import db
 from ..http import json_holen
 
 FNG = "https://api.alternative.me/fng/?limit=1"
 GECKO_GLOBAL = "https://api.coingecko.com/api/v3/global"
 KRAKEN_TICKER = "https://api.kraken.com/0/public/Ticker?pair=XBTUSDC,ETHUSDC,SOLUSDC,USDCEUR"
+KRAKEN_OHLC = "https://api.kraken.com/0/public/OHLC?interval=1440&pair="
+TAGES_PAARE = {"btc_usdc": "XBTUSDC", "eth_usdc": "ETHUSDC"}     # Coins der Trend-Regel
 KRAKEN_STATUS = "https://status.kraken.com/api/v2/summary.json"
 
 # Der Käufer handelt nur gegen USDC. usdc_eur ist nur zur Info (Umrechnung in Euro).
@@ -44,6 +48,21 @@ def kraken_preise(con, lader=json_holen):
     return n
 
 
+def tageskerzen(con, lader=json_holen, jetzt=None):
+    """Tagesschlusskurse (bis zu 720 Tage zurück) für die Trend-Regel. Nur abgeschlossene Tage."""
+    heute = int(jetzt or time.time())
+    heute -= heute % 86400
+    for name, paar in TAGES_PAARE.items():
+        antwort = lader(KRAKEN_OHLC + paar)
+        if antwort.get("error"):
+            raise RuntimeError(antwort["error"])
+        kerzen = next(v for k, v in antwort["result"].items() if k != "last")
+        con.executemany("INSERT OR REPLACE INTO tageskurse (name, tag, schluss) VALUES (?,?,?)",
+                        [(name, int(z[0]), float(z[4])) for z in kerzen if int(z[0]) < heute])
+        con.commit()
+    return len(TAGES_PAARE)
+
+
 def kraken_status(con, lader=json_holen):
     d = lader(KRAKEN_STATUS)
     indikator = d.get("status", {}).get("indicator", "none")  # none|minor|major|critical
@@ -64,6 +83,7 @@ QUELLEN = {
     "fear_greed": fear_greed,
     "coingecko": coingecko,
     "kraken_preise": kraken_preise,
+    "tageskerzen": tageskerzen,
     "kraken_status": kraken_status,
 }
 
