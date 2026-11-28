@@ -5,7 +5,9 @@
 Echtes Handeln ist absichtlich noch NICHT eingebaut (erst nach der Simulationsphase).
 """
 import argparse
+import sys
 import time
+from pathlib import Path
 
 from sammler import db, wissen
 from sammler.run import durchlauf as sammler_durchlauf
@@ -13,11 +15,45 @@ from sammler.run import durchlauf as sammler_durchlauf
 from . import kraken, konto
 from .config import Config
 from .pruefung import pruefrunde
-from .strategie import signal_kaufen
+from .strategie import signal_kaufen, trend
 
 
 def _log(msg, jetzt):
     print(f"[{time.strftime('%H:%M:%S', time.gmtime(jetzt))}] {msg}")
+
+
+def _sterben(con, cfg, preise, jetzt, eq, privat=None):
+    """Todesgrenze erreicht: alles zu EUR, Bot stirbt endgültig (Sperrdatei + Datenbank)."""
+    for name in list(konto.positionen(con)):
+        _verkaufen(con, cfg, name, preise[name], "todesgrenze", jetzt, privat)
+    konto.setze(con, "tot", 1)
+    if cfg.lockdatei:
+        Path(cfg.lockdatei).parent.mkdir(parents=True, exist_ok=True)
+        Path(cfg.lockdatei).write_text(
+            f"Bot gestorben am {time.strftime('%Y-%m-%d %H:%M:%S', time.gmtime(jetzt))} UTC "
+            f"bei {eq:.2f} EUR (Todesgrenze {cfg.todesgrenze_eur:.0f} EUR).\n"
+            "Alle Positionen wurden zu EUR verkauft. Der Bot startet nicht mehr.\n"
+            "Nur du kannst ihn bewusst neu starten: diese Datei UND den Datenbankeintrag "
+            "'tot' loeschen, am besten mit neuer Konfiguration.\n", encoding="utf-8")
+    _log(f"TODESGRENZE: {eq:.2f} EUR <= {cfg.todesgrenze_eur:.0f} EUR. Alles verkauft. Bot ist tot.", jetzt)
+
+
+def _tausch_suchen(con, cfg, preise, jetzt):
+    """Findet (von, nach): schwacher Trend bei `von`, klares Kaufsignal bei `nach`,
+    und der Tausch passiert nur aus dem Plus heraus (kein Verlust -> keine Prüfrunde nötig)."""
+    pos = konto.positionen(con)
+    for b, pb in preise.items():
+        if b in pos or not signal_kaufen(con, cfg, b, pb, jetzt):
+            continue
+        sb = trend(con, cfg, b, jetzt)[0]
+        for a, p in pos.items():
+            ta = trend(con, cfg, a, jetzt)
+            if ta is None or ta[0] >= 0 or sb - ta[0] < cfg.rotation_vorsprung:
+                continue
+            beine = 1 if ((a, b) in cfg.direkte_tausch_paare or (b, a) in cfg.direkte_tausch_paare) else 2
+            if konto.tausch_pnl(cfg, p, preise[a], beine) >= 0:
+                return a, b, beine
+    return None
 
 
 def _verlust_registrieren(con, cfg, jetzt):
@@ -64,15 +100,12 @@ def schritt(con, cfg, preise, jetzt, sammler_lauf=sammler_durchlauf, privat=None
         konto.setze(con, "tag", tag)
         konto.setze(con, "tagesstart_equity", eq)
 
-    # --- Not-Aus ---
-    if konto.get(con, "not_aus", 0) == 1:
-        return "not_aus"
-    if eq <= cfg.not_aus_eur:
-        for name in list(konto.positionen(con)):
-            _verkaufen(con, cfg, name, preise[name], "not-aus", jetzt, privat)
-        konto.setze(con, "not_aus", 1)
-        _log(f"NOT-AUS: Kapital {eq:.2f} EUR <= {cfg.not_aus_eur}. Bot gestoppt.", jetzt)
-        return "not_aus"
+    # --- Todesgrenze (hart, endgültig) ---
+    if konto.get(con, "tot", 0) == 1:
+        return "tot"
+    if eq <= cfg.todesgrenze_eur:
+        _sterben(con, cfg, preise, jetzt, eq, privat)
+        return "tot"
 
     # --- Offene Positionen: Stop-Loss / Take-Profit ---
     for name, p in konto.positionen(con).items():
@@ -111,9 +144,23 @@ def schritt(con, cfg, preise, jetzt, sammler_lauf=sammler_durchlauf, privat=None
         return "gesperrt: Tageslimit erreicht"
     if konto.trades_heute(con, jetzt) >= cfg.max_trades_pro_tag:
         return "gesperrt: Trade-Limit des Tages"
+    if eq <= cfg.vorwarnung_eur:
+        return f"gesperrt: Vorwarnstufe ({eq:.0f} EUR, Todesgrenze {cfg.todesgrenze_eur:.0f})"
     sperre, grund = wissen.risikofenster(con)
     if sperre:
         return f"gesperrt: {grund}"
+
+    # --- Tausch: schwachen Coin direkt in einen stärkeren wechseln ---
+    tausch = _tausch_suchen(con, cfg, preise, jetzt)
+    if tausch:
+        a, b, beine = tausch
+        if privat:
+            menge_a = konto.positionen(con)[a]["menge"]
+            _validieren(privat, cfg, a, "sell", menge_a)
+            _validieren(privat, cfg, b, "buy", menge_a * preise[a] * (1 - cfg.gebuehr * beine) / preise[b])
+        pnl = konto.tauschen(con, cfg, a, b, preise[a], preise[b], jetzt, beine)
+        _log(f"TAUSCH {a} -> {b} ({beine} Gebühr(en), Ergebnis {pnl:+.2f} EUR)", jetzt)
+        return "getauscht"
     if len(konto.positionen(con)) >= cfg.max_offene_positionen:
         return "voll"
 
@@ -141,6 +188,9 @@ def main():
     p.add_argument("--modus", choices=["simuliert", "validieren"], default="simuliert")
     a = p.parse_args()
     cfg = Config()
+    if cfg.lockdatei and Path(cfg.lockdatei).exists():
+        print(Path(cfg.lockdatei).read_text(encoding="utf-8"))
+        sys.exit(1)
     con = db.verbinden()
     konto.init(con, cfg)
     privat = kraken.Privat() if a.modus == "validieren" else None
@@ -152,6 +202,9 @@ def main():
             ergebnis = schritt(con, cfg, preise, jetzt, privat=privat)
             eq = konto.equity(con, preise)
             _log(f"Kapital {eq:.2f} EUR | {ergebnis}", jetzt)
+            if ergebnis == "tot":
+                print("Der Bot ist gestorben und beendet sich. Siehe daten/TOT.lock.")
+                break
         except Exception as e:
             _log(f"Fehler im Schritt (nichts getan): {e}", jetzt)
         if a.einmal:

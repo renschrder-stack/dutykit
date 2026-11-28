@@ -1,4 +1,5 @@
 import sys
+import tempfile
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
@@ -13,9 +14,9 @@ NIX = lambda con: None
 T0 = 1_800_000_000 - (1_800_000_000 % 86400) + 12 * 3600
 
 
-def frische_welt():
+def frische_welt(**kw):
     con = db.verbinden(":memory:")
-    cfg = Config()
+    cfg = Config(lockdatei=None, **kw)
     konto.init(con, cfg)
     for name, w in [("fear_greed", 50.0), ("marktkap_aenderung_24h_pct", 0.5), ("kraken_stoerung", 0.0)]:
         db.messwert_speichern(con, name, w, "test")  # ruhige Marktlage
@@ -44,7 +45,7 @@ def test_kauf_stop_loss_und_pruefrunde():
     jetzt = T0
     verlauf(con, "btc_eur", 100.0, 103.0, jetzt)        # klarer Aufwärtstrend
     assert schritt(con, cfg, {"btc_eur": 103.0}, jetzt, NIX) == "gekauft"
-    assert abs(konto.equity(con, {"btc_eur": 103.0}) - 20.0) < 0.1
+    assert abs(konto.equity(con, {"btc_eur": 103.0}) - 700.0) < 1.0
 
     # Kurs bricht ein -> Stop-Loss -> Verlust -> Sperre
     jetzt += 600
@@ -84,18 +85,59 @@ def test_pruefrunde_blockt_bei_schlechten_signalen():
     assert not frei and "Sammler nicht erreichbar" in gruende[0]
 
 
-def test_not_aus():
+def test_todesgrenze_ist_endgueltig():
+    with tempfile.TemporaryDirectory() as d:
+        lock = Path(d) / "TOT.lock"
+        con, cfg = frische_welt()
+        cfg.lockdatei = lock
+        konto.kaufen(con, cfg, "btc_eur", 100.0, 175.0, T0 - 3600)
+        konto.setze(con, "cash", 420.0)                      # 420 + 175*0.99 < 600 -> unter der Grenze
+        assert schritt(con, cfg, {"btc_eur": 99.0}, T0, NIX) == "tot"
+        assert not konto.positionen(con)                      # alles zu EUR
+        assert lock.exists() and "gestorben" in lock.read_text(encoding="utf-8")
+        assert konto.get(con, "tot") == 1
+        # Auch bei traumhaftem Signal nie wieder aktiv
+        verlauf(con, "btc_eur", 100.0, 110.0, T0 + 600)
+        assert schritt(con, cfg, {"btc_eur": 110.0}, T0 + 600, NIX) == "tot"
+        assert not konto.positionen(con)
+
+
+def test_vorwarnstufe():
     con, cfg = frische_welt()
-    konto.setze(con, "cash", 11.0)
-    assert schritt(con, cfg, {"btc_eur": 100.0}, T0, NIX) == "not_aus"
-    assert schritt(con, cfg, {"btc_eur": 100.0}, T0 + 300, NIX) == "not_aus"
+    konto.setze(con, "cash", 630.0)                           # zwischen 600 und 640
+    verlauf(con, "btc_eur", 100.0, 103.0, T0)
+    assert schritt(con, cfg, {"btc_eur": 103.0}, T0, NIX).startswith("gesperrt: Vorwarnstufe")
+    assert not konto.positionen(con)
 
 
 def test_tageslimit():
     con, cfg = frische_welt()
-    schritt(con, cfg, {"btc_eur": 100.0}, T0, NIX)  # setzt Tagesstart
-    konto.setze(con, "cash", 17.0)                  # -15 % am Tag
+    schritt(con, cfg, {"btc_eur": 100.0}, T0, NIX)            # setzt Tagesstart (700)
+    konto.setze(con, "cash", 650.0)                           # -7 % am Tag, aber über Todesgrenze
     assert schritt(con, cfg, {"btc_eur": 100.0}, T0 + 60, NIX) == "gesperrt: Tageslimit erreicht"
+
+
+def test_tausch_nur_aus_dem_plus_und_in_staerkeren_coin():
+    con, cfg = frische_welt()
+    # btc: seit Stunden fallend (Trend negativ) und aktuell klar über dem Einstand -> darf getauscht werden
+    verlauf(con, "btc_eur", 110.0, 101.0, T0)
+    verlauf(con, "eth_eur", 100.0, 103.0, T0)                 # eth: starker Aufwärtstrend
+    konto.kaufen(con, cfg, "btc_eur", 100.0, 175.0, T0 - 3600)
+    vorher = konto.equity(con, {"btc_eur": 102.0, "eth_eur": 103.0})
+    erg = schritt(con, cfg, {"btc_eur": 102.0, "eth_eur": 103.0}, T0, NIX)
+    assert erg == "getauscht", erg
+    pos = konto.positionen(con)
+    assert "btc_eur" not in pos and "eth_eur" in pos
+    nachher = konto.equity(con, {"btc_eur": 102.0, "eth_eur": 103.0})
+    assert 0 < vorher - nachher < 175 * 0.01                  # nur Gebühren (2 x 0,4 %) gingen verloren
+    assert konto.get(con, "pruefung_offen", 0) == 0           # aus dem Plus -> keine Prüfrunde
+
+    # Im Minus wird NICHT getauscht (das regelt der Stop-Loss samt Prüfrunde)
+    con2, cfg2 = frische_welt()
+    verlauf(con2, "btc_eur", 110.0, 99.0, T0)
+    verlauf(con2, "eth_eur", 100.0, 103.0, T0)
+    konto.kaufen(con2, cfg2, "btc_eur", 100.0, 175.0, T0 - 3600)
+    assert schritt(con2, cfg2, {"btc_eur": 99.5, "eth_eur": 103.0}, T0, NIX) != "getauscht"
 
 
 if __name__ == "__main__":

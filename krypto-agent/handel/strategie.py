@@ -7,11 +7,20 @@ def _mittel(con, name, von, bis):
     return r["m"], r["n"], r["z0"]
 
 
-def signal_kaufen(con, cfg, name, preis, jetzt):
+def trend(con, cfg, name, jetzt):
+    """(score, kurz-Mittel) oder None bei zu wenig Verlauf. score = kurz/lang - 1."""
     lang, n_lang, z0 = _mittel(con, name, jetzt - cfg.lang_s, jetzt)
     if lang is None or n_lang < 8 or z0 is None or jetzt - z0 < cfg.lang_s * 0.85:
-        return False  # zu wenig Verlauf (Aufwärmphase ~4 h)
+        return None  # Aufwärmphase ~4 h
     kurz, n_kurz, _ = _mittel(con, name, jetzt - cfg.kurz_s, jetzt)
     if kurz is None or n_kurz < 3:
+        return None
+    return kurz / lang - 1, kurz
+
+
+def signal_kaufen(con, cfg, name, preis, jetzt):
+    t = trend(con, cfg, name, jetzt)
+    if t is None:
         return False
-    return kurz > lang * (1 + cfg.trend_schwelle) and preis > kurz
+    score, kurz = t
+    return score > cfg.trend_schwelle and preis > kurz

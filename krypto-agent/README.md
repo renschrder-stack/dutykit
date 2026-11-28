@@ -29,11 +29,22 @@ grobe Einschätzung. Gerüchte tragen Konfidenz "niedrig"/"mittel", offizielle Q
     python -m handel.bot                     # läuft dauerhaft, alle 5 Minuten
     python -m handel.bot --modus validieren  # zusätzlich Orders bei Kraken nur PRÜFEN lassen
     python tests/test_handel.py              # Tests
-Virtuelles Konto mit 20 EUR, Spot, ohne Hebel. Echtes Handeln ist noch nicht eingebaut.
+Virtuelles Konto mit 700 EUR, Spot, ohne Hebel. Echtes Handeln ist noch nicht eingebaut.
 Der Sammler muss parallel laufen (`python -m sammler.run`). Die Strategie braucht ca. 4 h Aufwärmzeit.
 
-Schutzschichten (alle in `handel/config.py` einstellbar): Stop-Loss 3 %, Take-Profit 6 %, max. 30 %
-pro Position, Tageslimit -10 %, Not-Aus bei 12 EUR, max. 6 Trades/Tag, Risikofenster (Termine/Hacks/Störung).
+Schutzschichten (alle in `handel/config.py` einstellbar): Stop-Loss 3 %, Take-Profit 6 %, max. 25 %
+pro Position, Tageslimit -5 %, max. 6 Trades/Tag, Risikofenster (Termine/Hacks/Störung),
+Vorwarnstufe bei 640 EUR (keine neuen Käufe) und **Todesgrenze bei 600 EUR**.
+
+**Todesgrenze:** Erreicht das verwaltete Vermögen 600 EUR, verkauft der Bot alles zu EUR, schreibt
+`daten/TOT.lock`, setzt `tot=1` in der Datenbank und beendet sich. Solange die Sperrdatei existiert,
+startet er nicht mehr. Nur du kannst ihn bewusst neu starten (Datei und DB-Eintrag löschen). Der Bot erzeugt
+nie selbst einen Nachfolger. Grenze wird alle 5 Minuten geprüft; bei einem plötzlichen Crash kann der Kurs
+dazwischen darunter fallen.
+
+**Tausch:** Der Bot wechselt einen Coin mit schwachem Trend direkt in einen Coin mit Kaufsignal (Trend mind.
+1 %-Punkt besser), aber nur aus dem Plus heraus, damit ein Tausch nie einen Verlust realisiert. Kosten:
+2 Gebühren, oder 1 Gebühr bei Paaren in `direkte_tausch_paare` (leer, bis per Validierung bestätigt).
 
 **Regel "Prüfrunde nach Verlust"** (`handel/pruefung.py`): Nach einem Verlust sind Neueinstiege gesperrt
 (15 min, bei Verlust in Folge 60 min). Danach ruft der Bot den Sammler sofort auf und prüft: Risikofenster,

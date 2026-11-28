@@ -1,22 +1,31 @@
 from dataclasses import dataclass, field
+from pathlib import Path
+
+LOCKDATEI = Path(__file__).resolve().parent.parent / "daten" / "TOT.lock"
 
 
 @dataclass
 class Config:
-    startkapital_eur: float = 20.0
+    startkapital_eur: float = 700.0        # Wert des vom Bot verwalteten Vermögens
     gebuehr: float = 0.004                 # 0,4 % pro Order (Kraken Taker, vorsichtig)
     # Coins: Name in der Datenbank -> Kraken-Paar
     paare: dict = field(default_factory=lambda: {
         "btc_eur": "XBTEUR", "eth_eur": "ETHEUR", "sol_eur": "SOLEUR"})
+    # Direkte Kraken-Tauschpaare (1 Gebühr statt 2). Standard leer = vorsichtig mit 2 Gebühren.
+    direkte_tausch_paare: frozenset = frozenset()
     # Positionsgröße und Ausstieg
-    max_position_anteil: float = 0.30      # max. 30 % des Kapitals pro Position
+    max_position_anteil: float = 0.25      # max. 25 % des Kapitals pro Position
     stop_loss: float = 0.03                # -3 % -> verkaufen
     take_profit: float = 0.06              # +6 % -> verkaufen
     max_offene_positionen: int = 2
     # Schutzschichten
-    tageslimit: float = 0.10               # -10 % am Tag -> Pause bis morgen
-    not_aus_eur: float = 12.0              # darunter: alles verkaufen und stoppen
+    todesgrenze_eur: float = 600.0         # HARTE GRENZE: erreicht -> alles zu EUR, Bot stirbt endgültig
+    vorwarnung_eur: float = 640.0          # darunter: keine neuen Käufe mehr
+    lockdatei: object = LOCKDATEI          # existiert sie, startet der Bot nicht mehr
+    tageslimit: float = 0.05               # -5 % am Tag -> Pause bis morgen
     max_trades_pro_tag: int = 6
+    # Tausch (Rotation): nur aus dem Plus heraus, wenn ein anderer Coin klar stärker ist
+    rotation_vorsprung: float = 0.01       # Trend des Ziels muss >= 1 %-Punkt besser sein
     # Regel "Prüfrunde nach Verlust"
     abkuehlung_s: int = 900                # nach 1. Verlust 15 min warten
     abkuehlung_serie_s: int = 3600         # nach weiteren Verlusten in Folge 60 min
