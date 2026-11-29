@@ -63,10 +63,18 @@ def tageskerzen(con, lader=json_holen, jetzt=None):
     return len(TAGES_PAARE)
 
 
+WICHTIGE_TEILE = {"Kraken API", "Website"}      # nur das betrifft den Käufer
+
+
 def kraken_status(con, lader=json_holen):
+    """Störung = schwerer Ausfall oder Problem bei API/Website. Einzahlungs-Verzögerungen
+    einzelner fremder Coins (bei Kraken fast immer vorhanden) zählen nicht."""
     d = lader(KRAKEN_STATUS)
     indikator = d.get("status", {}).get("indicator", "none")  # none|minor|major|critical
-    db.messwert_speichern(con, "kraken_stoerung", 0 if indikator == "none" else 1, "kraken-status")
+    teile = any(c.get("name") in WICHTIGE_TEILE and c.get("status") != "operational"
+                for c in d.get("components", []))
+    stoerung = indikator in ("major", "critical") or teile
+    db.messwert_speichern(con, "kraken_stoerung", 1 if stoerung else 0, "kraken-status")
     n = 0
     for inc in d.get("incidents", []):
         if db.ereignis_speichern(
@@ -74,7 +82,8 @@ def kraken_status(con, lader=json_holen):
             quelle="kraken-status", kategorie="status",
             titel=f"Kraken-Störung: {inc.get('name','')}",
             text=inc.get("status", ""), url=inc.get("shortlink", ""),
-            relevanz=4, richtung="negativ", konfidenz="hoch"):
+            relevanz=4 if inc.get("impact") in ("major", "critical") else 2,
+            richtung="negativ", konfidenz="hoch"):
             n += 1
     return n
 

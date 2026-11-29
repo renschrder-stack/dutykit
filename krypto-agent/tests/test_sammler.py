@@ -62,6 +62,15 @@ def test_markt_und_kraken_stoerung():
         "incidents": [{"id": "a", "name": "Trading degraded", "status": "investigating"}]})
     sperre, grund = wissen.risikofenster(con, vor_stunden=0)
     assert sperre
+    # Kleine Verzögerung bei einem fremden Coin ist KEINE Störung für den Käufer
+    markt.kraken_status(con, lader=lambda u: {"status": {"indicator": "minor"},
+        "components": [{"name": "Digital Currency Funding", "status": "degraded_performance"},
+                       {"name": "Kraken API", "status": "operational"}],
+        "incidents": [{"id": "b", "name": "XYZ Funding Delays", "status": "identified", "impact": "minor"}]})
+    assert wissen.letzter_wert(con, "kraken_stoerung") == 0
+    markt.kraken_status(con, lader=lambda u: {"status": {"indicator": "minor"},
+        "components": [{"name": "Kraken API", "status": "partial_outage"}], "incidents": []})
+    assert wissen.letzter_wert(con, "kraken_stoerung") == 1
     markt.kraken_preise(con, lader=lambda u: {"result": {"XBTUSDC": {"c": ["90000.0", "1"]}}})
     assert wissen.letzter_wert(con, "btc_usdc") == 90000.0
     assert wissen.letzter_wert(con, "btc_usdc", max_alter_s=600, jetzt=time.time() + 3600) is None   # zu alt
