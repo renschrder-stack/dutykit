@@ -13,7 +13,7 @@ Jede Woche entsteht ein Beitrag. Der Agent plant ihn in Postiz für Donnerstag 0
 - 2026-11-12: Widerrufsbutton (§ 356a BGB), Änderung Art. 4 AI Act (KI-Kompetenz). Erschienen am 13.11.2026.
 - 2026-11-19: Verpackungsregister (VerpackDG). Erschienen am 19.11.2026 (aus Postiz nachgetragen, Entwurf liegt nicht im Repo).
 - 2026-11-23: Werbung per E-Mail und Telefon (§ 7 UWG). In Postiz eingeplant für 26.11.2026; ob er erschienen ist, ist nicht prüfbar (Postiz gekündigt).
-- 2026-11-30: Bestellbutton (§ 312j BGB). Dem Inhaber gemailt für Donnerstag, 03.12.2026.
+- 2026-11-30: Bestellbutton (§ 312j BGB). Dem Inhaber gemailt am 02.12.2026 für Donnerstag, 03.12.2026.
 
 ## Themenvorrat (jeweils vor dem Schreiben gegen die Quelle neu prüfen)
 - 30-Tage-Preis bei Preisermäßigung (§ 11 PAngV).
