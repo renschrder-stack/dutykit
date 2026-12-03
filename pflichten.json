@@ -151,7 +151,7 @@
       "grundlage": "§ 14 Abs. 4 UStG",
       "quelle": "https://www.gesetze-im-internet.de/ustg_1980/__14.html",
       "pruefstand": "belegt",
-      "geprueft": "2026-11-07",
+      "geprueft": "2026-11-30",
       "pruefquellen": [
         {
           "url": "https://www.gesetze-im-internet.de/ustg_1980/__14.html",
@@ -248,7 +248,7 @@
       "grundlage": "§ 312j Abs. 2–4 BGB",
       "quelle": "https://www.gesetze-im-internet.de/bgb/__312j.html",
       "pruefstand": "belegt",
-      "geprueft": "2026-11-08",
+      "geprueft": "2026-11-30",
       "pruefquellen": [
         {
           "url": "https://www.gesetze-im-internet.de/bgb/__312j.html",
@@ -296,7 +296,7 @@
       "grundlage": "§ 25 TDDDG",
       "quelle": "https://www.gesetze-im-internet.de/ttdsg/__25.html",
       "pruefstand": "belegt",
-      "geprueft": "2026-11-08",
+      "geprueft": "2026-11-30",
       "pruefquellen": [
         {
           "url": "https://www.gesetze-im-internet.de/ttdsg/__25.html",
@@ -503,9 +503,9 @@
     }
   ],
   "_pruefung": {
-    "zuletzt_abgeglichen": "2026-11-23",
-    "quellen_unveraendert": 18,
+    "zuletzt_abgeglichen": "2026-11-30",
+    "quellen_unveraendert": 27,
     "abweichungen": 0,
-    "nicht_pruefbar": 13
+    "nicht_pruefbar": 6
   }
 }
