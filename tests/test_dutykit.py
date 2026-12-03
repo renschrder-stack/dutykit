@@ -243,3 +243,13 @@ def test_lu_gruendung_nennt_register_mit_pruefquelle():
     for e in kat["LU"]:
         if e["id"] in ("lu-rcs", "lu-rbe", "lu-anbieterinfo"):
             assert e["pruefquellen"] and all(len(q["sha256"]) == 64 for q in e["pruefquellen"])
+
+
+def test_favicon_und_vorschaubild_auf_allen_seiten():
+    site = s.HIER / "site"
+    assert (site / "favicon.ico").read_bytes()[:4] == b"\x00\x00\x01\x00"
+    assert (site / "og.png").read_bytes()[:8] == b"\x89PNG\r\n\x1a\n"
+    for p in site.rglob("*.html"):
+        t = p.read_text(encoding="utf-8")
+        assert 'href="/favicon.ico"' in t and t.count('property="og:image" content="https://dutykit.dev/og.png"') == 1, p
+        assert 'name="twitter:card"' in t, p

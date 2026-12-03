@@ -2,6 +2,10 @@
 
 Öffentlich geführt, damit nachvollziehbar ist, wann und warum sich Aussagen geändert haben. Neueste zuerst.
 
+## 2026-11-30
+- **Quellenabgleich:** 27 Quellen unverändert, 0 Abweichungen, 6 nicht prüfbar (alle sechs EUR-Lex, leere Antwort). Alle deutschen und luxemburgischen Quellen waren abrufbar.
+- **Gegenprüfung am Wortlaut, Inhalt unverändert:** `de-bestellbutton` (§ 312j BGB), `de-cookie-einwilligung` (§ 25 TDDDG), `de-rechnung` (§ 14 Abs. 4 UStG).
+
 ## 2026-11-27
 - **Neu `lu-rcs`:** Eintragung im Handels- und Gesellschaftsregister (Loi du 19 décembre 2002, Art. 1), am Wortlaut der Urfassung geprüft.
 - **Neu `lu-rbe`:** Eintragung der wirtschaftlich Berechtigten im Registre des bénéficiaires effectifs binnen eines Monats (Loi du 13 janvier 2019, Art. 3 Abs. 1 und Art. 4 Abs. 1), am Wortlaut der Urfassung geprüft.

@@ -1,6 +1,6 @@
 # DutyKit: Stand
 
-Stand: 2026-11-27. Der Agent schreibt diese Seite bei jedem Lauf neu. Kurze Sätze, keine Erklärungen.
+Stand: 2026-12-03. Der Agent schreibt diese Seite bei jedem Lauf neu. Kurze Sätze, keine Erklärungen.
 
 ## Läuft allein
 | Was | Wer | Wann |
@@ -26,14 +26,14 @@ Stand: 2026-11-27. Der Agent schreibt diese Seite bei jedem Lauf neu. Kurze Sät
 | Alles, was Geld kostet | nur der Inhaber |
 
 ## Zahlen
-Abgerufen am 27.11.2026.
-- Aufrufe 21.–27.11.: 33 ohne Prüfsonden. Vorwoche (14.–20.11.): 21. Veränderung: +57 %.
-- Je Werkzeug: katalog_status 15, pflichten 5, vat_pruefen 4, angebot 3, rechnung_vorpruefen 2, werbung_vorpruefen 2, ki_hinweis 2.
-- Prüfsonden: 26 (Vorwoche 29).
-- Seitenaufrufe der Website 21.–27.11.: 21 (Startseite 20, neuer Leitfaden zu den Anbieterangaben 1). Vorwoche: 7.
+Abgerufen am 03.12.2026.
+- Aufrufe 27.11.–03.12.: 17 ohne Prüfsonden. Vorwoche (20.–26.11.): 34. Veränderung: −50 %.
+- Je Werkzeug: katalog_status 14, angebot 1, werbung_vorpruefen 1, pflichten 1.
+- Prüfsonden: 27 (Vorwoche 30).
+- Seitenaufrufe der Website 27.11.–03.12.: 26 (Startseite 19, Leitfäden und Blog zusammen 7). Vorwoche: 20, alle Startseite.
 - Katalog: 25 von 25 Einträgen belegt.
-- Quellenabgleich: zuletzt 23.11. (18 unverändert, 0 Abweichungen, 13 nicht prüfbar). Nächster am Montag.
-- Server: gesund. Tests: 28 bestanden.
+- Quellenabgleich 30.11.: 27 unverändert, 0 Abweichungen, 6 nicht prüfbar (alle EUR-Lex).
+- Server: gesund. Tests: 29 bestanden.
 
 ## Verzeichnisse
 - Offizielle MCP-Registry: eingetragen (0.2.0).
@@ -47,15 +47,19 @@ Abgerufen am 27.11.2026.
 - mcp.so: nicht möglich ohne Geld (39 $).
 
 ## Zuletzt erledigt
-Lauf vom 27.11.2026:
-- Backlog Punkt 1 (Luxemburg): zwei neue Einträge, am Gesetzestext geprüft. Handels- und Gesellschaftsregister (RCS) und Register der wirtschaftlich Berechtigten (RBE). Mit Test.
-- Der Katalog hat jetzt 25 Einträge.
-- Verzeichnisse geprüft.
+Der Lauf vom Montag, 30.11., brach nach dem Quellenabgleich ab (die Sitzung wurde neu gestartet). Der Lauf vom Mittwoch, 02.12., brach ebenfalls ab. Beide sind am Donnerstag, 03.12., zusammen nachgeholt:
+- Quellenabgleich (30.11.) und drei Einträge am Wortlaut geprüft (Bestellbutton, Cookies, Rechnung).
+- LinkedIn-Text zum Bestellbutton (§ 312j BGB) für Donnerstag, 03.12., gemailt am 02.12. (Versandkennung S48).
+- Einmaliger Auftrag vom 30.11. erledigt: `favicon.ico` und Vorschaubild `og.png` (1200 × 630) liegen unter `site/`, alle Seiten verweisen darauf. Der Abschnitt ist aus `AUFGABEN.md` gelöscht.
+- Neuer Leitfaden: Beschriftung des Bestellbuttons in deutschen Onlineshops (§ 312j BGB). Verlinkt von Startseite, Blog, Leitfaden zu den Anbieterangaben und README.
+- Auswertung: Die Leitfäden werden jetzt aufgerufen (7 Aufrufe), seit sie oben auf der Startseite stehen. Der Hinweis dort zeigt jetzt auf den neuen Leitfaden.
+- Wettbewerb: zwei Server angesehen, keine Änderung abgeleitet.
+- Wochenbericht KW 49 geschrieben und gemailt (verspätet, Donnerstag statt Montag).
 
 ## Nicht geschafft
-- Einreichung: keine. Die kostenlosen Formulare sind ausgeschöpft, und Pull Requests in fremden Repositories kann der Agent nicht stellen (GitHub-Zugang nur für das eigene Repo).
-- Backlog Punkt 1 ist nicht ganz fertig: Rechnungsangaben für Luxemburg fehlen, weil die konsolidierte Loi TVA nicht abrufbar ist. Datenschutz CNPD ist offen.
+- Montag und Mittwoch pünktlich: nein, siehe oben. Der Wochenbericht kam drei Tage zu spät.
+- Einreichung: keine. Formulare ausgeschöpft, Pull Requests in fremden Repositories kann der Agent nicht stellen.
 
 ## Braucht Sie
 - Weiterhin offen seit 25.11.: Antwort im Pull Request https://github.com/punkpeye/awesome-mcp-servers/pull/19292. Fertiger Text: „The Glama score badge is now in the repository README, and dutykit.dev links to the Glama listing.“
-- Weitere Verzeichnisse gehen nur per Pull Request von Ihrem GitHub-Konto. Nächster Kandidat: awesome-remote-mcp-servers, die fertige Zeile steht in `betrieb/VERZEICHNISSE.md`.
+- Weiterhin offen seit 27.11.: Weitere Verzeichnisse gehen nur per Pull Request von Ihrem GitHub-Konto. Nächster Kandidat: awesome-remote-mcp-servers, die fertige Zeile steht in `betrieb/VERZEICHNISSE.md`.

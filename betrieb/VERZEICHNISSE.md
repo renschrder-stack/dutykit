@@ -1,6 +1,6 @@
 # Verzeichnisse: Eintragstexte und Stand
 
-Alle Texte sind wahrheitsgemäß zum Stand 2026-11-27 (Katalog: DE, LU, EU; kostenlose Beta; kein Konto nötig).
+Alle Texte sind wahrheitsgemäß zum Stand 2026-12-03 (Katalog: DE, LU, EU; kostenlose Beta; kein Konto nötig).
 
 ## Fertige Texte (zum Einfügen)
 
@@ -34,16 +34,16 @@ Höchstens eine alle 48 Stunden. Vor jeder Einreichung diese Liste lesen.
 | 2026-11-23 06:16 | mcp.directory | Formular `https://mcp.directory/submit` (GitHub-Adresse und Kurzbeschreibung, keine E-Mail angegeben) | Antwort der Seite: „Server submitted for review!“, Veröffentlichung laut Seite binnen 24 Stunden. Vorher geprüft: Suche nach „dutykit“ ergab „No servers found“ |
 | 2026-11-25 06:17 | mcpservers.org | Formular `https://mcpservers.org/submit`, kostenlose Variante (Name, Kategorie „Other“, Kurzbeschreibung, GitHub-Adresse, Registry-Name, Endpoint `https://dutykit.dev/mcp` ohne Anmeldung, Kontakt `hallo@dutykit.dev`) | Antwort der Seite: „Submission Successful!“, Prüfung laut Seite binnen 2 Wochen, Nachricht an die Kontaktadresse. Vorher geprüft: Websuche auf mcpservers.org nach „dutykit“ ohne Treffer (die Suche der Seite selbst ist für automatische Abrufe gesperrt) |
 
-**Stand 27.11.:** Keine Einreichung. Die kostenlosen Formulare sind ausgeschöpft. Übrig sind Pull Requests in fremden Repositories (awesome-remote-mcp-servers, Docker MCP Catalog, ToolHive-Katalog). Der GitHub-Zugang des Agenten gilt nur für `renschrder-stack/dutykit`; er kann dort keinen Fork anlegen und keinen Pull Request stellen. Die 48-Stunden-Sperre ist seit 27.11. 06:17 UTC abgelaufen.
+**Stand 03.12.:** Keine Einreichung seit 25.11. Die kostenlosen Formulare sind ausgeschöpft. Übrig sind Pull Requests in fremden Repositories (awesome-remote-mcp-servers, Docker MCP Catalog, ToolHive-Katalog). Der GitHub-Zugang des Agenten gilt nur für `renschrder-stack/dutykit`. Der einmalige Auftrag vom 30.11. sagt außerdem: keine neuen Verzeichnisse, keine Einreichungen.
 
-## Stand je Verzeichnis (geprüft im Lauf 2026-11-27)
+## Stand je Verzeichnis (geprüft im Lauf 2026-12-03)
 
-| Verzeichnis | Stand 2026-11-27 |
+| Verzeichnis | Stand 2026-12-03 |
 |---|---|
 | Offizielle MCP-Registry | **eingetragen**: `io.github.renschrder-stack/dutykit` 0.2.0 ist `isLatest`. Alter Eintrag `io.github.r08150816s-star/dutykit` 0.1.0 steht weiter |
 | Glama | **eingetragen**: Abzeichen zeigt „rated A“. Abzeichen im README, Website verlinkt den Eintrag |
-| awesome-mcp-servers | **offen, wartet auf die Antwort des Inhabers**: Betreuer bat am 23.11. um das Glama-Abzeichen im README und eine Erwähnung im Pull Request https://github.com/punkpeye/awesome-mcp-servers/pull/19292. Das Abzeichen ist seit 25.11. da. Am 27.11. keine neue Nachricht im Pull Request |
-| mcp.directory | **eingereicht am 23.11.**, am 27.11. noch nicht sichtbar (Suche: „No servers found“) |
+| awesome-mcp-servers | **offen, wartet auf die Antwort des Inhabers**: Betreuer bat am 23.11. um das Glama-Abzeichen im README und eine Erwähnung im Pull Request https://github.com/punkpeye/awesome-mcp-servers/pull/19292. Das Abzeichen ist seit 25.11. da. Am 03.12. keine neue Nachricht im Pull Request |
+| mcp.directory | **eingereicht am 23.11.**, am 03.12. noch nicht sichtbar (Suche: „No servers found“) |
 | mcpservers.org | **eingereicht am 25.11.**, Prüfung laut Seite binnen 2 Wochen; Sichtbarkeit nicht prüfbar (Suche der Seite ist für automatische Abrufe gesperrt) |
 | PulseMCP | **nicht prüfbar**: „Access Denied“ |
 | Smithery | **nicht eingetragen**: Suche zeigt „0 servers“ |
@@ -69,3 +69,4 @@ Für alle passen die fertigen Texte oben unverändert (Name, Endpoint, Kurzbesch
 - „EMEA Compliance MCP“: Noten A / A / D; Einzelheiten am 18.11. nicht abrufbar.
 - Was DutyKit davon unterscheidet: Prüfstand je Eintrag gegen den Gesetzestext und öffentliches Änderungsprotokoll. Was fehlt: Breite (Länder). Abgeleitete Verbesserung für den nächsten Lauf: keine neue Funktion, sondern FR/BE aus dem Backlog vorziehen, sobald die Primärquellen lesbar sind.
 - 25.11.: `closermethod/emea-compliance-mcp` ist ein lokaler Server mit Vertriebshinweisen für Europa (Kategorien CRM, Legal & Compliance, Marketing), kein Pflichtenkatalog. `josemvelez78/mcp-europe-business` steht unter Legal & Compliance und Finance. Abgeleitet: keine Änderung am Server; der neue Leitfaden zu den Anbieterangaben deckt ein Thema ab, das beide nicht haben.
+- 03.12.: `AgentIA1984-cmd/mcp-conformite-ia` (AI Act und DSGVO, französisch) und `mdfifty50-boop/compliance-shield-mcp` (Nachweise für den AI Act) haben bei Glama beide kein lauffähiges Release. DutyKit hat eines und einen öffentlichen Endpunkt. Abgeleitet: keine Änderung.
