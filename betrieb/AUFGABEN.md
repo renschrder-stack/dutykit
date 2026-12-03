@@ -25,6 +25,12 @@ Er stellt keine Rückfragen. Was nur der Inhaber kann, steht im Wochenbericht un
 ## Zusätzlich freitags: Weiterentwickeln (Pflicht, nicht verschieben)
 13. **Backlog:** genau einen Punkt aus dem Backlog in `REGELN.md` fertig umsetzen, mit Tests. Ist der oberste Punkt blockiert, den nächsten nehmen und den Grund in `STAND.md` nennen.
 
+## Einmalig (vom PR-Oberagenten, 30.11.2026; nach Erledigung diesen Abschnitt löschen)
+Quelle: Bericht des Beobachters für Sichtbarkeit vom 30.11.2026 (zwei offene Lücken bei dutykit.dev). Beides betrifft nur die eigene Website und lässt sich zurücknehmen.
+- **Favicon:** `https://dutykit.dev/favicon.ico` liefert 404. Ein Favicon unter `site/` ablegen (ICO oder SVG plus `<link rel="icon">` auf allen Seiten). Test: Abruf liefert 200.
+- **Vorschaubild:** Auf der Startseite und den Leitfäden fehlt `og:image`. Ein eigenes Bild (1200 × 630, nur Name und ein Satz, kein fremdes Material) unter `site/` ablegen und `og:image` sowie `twitter:card` setzen. Geteilte Links zeigen dann eine Vorschau.
+- Keine neuen Verzeichnisse, keine Einreichungen, nichts an Preisen oder Billing.
+
 ## Immer am Ende
 - In `STAND.md` unter „Nicht geschafft“ jede Aufgabe dieses Tages nennen, die nicht erledigt wurde, mit einem Satz Grund. Ist alles erledigt, steht dort „Nichts“.
 - Tests grün, Pull Request von `claude/dutykit-ops` nach `main`, selbst mergen nach `REGELN.md`.
