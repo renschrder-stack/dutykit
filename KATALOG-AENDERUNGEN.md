@@ -2,6 +2,9 @@
 
 Öffentlich geführt, damit nachvollziehbar ist, wann und warum sich Aussagen geändert haben. Neueste zuerst.
 
+## 2026-12-04
+- **Neu `lu-ueberwachung-beschaeftigte`:** Überwachung von Beschäftigten in Luxemburg (Code du travail Art. L.261-1 in der Fassung von Art. 71 der Loi du 1er août 2018): Vorabinformation der Personalvertretung, Recht auf Vorab-Stellungnahme der CNPD binnen 15 Tagen mit aufschiebender Wirkung. Am Wortlaut der Urfassung geprüft; spätere Änderungen sind nicht geprüft. Der Katalog hat jetzt 26 Einträge.
+
 ## 2026-11-30
 - **Quellenabgleich:** 27 Quellen unverändert, 0 Abweichungen, 6 nicht prüfbar (alle sechs EUR-Lex, leere Antwort). Alle deutschen und luxemburgischen Quellen waren abrufbar.
 - **Gegenprüfung am Wortlaut, Inhalt unverändert:** `de-bestellbutton` (§ 312j BGB), `de-cookie-einwilligung` (§ 25 TDDDG), `de-rechnung` (§ 14 Abs. 4 UStG).

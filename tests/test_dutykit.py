@@ -241,7 +241,7 @@ def test_lu_gruendung_nennt_register_mit_pruefquelle():
         assert nach_id[i]["pruefstand"] == "belegt" and nach_id[i]["quelle"].startswith("https://legilux.public.lu/")
     kat = json.loads((s.HIER / "pflichten.json").read_text(encoding="utf-8"))
     for e in kat["LU"]:
-        if e["id"] in ("lu-rcs", "lu-rbe", "lu-anbieterinfo"):
+        if e["id"] in ("lu-rcs", "lu-rbe", "lu-anbieterinfo", "lu-ueberwachung-beschaeftigte"):
             assert e["pruefquellen"] and all(len(q["sha256"]) == 64 for q in e["pruefquellen"])
 
 
@@ -253,3 +253,9 @@ def test_favicon_und_vorschaubild_auf_allen_seiten():
         t = p.read_text(encoding="utf-8")
         assert 'href="/favicon.ico"' in t and t.count('property="og:image" content="https://dutykit.dev/og.png"') == 1, p
         assert 'name="twitter:card"' in t, p
+
+
+def test_lu_datenschutz_nennt_ueberwachung_von_beschaeftigten():
+    r = s.pflichten("LU", "datenschutz")
+    e = {x["id"]: x for x in r["pflichten"]}["lu-ueberwachung-beschaeftigte"]
+    assert e["pruefstand"] == "belegt" and "CNPD" in e["pflicht"] and "15 Tagen" in e["pflicht"]

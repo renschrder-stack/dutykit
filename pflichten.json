@@ -500,6 +500,26 @@
           "sha256": "5ea166767dda9a5d4b23dba8a5ec3a62e73d1219aa73d034b4bc29a3a4cb8dd1"
         }
       ]
+    },
+    {
+      "id": "lu-ueberwachung-beschaeftigte",
+      "taetigkeiten": [
+        "datenschutz"
+      ],
+      "pflicht": "Daten zur Überwachung von Beschäftigten darf der Arbeitgeber nur in den Fällen des Art. 6 Abs. 1 Buchst. a bis f DSGVO verarbeiten. Vorher muss er den gemischten Ausschuss, sonst die Personaldelegation, sonst die Inspection du travail et des mines informieren: mit genauer Beschreibung des Zwecks, der Umsetzung des Überwachungssystems, gegebenenfalls der Speicherdauer und der förmlichen Zusage, die Daten zu keinem anderen Zweck zu nutzen. Personaldelegation oder betroffene Beschäftigte können binnen 15 Tagen eine Vorab-Stellungnahme der CNPD verlangen; der Antrag hat aufschiebende Wirkung, die CNPD antwortet binnen eines Monats.",
+      "grundlage": "Code du travail Art. L.261-1 in der Fassung von Art. 71 der Loi du 1er août 2018 (Organisation der CNPD)",
+      "quelle": "https://legilux.public.lu/filestore/eli/etat/leg/loi/2018/08/01/a686/jo/fr/html/eli-etat-leg-loi-2018-08-01-a686-jo-fr-html.html",
+      "pruefstand": "belegt",
+      "geprueft": "2026-12-04",
+      "anmerkung": "Geprüft am Wortlaut der Urfassung im Journal officiel (Art. 71 der Loi du 1er août 2018). Spätere Änderungen von Art. L.261-1 Code du travail sind nicht geprüft, eine konsolidierte Fassung war nicht abrufbar. Für bestimmte Zwecke (Sicherheit und Gesundheit, Leistungskontrolle zur Lohnermittlung, Gleitzeit) verweist Abs. 3 auf weitere Vorschriften des Code du travail, die hier nicht geprüft sind.",
+      "pruefquellen": [
+        {
+          "url": "https://legilux.public.lu/filestore/eli/etat/leg/loi/2018/08/01/a686/jo/fr/html/eli-etat-leg-loi-2018-08-01-a686-jo-fr-html.html",
+          "anker": "« L. 261-1. (1) Le traitement de données à caractère personnel à des fins de surveillance des salariés",
+          "ende": "Chapitre 2 - Disposition abrogatoire",
+          "sha256": "4a8bbce5dce411b95661404a231e90d529905698b780416213b5f35661960425"
+        }
+      ]
     }
   ],
   "_pruefung": {
