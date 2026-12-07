@@ -2,6 +2,10 @@
 
 Öffentlich geführt, damit nachvollziehbar ist, wann und warum sich Aussagen geändert haben. Neueste zuerst.
 
+## 2026-12-07
+- **Quellenabgleich:** 28 Quellen unverändert, 6 nicht prüfbar (alle sechs EUR-Lex, leere Antwort). Eine Abweichung bei § 257 HGB, geklärt (nächste Zeile).
+- **Gegenprüfung `de-aufbewahrung`:** Die Prüfsumme der Seite zu § 257 HGB wich ab. Der Eintrag stützt sich auf Absatz 4 und 5; deren Wortlaut wurde am 07.12. abgerufen und stimmt mit dem Eintrag überein (zehn, acht und sechs Jahre; Beginn mit dem Schluss des Kalenderjahres). Ebenfalls am Wortlaut geprüft: § 147 Abs. 3 AO und § 14b Abs. 1 UStG. Welcher andere Teil der Seite sich geändert hat, ließ sich nicht feststellen, weil der frühere Text nicht gespeichert ist. Die Prüfsumme überwacht bei § 257 HGB jetzt nur noch Absatz 4 und 5. Inhalt des Eintrags unverändert.
+
 ## 2026-12-04
 - **Neu `lu-ueberwachung-beschaeftigte`:** Überwachung von Beschäftigten in Luxemburg (Code du travail Art. L.261-1 in der Fassung von Art. 71 der Loi du 1er août 2018): Vorabinformation der Personalvertretung, Recht auf Vorab-Stellungnahme der CNPD binnen 15 Tagen mit aufschiebender Wirkung. Am Wortlaut der Urfassung geprüft; spätere Änderungen sind nicht geprüft. Der Katalog hat jetzt 26 Einträge.
 

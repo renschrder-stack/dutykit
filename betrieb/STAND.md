@@ -1,6 +1,6 @@
 # DutyKit: Stand
 
-Stand: 2026-12-04. Der Agent schreibt diese Seite bei jedem Lauf neu. Kurze Sätze, keine Erklärungen.
+Stand: 2026-12-07. Der Agent schreibt diese Seite bei jedem Lauf neu. Kurze Sätze, keine Erklärungen.
 
 ## Läuft allein
 | Was | Wer | Wann |
@@ -26,13 +26,13 @@ Stand: 2026-12-04. Der Agent schreibt diese Seite bei jedem Lauf neu. Kurze Sät
 | Alles, was Geld kostet | nur der Inhaber |
 
 ## Zahlen
-Abgerufen am 04.12.2026.
-- Aufrufe 28.11.–04.12.: 17 ohne Prüfsonden. Vorwoche (21.–27.11.): 34. Veränderung: −50 %.
-- Je Werkzeug: katalog_status 14, angebot 1, werbung_vorpruefen 1, pflichten 1.
-- Prüfsonden: 26 (Vorwoche 30).
-- Seitenaufrufe der Website 28.11.–04.12.: 24 (Startseite 18, Leitfäden und Blog zusammen 6). Vorwoche: 23.
+Abgerufen am 07.12.2026.
+- Aufrufe 01.–07.12.: 20 ohne Prüfsonden. Vorwoche (24.–30.11.): 23. Veränderung: −13 %.
+- Je Werkzeug: katalog_status 15, angebot 4, pflichten 1.
+- Prüfsonden: 23 (Vorwoche 30).
+- Seitenaufrufe der Website 01.–07.12.: 40 (Startseite 19, Leitfäden und Blog 14, Impressum und Datenschutz 7). Vorwoche: 29.
 - Katalog: 26 von 26 Einträgen belegt.
-- Quellenabgleich: zuletzt 30.11. (27 unverändert, 0 Abweichungen, 6 nicht prüfbar). Nächster am Montag.
+- Quellenabgleich 07.12.: 28 unverändert, 0 Abweichungen offen, 6 nicht prüfbar (alle EUR-Lex). Eine Abweichung bei § 257 HGB geprüft und geklärt.
 - Server: gesund. Tests: 30 bestanden.
 
 ## Verzeichnisse
@@ -47,16 +47,18 @@ Abgerufen am 04.12.2026.
 - mcp.so: nicht möglich ohne Geld (39 $).
 
 ## Zuletzt erledigt
-Lauf vom 04.12.2026:
-- Backlog Punkt 1 (Luxemburg): neuer Eintrag zur Überwachung von Beschäftigten. Der Arbeitgeber muss vorher die Personalvertretung informieren; die CNPD kann binnen 15 Tagen angerufen werden. Am Gesetzestext geprüft, mit Test.
-- Der Katalog hat jetzt 26 Einträge.
-- `llms.txt` nennt jetzt alle acht Tätigkeiten.
-- Verzeichnisse geprüft.
+Lauf vom 07.12.2026:
+- Quellenabgleich. Die Seite zu § 257 HGB hatte sich geändert; die Absätze 4 und 5, auf die sich der Eintrag stützt, stimmen weiter.
+- Eintrag zur Aufbewahrung am Wortlaut geprüft (§ 147 AO, § 14b UStG, § 257 HGB).
+- EU-Änderungen gesucht: nichts Neues beschlossen.
+- LinkedIn-Text zur Aufbewahrung von Rechnungen (§ 14b UStG) für Donnerstag, 10.12., gemailt (Versandkennung S58).
+- Wochenbericht KW 50 geschrieben und gemailt.
 
 ## Nicht geschafft
 - Einreichung: keine. Formulare ausgeschöpft, Pull Requests in fremden Repositories kann der Agent nicht stellen.
-- Der Rest des Backlogs ist blockiert. Rechnungsangaben und Rechnungsprüfung für Luxemburg: Die konsolidierte Loi TVA ist nicht abrufbar. Frankreich: legifrance.gouv.fr antwortet mit HTTP 403. Belgien: ejustice.just.fgov.be verlangt eine Bildabfrage. Stripe-Webhook: berührt einen geschützten Pfad.
+- Katalog: nur 1 Eintrag am Wortlaut geprüft statt bis zu 8.
 
 ## Braucht Sie
 - Weiterhin offen seit 25.11.: Antwort im Pull Request https://github.com/punkpeye/awesome-mcp-servers/pull/19292. Fertiger Text: „The Glama score badge is now in the repository README, and dutykit.dev links to the Glama listing.“
 - Weiterhin offen seit 27.11.: Weitere Verzeichnisse gehen nur per Pull Request von Ihrem GitHub-Konto. Nächster Kandidat: awesome-remote-mcp-servers, die fertige Zeile steht in `betrieb/VERZEICHNISSE.md`.
+- Neu: Der Backlog ist blockiert (siehe `REGELN.md`). Für die Freitage braucht es einen neuen Auftrag oder die Entscheidung, dass der Freitag bis auf Weiteres nur prüft.
