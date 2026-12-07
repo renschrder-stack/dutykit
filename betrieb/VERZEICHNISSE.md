@@ -1,6 +1,6 @@
 # Verzeichnisse: Eintragstexte und Stand
 
-Alle Texte sind wahrheitsgemäß zum Stand 2026-12-04 (Katalog: DE, LU, EU; kostenlose Beta; kein Konto nötig).
+Alle Texte sind wahrheitsgemäß zum Stand 2026-12-07 (Katalog: DE, LU, EU; kostenlose Beta; kein Konto nötig).
 
 ## Fertige Texte (zum Einfügen)
 
@@ -34,16 +34,16 @@ Höchstens eine alle 48 Stunden. Vor jeder Einreichung diese Liste lesen.
 | 2026-11-23 06:16 | mcp.directory | Formular `https://mcp.directory/submit` (GitHub-Adresse und Kurzbeschreibung, keine E-Mail angegeben) | Antwort der Seite: „Server submitted for review!“, Veröffentlichung laut Seite binnen 24 Stunden. Vorher geprüft: Suche nach „dutykit“ ergab „No servers found“ |
 | 2026-11-25 06:17 | mcpservers.org | Formular `https://mcpservers.org/submit`, kostenlose Variante (Name, Kategorie „Other“, Kurzbeschreibung, GitHub-Adresse, Registry-Name, Endpoint `https://dutykit.dev/mcp` ohne Anmeldung, Kontakt `hallo@dutykit.dev`) | Antwort der Seite: „Submission Successful!“, Prüfung laut Seite binnen 2 Wochen, Nachricht an die Kontaktadresse. Vorher geprüft: Websuche auf mcpservers.org nach „dutykit“ ohne Treffer (die Suche der Seite selbst ist für automatische Abrufe gesperrt) |
 
-**Stand 04.12.:** Keine Einreichung seit 25.11. Die kostenlosen Formulare sind ausgeschöpft. Übrig sind Pull Requests in fremden Repositories (awesome-remote-mcp-servers, Docker MCP Catalog, ToolHive-Katalog). Der GitHub-Zugang des Agenten gilt nur für `renschrder-stack/dutykit`. Der einmalige Auftrag vom 30.11. sagt außerdem: keine neuen Verzeichnisse, keine Einreichungen.
+**Stand 07.12.:** Keine Einreichung seit 25.11. Die kostenlosen Formulare sind ausgeschöpft. Übrig sind Pull Requests in fremden Repositories (awesome-remote-mcp-servers, Docker MCP Catalog, ToolHive-Katalog). Der GitHub-Zugang des Agenten gilt nur für `renschrder-stack/dutykit`. Der einmalige Auftrag vom 30.11. sagt außerdem: keine neuen Verzeichnisse, keine Einreichungen.
 
-## Stand je Verzeichnis (geprüft im Lauf 2026-12-04)
+## Stand je Verzeichnis (geprüft im Lauf 2026-12-07)
 
-| Verzeichnis | Stand 2026-12-04 |
+| Verzeichnis | Stand 2026-12-07 |
 |---|---|
 | Offizielle MCP-Registry | **eingetragen**: `io.github.renschrder-stack/dutykit` 0.2.0 ist `isLatest`. Alter Eintrag `io.github.r08150816s-star/dutykit` 0.1.0 steht weiter |
 | Glama | **eingetragen**: Abzeichen zeigt „rated A“. Abzeichen im README, Website verlinkt den Eintrag |
-| awesome-mcp-servers | **offen, wartet auf die Antwort des Inhabers**: Betreuer bat am 23.11. um das Glama-Abzeichen im README und eine Erwähnung im Pull Request https://github.com/punkpeye/awesome-mcp-servers/pull/19292. Das Abzeichen ist seit 25.11. da. Am 04.12. keine neue Nachricht im Pull Request |
-| mcp.directory | **eingereicht am 23.11.**, am 04.12. noch nicht sichtbar (Suche: „No servers found“) |
+| awesome-mcp-servers | **offen, wartet auf die Antwort des Inhabers**: Betreuer bat am 23.11. um das Glama-Abzeichen im README und eine Erwähnung im Pull Request https://github.com/punkpeye/awesome-mcp-servers/pull/19292. Das Abzeichen ist seit 25.11. da. Am 07.12. keine neue Nachricht im Pull Request |
+| mcp.directory | **eingereicht am 23.11.**, am 07.12. noch nicht sichtbar (Suche: „No servers found“) |
 | mcpservers.org | **eingereicht am 25.11.**, Prüfung laut Seite binnen 2 Wochen; Sichtbarkeit nicht prüfbar (Suche der Seite ist für automatische Abrufe gesperrt) |
 | PulseMCP | **nicht prüfbar**: „Access Denied“ |
 | Smithery | **nicht eingetragen**: Suche zeigt „0 servers“ |

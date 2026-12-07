@@ -14,11 +14,11 @@ Jede Woche entsteht ein Beitrag. Der Agent plant ihn in Postiz für Donnerstag 0
 - 2026-11-19: Verpackungsregister (VerpackDG). Erschienen am 19.11.2026 (aus Postiz nachgetragen, Entwurf liegt nicht im Repo).
 - 2026-11-23: Werbung per E-Mail und Telefon (§ 7 UWG). In Postiz eingeplant für 26.11.2026; ob er erschienen ist, ist nicht prüfbar (Postiz gekündigt).
 - 2026-11-30: Bestellbutton (§ 312j BGB). Dem Inhaber gemailt am 02.12.2026 für Donnerstag, 03.12.2026.
+- 2026-12-07: Aufbewahrung von Rechnungen, acht Jahre (§ 14b UStG). Dem Inhaber gemailt für Donnerstag, 10.12.2026.
 
 ## Themenvorrat (jeweils vor dem Schreiben gegen die Quelle neu prüfen)
 - 30-Tage-Preis bei Preisermäßigung (§ 11 PAngV).
 - Cookies und Einwilligung (§ 25 TDDDG).
-- Aufbewahrung von Rechnungen: 8 Jahre (§ 14b UStG).
 - KI-Hinweis (AI Act Art. 50 Abs. 1): Menschen sagen, dass sie mit einer KI sprechen.
 - Barrierefreiheit im Onlinehandel (BFSG) und die Ausnahme für Kleinstunternehmen.
 - Produktsicherheit online (GPSR Art. 19).
