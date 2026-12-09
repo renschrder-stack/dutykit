@@ -16,6 +16,9 @@ Er stellt keine Rückfragen. Was nur der Inhaber kann, steht im Wochenbericht un
 7. **LinkedIn:** einen Beitrag schreiben und dem Inhaber mailen, nicht einplanen (Postiz gekündigt, Veröffentlichung von Hand über die Seite PontoIt; Ablauf: `betrieb/linkedin/ABLAUF.md`).
 8. **Wochenbericht:** `betrieb/berichte/JJJJ-KWnn.md` schreiben und per Mail an den Inhaber senden. Danach prüfen, dass die Mail wirklich raus ist (Antwort des Mail-Werkzeugs lesen). Im Bericht und in `STAND.md` steht nur dann „gemailt“, wenn das Werkzeug den Versand bestätigt hat; sonst steht dort „Mail nicht gesendet“ mit dem Fehler, und es geht eine Push-Nachricht raus.
 
+8a. **Zahlen im Bericht:** Sobald vorhanden, nennt der Bericht zusätzlich: unterschiedliche Aufrufer je Werkzeug, Herkunft der Besucher nach Domain, Donnerstag und Freitag im Vergleich zu den übrigen Tagen, Klicks auf den nächsten Schritt.
+8b. **Erster Montag im Monat:** die Abzüge unter `quellen/` erneuern.
+
 ## Zusätzlich mittwochs: Sichtbarkeit (Pflicht, nicht verschieben)
 9. **Neue Seite:** genau einen neuen Leitfaden unter `site/blog/` veröffentlichen, zu einer Frage, die Agenten oder Entwickler wirklich stellen. Nur belegte Inhalte. Mit Zählbild, Eintrag in `site/blog/index.html`, `site/sitemap.xml` und `site/llms.txt`.
 10. **Verlinken:** die neue Seite von mindestens zwei bestehenden Seiten aus verlinken (Startseite, verwandte Leitfäden, README).
@@ -23,7 +26,7 @@ Er stellt keine Rückfragen. Was nur der Inhaber kann, steht im Wochenbericht un
 12. **Wettbewerb:** zwei vergleichbare Server ansehen, höchstens eine Verbesserung ableiten.
 
 ## Zusätzlich freitags: Weiterentwickeln (Pflicht, nicht verschieben)
-13. **Backlog:** genau einen Punkt aus dem Backlog in `REGELN.md` fertig umsetzen, mit Tests. Ist der oberste Punkt blockiert, den nächsten nehmen und den Grund in `STAND.md` nennen.
+13. **Backlog:** genau einen Punkt aus dem Backlog in `REGELN.md` fertig umsetzen, mit Tests. Zuerst die Punkte aus dem Auftrag vom 09.12.2026, in der dortigen Reihenfolge. Ist ein Punkt blockiert, den nächsten nehmen und den Grund in `STAND.md` nennen.
 
 ## Immer am Ende
 - In `STAND.md` unter „Nicht geschafft“ jede Aufgabe dieses Tages nennen, die nicht erledigt wurde, mit einem Satz Grund. Ist alles erledigt, steht dort „Nichts“.

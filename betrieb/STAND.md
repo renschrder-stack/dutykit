@@ -59,4 +59,3 @@ Lauf vom 09.12.2026:
 ## Braucht Sie
 - Weiterhin offen seit 25.11.: Antwort im Pull Request https://github.com/punkpeye/awesome-mcp-servers/pull/19292. Fertiger Text: „The Glama score badge is now in the repository README, and dutykit.dev links to the Glama listing.“
 - Weiterhin offen seit 27.11.: Weitere Verzeichnisse gehen nur per Pull Request von Ihrem GitHub-Konto. Nächster Kandidat: awesome-remote-mcp-servers, die fertige Zeile steht in `betrieb/VERZEICHNISSE.md`.
-- Weiterhin offen seit 07.12.: Der Backlog ist blockiert (siehe `REGELN.md`). Für die Freitage braucht es einen neuen Auftrag oder die Entscheidung, dass der Freitag bis auf Weiteres nur prüft.

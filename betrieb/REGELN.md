@@ -5,7 +5,7 @@ Ein einziger Agent pflegt DutyKit. Was er wann tut, steht in `betrieb/AUFGABEN.m
 Ziel: DutyKit soll als verlässliche, ehrlich gekennzeichnete Rechtsquelle für KI-Agenten wachsen. Qualität vor Menge.
 
 ## Unverhandelbar
-- Ein Eintrag ist nur `belegt`, wenn der Wortlaut der Primärquelle in dieser Sitzung abgerufen und verglichen wurde. Sonst `zu_pruefen` mit Anmerkung, was offen ist. Nie raten, nie Quellen erfinden.
+- Ein Eintrag ist nur `belegt`, wenn der Wortlaut der Primärquelle in dieser Sitzung abgerufen und verglichen wurde. Als abgerufen gilt auch ein Abzug des amtlichen Textes unter `quellen/`, der höchstens 35 Tage alt ist und dessen Quelle, Abrufdatum und Prüfsumme dort vermerkt sind (Auftrag des Inhabers vom 09.12.2026). Sonst `zu_pruefen` mit Anmerkung, was offen ist. Nie raten, nie Quellen erfinden.
 - Keine Rechtsberatung formulieren; keine Eingaben der Nutzer speichern.
 - Nichts mit Kosten, Zahlungen, Konten, DNS oder Server-Deploy ohne ausdrückliche Freigabe des Inhabers. Kein Geld ausgeben (keine bezahlten Einträge, kein Glama Boost, keine Abos); solche Möglichkeiten nur im Wochenbericht vorschlagen.
 - Billing bleibt aus (`billing: false`), bis der Inhaber meldet, dass die Niederlassungsgenehmigung in Luxemburg vorliegt. Geld verdienen bleibt das Ziel: Vorarbeiten (Code, Tests, Texte) sind erlaubt, Einschalten nicht.
@@ -62,6 +62,18 @@ Datei `betrieb/berichte/JJJJ-KWnn.md` im Pull Request des Laufs (nach dem Merge 
 Zustellung: Den Bericht per Mail an die Adresse des Inhabers senden (Mail-Werkzeug per ToolSearch nach `send_email` bzw. `send_message` suchen; nur an den Inhaber selbst, Betreff „DutyKit Wochenbericht KWnn“). Fehlt ein Mail-Werkzeug, genau eine PushNotification mit den drei wichtigsten Zahlen und dem Link zum Pull Request. Den Bericht zusätzlich vollständig als Abschlussnachricht ausgeben.
 
 ## Backlog (nach Wert)
+
+### Auftrag des Inhabers vom 09.12.2026 (zuerst, ein Punkt je Freitag, in dieser Reihenfolge)
+Ziel: Bis Januar gibt es echte Datenpunkte, an denen sich entscheiden lässt, was wirkt.
+
+1. **Echte Nutzer statt Aufrufe.** Je Tag und Werkzeug zählen, wie viele unterschiedliche Aufrufer es waren. Kennung: Hash aus IP-Adresse, User-Agent und einem Zufallswert, der jeden Tag um Mitternacht UTC neu gewürfelt und nie gespeichert wird. Kennungen liegen nur im Arbeitsspeicher; auf die Platte kommt nur die Zahl je Tag. `/health` zeigt die Zahl neben den Aufrufen. Prüfsonden und der Prüfagent zählen nicht mit. Mit Tests. Datenschutzseite um einen kurzen, zutreffenden Absatz ergänzen.
+2. **Woher kommen Besucher, und an welchem Tag.** (a) Herkunft je Seitenaufruf zählen: nur die Domain der verweisenden Seite, nie die volle Adresse, nie eine IP. Zuerst den Weg über das Zählbild gehen (kein Eingriff in `deploy/`). Geht es nur über das Caddy-Log, bleibt der Pull Request offen (geschützter Pfad). (b) `/health` zeigt Seitenaufrufe je Tag der letzten 28 Tage. Der Wochenbericht nennt dann: Herkunft nach Domain, und Donnerstag plus Freitag im Vergleich zu den übrigen Tagen.
+3. **Klarer nächster Schritt auf der Website.** Startseite und jeder Leitfaden bekommen genau einen deutlichen nächsten Schritt (zum Beispiel „In einer Minute verbinden“ mit Kopierknopf für die Adresse, dazu Kontakt per Mail). Klicks darauf zählen wie Seitenaufrufe, ohne IP und Cookie. Der Wochenbericht nennt Seitenaufrufe und Klicks nebeneinander.
+4. **Gesetzestexte als Abzug im Repo.** Ordner `quellen/` mit den konsolidierten amtlichen Texten, die sich nicht zuverlässig live abrufen lassen (zuerst: Luxemburg Loi TVA, dann Frankreich und Belgien). Je Datei: amtliche Quelle, Abrufdatum, Prüfsumme. Erneuern am ersten Montag jedes Monats. Der Agent prüft Einträge gegen den Abzug. Beschaffung: amtliche Datei-Downloads und offene Datenangebote der Staaten versuchen (keine Sperren umgehen, keine Bildabfragen lösen). Lässt sich ein Text nicht beschaffen, steht unter „Braucht Sie“, welche Datei der Inhaber von welcher Adresse herunterladen und in `quellen/` ablegen soll. Danach sind die Punkte unter „Wartet auf Punkt 4“ wieder offen.
+
+**LinkedIn-Entscheidung:** Sobald vier Wochenberichte Tageswerte enthalten, steht im Bericht ein Satz: Muster an Donnerstag und Freitag erkennbar, ja oder nein. Bei nein schlägt der Agent vor, LinkedIn auf einen Beitrag im Monat zurückzufahren.
+
+### Wartet auf Punkt 4
 1. LU-Einträge mit gesicherter legilux-Quelle: RCS und RBE (27.11.2026) und Überwachung von Beschäftigten mit CNPD-Verfahren (04.12.2026) sind im Katalog. Offen und blockiert: Rechnungsangaben (braucht die konsolidierte Loi TVA; über den Dateispeicher von Legilux ist nur die Urfassung von 1979 abrufbar).
 2. FR und BE (Kataloglücke laut README). Stand 04.12.2026 blockiert: legifrance.gouv.fr antwortet mit HTTP 403, ejustice.just.fgov.be verlangt eine Bildabfrage. Bei jedem Freitagslauf kurz erneut prüfen.
 3. `rechnung_vorpruefen` für LU. Blockiert aus demselben Grund wie die Rechnungsangaben in Punkt 1.
