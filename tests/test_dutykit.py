@@ -259,3 +259,8 @@ def test_lu_datenschutz_nennt_ueberwachung_von_beschaeftigten():
     r = s.pflichten("LU", "datenschutz")
     e = {x["id"]: x for x in r["pflichten"]}["lu-ueberwachung-beschaeftigte"]
     assert e["pruefstand"] == "belegt" and "CNPD" in e["pflicht"] and "15 Tagen" in e["pflicht"]
+
+
+def test_katalog_status_nennt_naechsten_schritt():
+    st = s.katalog_status()
+    assert "pflichten(" in st["naechster_schritt"] and "rechnung_vorpruefen" in st["naechster_schritt"]

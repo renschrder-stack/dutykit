@@ -71,7 +71,8 @@ For the obligations themselves use `pflichten`.
 
 Returns per country (DE, LU, EU): total, `belegt` (compared with the legal text), `zu_pruefen` (not yet verified),
 `veraltet` (older than `max_alter_tage`, default 120 days) and the oldest check date; plus `quellenabgleich`, the last
-automatic comparison of primary sources against stored checksums (date, unchanged, deviations, not checkable)."""
+automatic comparison of primary sources against stored checksums (date, unchanged, deviations, not checkable), and
+`naechster_schritt`, which names the tools to call next."""
     land_stand = {}
     for land, liste in KATALOG.items():
         if land.startswith("_"):
@@ -82,7 +83,11 @@ automatic comparison of primary sources against stored checksums (date, unchange
                             "aeltestes_pruefdatum": min(e["geprueft"] for e in liste)}
     return {"laender": land_stand, "max_alter_tage": MAX_ALTER_TAGE, "quellenabgleich": KATALOG.get("_pruefung"),
             "verfahren": "Primärquellen werden wöchentlich abgerufen und mit der Prüfsumme vom Prüfzeitpunkt verglichen; "
-                         "bei Abweichung wird der Eintrag geprüft und angepasst.", "hinweis": HINWEIS}
+                         "bei Abweichung wird der Eintrag geprüft und angepasst.",
+            "naechster_schritt": "Pflichten abrufen mit pflichten(land, taetigkeit), z. B. pflichten('DE', 'rechnung') "
+                                 "oder pflichten('LU', 'gruendung'). Vor einer Rechnung: rechnung_vorpruefen. "
+                                 "Vor Werbung per E-Mail oder Telefon: werbung_vorpruefen.",
+            "hinweis": HINWEIS}
 
 
 def _protokoll(werkzeug: str, verantwortlich: str, eingabe: dict, ergebnis: dict) -> dict:

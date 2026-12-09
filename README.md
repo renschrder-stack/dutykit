@@ -8,7 +8,7 @@
 EU business duties for AI agents. A remote MCP server that tells an agent which business rules apply in Germany, Luxembourg and the EU, with the legal source for every line, and lets it pre-check an invoice, a marketing message or a call before it acts.
 
 **Endpoint:** `https://dutykit.dev/mcp` (Streamable HTTP, public beta, free, no account, 200 tool calls per day per IP, no inputs stored)
-**Docs:** https://dutykit.dev · https://dutykit.dev/llms.txt · [Guides](https://dutykit.dev/blog/), newest: [the order button in German online shops (§ 312j BGB)](https://dutykit.dev/blog/order-button-wording-germany.html)
+**Docs:** https://dutykit.dev · https://dutykit.dev/llms.txt · [Guides](https://dutykit.dev/blog/), newest: [discounts and the 30-day lowest price in German shops (§ 11 PAngV)](https://dutykit.dev/blog/discount-30-day-lowest-price-germany.html)
 
 ## Connect
 
