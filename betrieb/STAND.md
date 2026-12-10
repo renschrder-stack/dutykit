@@ -58,3 +58,4 @@ Lauf vom 09.12.2026:
 - Einreichung: keine. Formulare ausgeschöpft, Pull Requests in fremden Repositories kann der Agent nicht stellen.
 
 ## Braucht Sie
+Nichts.
