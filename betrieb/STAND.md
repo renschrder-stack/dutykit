@@ -40,10 +40,11 @@ Abgerufen am 09.12.2026.
 - Glama: eingetragen, Note A.
 - mcp.directory: am 23.11. eingereicht, noch nicht sichtbar.
 - mcpservers.org: am 25.11. eingereicht, Sichtbarkeit nicht prüfbar.
-- awesome-mcp-servers: offen, wartet auf Ihre Antwort (siehe „Braucht Sie“).
+- awesome-mcp-servers: Inhaber hat am 09./10.12. geantwortet und die Beschreibung ergänzt. Alle Prüfungen bestanden. Wartet auf den Betreuer.
 - PulseMCP: nicht prüfbar (Seite sperrt automatische Abrufe).
 - Smithery: nicht eingetragen.
-- awesome-remote-mcp-servers: nicht eingetragen.
+- awesome-remote-mcp-servers (jaw9c): Pull Request am 10.12. vom Inhaber gestellt.
+- awesome-remote-mcp-servers (punkpeye): laut Mail vom 17.11. eingetragen, noch nicht nachgeprüft.
 - mcp.so: nicht möglich ohne Geld (39 $).
 
 ## Zuletzt erledigt
@@ -57,5 +58,3 @@ Lauf vom 09.12.2026:
 - Einreichung: keine. Formulare ausgeschöpft, Pull Requests in fremden Repositories kann der Agent nicht stellen.
 
 ## Braucht Sie
-- Weiterhin offen seit 25.11.: Antwort im Pull Request https://github.com/punkpeye/awesome-mcp-servers/pull/19292. Fertiger Text: „The Glama score badge is now in the repository README, and dutykit.dev links to the Glama listing.“
-- Weiterhin offen seit 27.11.: Weitere Verzeichnisse gehen nur per Pull Request von Ihrem GitHub-Konto. Nächster Kandidat: awesome-remote-mcp-servers, die fertige Zeile steht in `betrieb/VERZEICHNISSE.md`.

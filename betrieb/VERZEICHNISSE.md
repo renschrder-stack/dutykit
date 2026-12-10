@@ -47,7 +47,8 @@ Höchstens eine alle 48 Stunden. Vor jeder Einreichung diese Liste lesen.
 | mcpservers.org | **eingereicht am 25.11.**, Prüfung laut Seite binnen 2 Wochen; Sichtbarkeit nicht prüfbar (Suche der Seite ist für automatische Abrufe gesperrt) |
 | PulseMCP | **nicht prüfbar**: „Access Denied“ |
 | Smithery | **nicht eingetragen**: Suche zeigt „0 servers“ |
-| awesome-remote-mcp-servers (jaw9c) | **nicht eingetragen**. Eintragstext unten; Pull Request kann der Agent nicht stellen |
+| awesome-remote-mcp-servers (jaw9c) | **Pull Request vom Inhaber am 10.12.2026 gestellt** (Zweig `add-dutykit` in `renschrder-stack/awesome-remote-mcp-servers-1`, Zeile am Tabellenende, Kategorie „Legal & Compliance“, „Open“). Im nächsten Lauf prüfen, ob die Liste „DutyKit“ enthält |
+| awesome-remote-mcp-servers (punkpeye) | **laut GitHub-Mail vom 17.11.2026 eingetragen** (Pull Request 4375 angenommen). Bisher hier nicht geführt. Im nächsten Lauf an der Liste selbst prüfen und den Stand berichtigen |
 | mcp.so | **zurückgestellt**: nur bezahlte Einreichung (39 $) |
 
 ## Weitere Fundstellen (Recherche 2026-11-18, Angaben Dritter, vor dem Einreichen auf der jeweiligen Seite prüfen)
