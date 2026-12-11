@@ -13,7 +13,7 @@ Er stellt keine Rückfragen. Was nur der Inhaber kann, steht im Wochenbericht un
 
 ## Zusätzlich montags
 6. **Katalog:** Quellenabgleich, EU-Änderungen suchen, bis zu 8 Einträge am Gesetzestext prüfen.
-7. **LinkedIn:** einen Beitrag schreiben und dem Inhaber mailen, nicht einplanen (Postiz gekündigt, Veröffentlichung von Hand über die Seite PontoIt; Ablauf: `betrieb/linkedin/ABLAUF.md`).
+7. **LinkedIn:** nicht mehr Aufgabe dieses Agenten (Entscheidung des Inhabers vom 11.12.2026). Die LinkedIn-Seite PontoIt bespielt allein der Auftrag „LinkedIn-Post PontoIt“ im Repo `pontoit-betrieb`; der DutyKit-Beitrag ist dort der Donnerstag. Hier kein Beitrag, keine Mail, nichts in Postiz.
 8. **Wochenbericht:** `betrieb/berichte/JJJJ-KWnn.md` schreiben und per Mail an den Inhaber senden. Danach prüfen, dass die Mail wirklich raus ist (Antwort des Mail-Werkzeugs lesen). Im Bericht und in `STAND.md` steht nur dann „gemailt“, wenn das Werkzeug den Versand bestätigt hat; sonst steht dort „Mail nicht gesendet“ mit dem Fehler, und es geht eine Push-Nachricht raus.
 
 8a. **Zahlen im Bericht:** Sobald vorhanden, nennt der Bericht zusätzlich: unterschiedliche Aufrufer je Werkzeug, Herkunft der Besucher nach Domain, Donnerstag und Freitag im Vergleich zu den übrigen Tagen, Klicks auf den nächsten Schritt.

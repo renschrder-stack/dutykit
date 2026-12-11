@@ -15,7 +15,7 @@ Stand: 2026-12-11. Der Agent schreibt diese Seite bei jedem Lauf neu. Kurze Sät
 | Katalog pflegen | Agent | montags |
 | Neue Seite, Verlinkung, Auswertung | Agent | mittwochs |
 | Weiterentwickeln | Agent | freitags |
-| LinkedIn-Beitrag einplanen | Agent | montags, erscheint donnerstags 09:15 |
+| LinkedIn-Beitrag zu DutyKit | Auftrag „LinkedIn-Post PontoIt“ (Repo pontoit-betrieb) | donnerstags, eingeplant für 11:47 |
 | Wochenbericht mailen | Agent | montags |
 
 ## Läuft nicht allein

@@ -1,6 +1,6 @@
 # LinkedIn-Beiträge zu DutyKit: Regeln und Themenplan
 
-Jede Woche entsteht ein Beitrag. Der Agent plant ihn in Postiz für Donnerstag 09:15 Uhr ein (Ablauf: `ABLAUF.md`). René kann ihn bis dahin im Postiz-Kalender stoppen.
+**Seit 11.12.2026 nicht mehr in Gebrauch.** Der DutyKit-Beitrag ist der Donnerstag im Auftrag „LinkedIn-Post PontoIt“ (Repo `pontoit-betrieb`, Datei `auftraege/linkedin-donnerstag-dutykit.md`). Dort steht die maßgebliche Kopie dieser Regeln, des Themenvorrats und der behandelten Themen. Der DutyKit-Agent pflegt diese Datei nicht mehr; sie bleibt als Verlauf stehen.
 
 ## Regeln (René Schröders Stil und seine Vorgaben)
 - Stil: Skill `schreibstil-rene`, danach `humanize-writing`. Fall vor These, ein Alltagsbild, der Einwand direkt daneben, Schluss bei einer Zuständigkeit oder offenen Frage. 120 bis 220 Wörter, ungleicher Satzrhythmus.
