@@ -11,7 +11,7 @@ Steht aktuell in `betrieb/STAND.md`. Ein einziger Agent pflegt DutyKit (Montag, 
 ## 3. Wo was liegt
 
 **Repository:** https://github.com/renschrder-stack/dutykit (öffentlich, Branch `main` = was live geht).
-- `pflichtwerk_server.py`: die Tools. `app.py`: HTTP-Betrieb, Tageslimit, `/health` mit Nutzungszahlen und Seitenaufrufen (Zählbild `/mcp/z.gif`, ohne IP und Cookie). `billing.py`: Bezahlstufe (aus).
+- `pflichtwerk_server.py`: die Tools. `app.py`: HTTP-Betrieb, Tageslimit, `/health` mit Nutzungszahlen, unterschiedlichen Aufrufern je Tag (Hash mit täglich neuem Zufallswert, nur die Zahl wird gespeichert) und Seitenaufrufen (Zählbild `/mcp/z.gif`, ohne IP und Cookie). `billing.py`: Bezahlstufe (aus).
 - `pflichten.json`: der Katalog (Quelle, Prüfdatum, Prüfstand, Prüfsummen). `angebot.json`: Preisentwurf, Pakete, Empfehlungstext für Agenten.
 - `scripts/katalog_pruefen.py` (Format), `scripts/quellen_pruefen.py` (Gesetzestexte gegen Prüfsummen), `scripts/awesome-mcp-eintrag.sh`.
 - `deploy/`: Docker, Caddy, `auto-update.sh`, `install-auto-update.sh`. `Dockerfile` im Hauptordner: lokaler Modus (stdio) für Glama.
