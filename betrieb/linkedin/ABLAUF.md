@@ -1,5 +1,7 @@
 # LinkedIn-Beitrag: Ablauf
 
+**Außer Kraft seit 11.12.2026.** Der DutyKit-Agent schreibt und mailt keine LinkedIn-Beiträge mehr. Die Seite PontoIt bespielt allein der Auftrag „LinkedIn-Post PontoIt“ im Repo `pontoit-betrieb`; der DutyKit-Beitrag ist dort der Donnerstag (`auftraege/linkedin-donnerstag-dutykit.md`). Der folgende Ablauf steht nur noch zur Nachvollziehbarkeit hier.
+
 Montags. Ein Beitrag pro Woche als Themenblock für die LinkedIn-Seite „PontoIt“. Seit 24.11.2026 wird nichts mehr eingeplant oder veröffentlicht: Postiz ist gekündigt, eine direkte LinkedIn-Anbindung gibt es vorerst nicht. Der Agent schreibt den Text und mailt ihn dem Inhaber; René veröffentlicht ihn von Hand, donnerstags 09:15 Uhr (Luxemburg), über die Seite „PontoIt“.
 
 1. **Thema wählen:** `themenplan.md` lesen. Vorrang hat eine Gesetzes- oder Katalogänderung der letzten 14 Tage (`KATALOG-AENDERUNGEN.md`), sonst das nächste Thema aus dem Vorrat. Vorher die Dateien der letzten vier Wochen in `betrieb/linkedin/` ansehen und fehlende Themen unter „Bereits entworfen“ nachtragen. Kein Thema doppelt.
