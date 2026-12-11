@@ -52,7 +52,7 @@ Steht aktuell in `betrieb/STAND.md`. Ein einziger Agent pflegt DutyKit (Montag, 
 
 **Eine Routine pausieren oder ändern:** claude.ai/code → geplante Aufgaben (Routinen). Dort lässt sich jede der drei DutyKit-Routinen pausieren, sofort ausführen oder ändern.
 
-**Den LinkedIn-Beitrag stoppen oder ändern:** Im Postiz-Kalender den Beitrag öffnen und löschen oder bearbeiten, bis zur Veröffentlichung (Donnerstag 09:15 Uhr).
+**Den LinkedIn-Beitrag stoppen oder ändern:** Seit 11.12.2026 plant der Auftrag „LinkedIn-Post PontoIt“ (Repo `pontoit-betrieb`) den DutyKit-Beitrag donnerstags für 11:47 Uhr ein. Stoppen: im Postiz-Kalender den Beitrag löschen oder bearbeiten, oder dem Auftrag „stopp Seite“ antworten.
 
 **Eine Änderung zurücknehmen:** Auf GitHub den betreffenden Pull Request „Revert“ klicken und mergen. Der Server holt sich den Stand innerhalb von 10 Minuten.
 
