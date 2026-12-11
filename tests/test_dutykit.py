@@ -264,3 +264,74 @@ def test_lu_datenschutz_nennt_ueberwachung_von_beschaeftigten():
 def test_katalog_status_nennt_naechsten_schritt():
     st = s.katalog_status()
     assert "pflichten(" in st["naechster_schritt"] and "rechnung_vorpruefen" in st["naechster_schritt"]
+
+
+def test_unterschiedliche_aufrufer_je_tag_nur_zahl_auf_der_platte(tmp_path):
+    import app as a
+    f = str(tmp_path / "aufrufer.json")
+    a._salz = ("", b"")
+    for ip, ua in [("1.2.3.4", "A"), ("1.2.3.4", "A"), ("1.2.3.4", "B"), ("5.6.7.8", "A")]:
+        a._aufrufer_zaehlen("pflichten", ip, ua, f, "2026-12-11")
+    a._aufrufer_zaehlen("angebot", "1.2.3.4", "A", f, "2026-12-11")
+    roh = (tmp_path / "aufrufer.json").read_text()
+    assert json.loads(roh) == {"2026-12-11": {"pflichten": 3, "_alle": 3, "angebot": 1}}
+    assert "1.2.3.4" not in roh and len(roh) < 100          # keine IP, keine Kennung auf der Platte
+    salz_tag1 = a._salz[1]
+    a._aufrufer_zaehlen("pflichten", "1.2.3.4", "A", f, "2026-12-12")  # neuer Tag: neuer Zufallswert, neu gezählt
+    assert a._salz[1] != salz_tag1 and json.loads((tmp_path / "aufrufer.json").read_text())["2026-12-12"]["_alle"] == 1
+    z = a.aufrufer_zusammenfassung("2026-12-12", f)
+    assert z["je_tag"]["2026-12-11"] == {"alle": 3, "je_werkzeug": {"pflichten": 3, "angebot": 1}}
+
+
+def test_aufrufer_zahl_bleibt_nach_neustart_stehen(tmp_path):
+    import app as a
+    f = str(tmp_path / "aufrufer.json")
+    a._salz = ("", b"")
+    a._aufrufer_zaehlen("pflichten", "1.2.3.4", "A", f, "2026-12-11")
+    a._aufrufer_zaehlen("pflichten", "5.6.7.8", "A", f, "2026-12-11")
+    a._salz = ("", b"")                                       # Neustart: Arbeitsspeicher leer
+    a._aufrufer_zaehlen("pflichten", "9.9.9.9", "A", f, "2026-12-11")
+    assert json.loads((tmp_path / "aufrufer.json").read_text())["2026-12-11"]["pflichten"] == 3
+
+
+def test_health_zeigt_aufrufer_und_sonden_zaehlen_nicht(tmp_path, monkeypatch):
+    import asyncio
+    import app as a
+    monkeypatch.setattr(a, "AUFRUFER", str(tmp_path / "au.json"))
+    monkeypatch.setattr(a, "STATISTIK", str(tmp_path / "st.json"))
+    a._salz = ("", b"")
+    aufgerufen = []
+
+    async def falsches_mcp(scope, receive, send):
+        aufgerufen.append(1)
+
+    monkeypatch.setattr(a, "_mcp_app", falsches_mcp)
+
+    def post(name, ua):
+        body = json.dumps({"jsonrpc": "2.0", "id": 1, "method": "tools/call", "params": {"name": name}}).encode()
+
+        async def receive():
+            return {"type": "http.request", "body": body, "more_body": False}
+
+        async def send(m):
+            pass
+
+        asyncio.run(a.app({"type": "http", "path": "/mcp", "method": "POST", "client": ("7.7.7.7", 1),
+                           "headers": [(b"user-agent", ua)]}, receive, send))
+
+    post("pflichten", b"agent-x")
+    post("pflichten", b"agent-x")
+    post("evyai_mcp_check_probe", b"probe")          # Prüfsonde zählt nicht als Aufrufer
+    post("pflichten", b"DutyKit-Pruefagent/1.0")     # eigener Prüflauf zählt nicht
+    gesendet = []
+
+    async def send(m):
+        gesendet.append(m)
+
+    async def receive():
+        return {"type": "http.request", "body": b"", "more_body": False}
+
+    asyncio.run(a.app({"type": "http", "path": "/health", "method": "GET", "headers": []}, receive, send))
+    h = json.loads(gesendet[1]["body"])
+    (tag, wert), = h["aufrufer"]["je_tag"].items()
+    assert wert == {"alle": 1, "je_werkzeug": {"pflichten": 1}} and len(aufgerufen) == 4

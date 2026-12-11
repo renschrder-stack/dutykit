@@ -5,6 +5,7 @@ Bezahlstufe: liegt fertig in billing.py, bleibt aus, solange DUTYKIT_BILLING=0 (
 
 Start lokal:  uv run --with "mcp>=2" --with uvicorn uvicorn app:app --port 8080
 """
+import hashlib
 import json
 import os
 import re
@@ -57,6 +58,81 @@ def _statistik(body: bytes) -> None:
 
 WERKZEUGE = frozenset({"angebot", "katalog_status", "pflichten", "ki_hinweis", "vat_pruefen",
                        "rechnung_vorpruefen", "werbung_vorpruefen"})
+
+
+AUFRUFER = os.environ.get("DUTYKIT_AUFRUFER_DATEI", "/data/aufrufer.json")
+_salz: tuple[str, bytes] = ("", b"")           # (Tag, Zufallswert) – nur im Arbeitsspeicher, jeden Tag neu
+_kennungen: dict[str, set[str]] = {}           # Werkzeug -> Kennungen des laufenden Tages, nur im Arbeitsspeicher
+_basis: dict[str, int] = {}                    # Werkzeug -> Zahl, die vor einem Neustart heute schon auf der Platte stand
+
+
+def _aufrufer_zaehlen(werkzeug: str, ip: str, user_agent: str, datei: str | None = None, tag: str | None = None) -> None:
+    """Zählt je Tag und Werkzeug unterschiedliche Aufrufer. Auf die Platte kommt nur die Zahl je Tag.
+
+    Kennung = Hash aus IP-Adresse, User-Agent und einem Zufallswert, der jeden Tag (UTC) neu gewürfelt und nie
+    gespeichert wird. Kennungen liegen nur im Arbeitsspeicher. Nach einem Neustart des Dienstes sind sie weg; die
+    bis dahin gezählten Aufrufer des Tages bleiben als Zahl stehen, derselbe Aufrufer kann dann ein zweites Mal zählen.
+    """
+    global _salz
+    tag = tag or time.strftime("%Y-%m-%d", time.gmtime())
+    pfad = datei or AUFRUFER
+    try:
+        with open(pfad, encoding="utf-8") as f:
+            daten = json.load(f)
+    except Exception:
+        daten = {}
+    if _salz[0] != tag:  # neuer Tag oder Neustart: neuer Zufallswert, alte Kennungen verwerfen
+        _salz = (tag, os.urandom(32))
+        _kennungen.clear()
+        _basis.clear()
+        _basis.update(daten.get(tag, {}))
+    kennung = hashlib.sha256(_salz[1] + ip.encode() + b"\x00" + user_agent.encode()).hexdigest()
+    heute = daten.setdefault(tag, {})
+    for schluessel in (werkzeug, "_alle"):
+        _kennungen.setdefault(schluessel, set()).add(kennung)
+        heute[schluessel] = _basis.get(schluessel, 0) + len(_kennungen[schluessel])
+    try:
+        with open(pfad, "w", encoding="utf-8") as f:
+            json.dump(daten, f)
+    except OSError:
+        pass  # Zählung darf den Dienst nie stören
+
+
+def aufrufer_zusammenfassung(heute: str | None = None, datei: str | None = None) -> dict:
+    """Unterschiedliche Aufrufer je Tag (letzte 14 Tage). Tageswerte lassen sich nicht zu Wochen-Nutzern verrechnen."""
+    from datetime import date, timedelta
+    try:
+        with open(datei or AUFRUFER, encoding="utf-8") as f:
+            daten = json.load(f)
+    except Exception:
+        daten = {}
+    tag0 = date.fromisoformat(heute) if heute else date.today()
+    je_tag = {}
+    for i in range(14):
+        t = (tag0 - timedelta(days=i)).isoformat()
+        if t in daten:
+            je_tag[t] = {"alle": daten[t].get("_alle", 0),
+                         "je_werkzeug": {k: v for k, v in daten[t].items() if k != "_alle"}}
+    return {"je_tag": je_tag,
+            "hinweis": "Unterschiedliche Aufrufer je Tag (UTC), ohne Prüfsonden und ohne den Prüfagenten. Kennung ist ein "
+                       "Hash aus IP-Adresse, User-Agent und einem täglich neuen Zufallswert; gespeichert wird nur die "
+                       "Zahl. Derselbe Aufrufer zählt an jedem Tag neu, Tageswerte ergeben deshalb keine Wochen-Nutzer. "
+                       "Nach einem Neustart des Dienstes kann ein Aufrufer am selben Tag doppelt zählen. Zählung seit "
+                       "dem Tag der Einführung; frühere Tage fehlen."}
+
+
+def _kopf(scope, name: bytes) -> str:
+    for k, v in scope.get("headers", []):
+        if k == name:
+            return v.decode("latin-1")
+    return ""
+
+
+def _werkzeugname(body: bytes) -> str:
+    try:
+        return json.loads(body).get("params", {}).get("name", "?")
+    except Exception:
+        return "?"
 
 
 def _ist_sonde(werkzeug: str) -> bool:
@@ -172,6 +248,7 @@ async def app(scope, receive, send):
     if scope["type"] == "http" and scope["path"] == "/health":
         return await _antwort(send, 200, {"ok": True, "billing": billing.AKTIV,
                                            "nutzung": statistik_zusammenfassung(),
+                                           "aufrufer": aufrufer_zusammenfassung(),
                                            "seiten": seiten_zusammenfassung()})
     if scope["type"] == "http" and scope["path"] == "/mcp/z.gif" and scope["method"] == "GET":
         if not _eigene_pruefung(scope):
@@ -201,6 +278,9 @@ async def app(scope, receive, send):
             return await _mcp_app(scope, receive, send)
         if not _eigene_pruefung(scope):
             _statistik(body)
+            werkzeug = _werkzeugname(body)
+            if not _ist_sonde(werkzeug):
+                _aufrufer_zaehlen(werkzeug, _client_ip(scope), _kopf(scope, b"user-agent"))
         if billing.AKTIV:
             schluessel = billing.schluessel_aus_headern(scope.get("headers", []))
             if schluessel:
