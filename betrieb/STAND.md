@@ -54,7 +54,7 @@ Lauf vom 14.12.2026:
 - Quellenabgleich: keine Abweichung.
 - Vier Einträge am Gesetzestext geprüft, alle unverändert richtig: Kleinunternehmer, Verpackungsregister, Barrierefreiheit, Gewerbeanmeldung. § 34a UStDV wird jetzt mit überwacht.
 - EU-Änderungen gesucht: nichts Neues.
-- Wochenbericht KW 51 geschrieben. MAILSTAND
+- Wochenbericht KW 51 geschrieben. Gemailt: ja (Versand vom Mail-Werkzeug bestätigt, Kennung S77).
 - Fund: Die konsolidierte luxemburgische Loi TVA gibt es als PDF bei pfi.public.lu (Fassung 01.01.2025, abrufbar). Das hilft bei Punkt 4 des Auftrags vom 09.12.
 
 ## Nicht geschafft
