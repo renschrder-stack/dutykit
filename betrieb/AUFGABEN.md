@@ -28,6 +28,8 @@ Er stellt keine Rückfragen. Was nur der Inhaber kann, steht im Wochenbericht un
 ## Zusätzlich freitags: Weiterentwickeln (Pflicht, nicht verschieben)
 13. **Backlog:** genau einen Punkt aus dem Backlog in `REGELN.md` fertig umsetzen, mit Tests. Zuerst die Punkte aus dem Auftrag vom 09.12.2026, in der dortigen Reihenfolge. Ist ein Punkt blockiert, den nächsten nehmen und den Grund in `STAND.md` nennen.
 
+13a. **Auftrag des PR-Oberagenten vom 14.12.2026 (einmalig, nach den Punkten vom 09.12.2026):** MCP Server Card bereitstellen. SEP-2127 steht auf „Final“ (Extensions Track, https://modelcontextprotocol.io/seps/2127-mcp-server-cards, gelesen 14.12.2026). Empfohlener Ort: `<Streamable-HTTP-URL>/server-card`. Vor dem Bau `schema.json` und `docs/discovery.md` im Repo `modelcontextprotocol/experimental-ext-server-card` selbst lesen und nur danach bauen; Felder nicht raten. Inhalt nur aus dem, was der Server schon über sich sagt (Name, Version, Beschreibung, Website, Repository, Endpunkt). Mit Test. Passt das Schema nicht zum Server oder ist es nicht abrufbar: nicht bauen, Grund in `STAND.md`. Danach diesen Punkt hier streichen.
+
 ## Immer am Ende
 - In `STAND.md` unter „Nicht geschafft“ jede Aufgabe dieses Tages nennen, die nicht erledigt wurde, mit einem Satz Grund. Ist alles erledigt, steht dort „Nichts“.
 - Tests grün, Pull Request von `claude/dutykit-ops` nach `main`, selbst mergen nach `REGELN.md`.
