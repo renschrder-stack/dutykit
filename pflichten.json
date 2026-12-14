@@ -188,11 +188,15 @@
       "grundlage": "§ 19 Abs. 1 UStG, § 34a UStDV",
       "quelle": "https://www.gesetze-im-internet.de/ustg_1980/__19.html",
       "pruefstand": "belegt",
-      "geprueft": "2026-11-07",
+      "geprueft": "2026-12-14",
       "pruefquellen": [
         {
           "url": "https://www.gesetze-im-internet.de/ustg_1980/__19.html",
           "sha256": "a3facddd16447a2247e0db08831f26e25c6e968fb689cb04853995820e2ee497"
+        },
+        {
+          "url": "https://www.gesetze-im-internet.de/ustdv_1980/__34a.html",
+          "sha256": "a51f9354b7721cfb8bb7cc8b5049c63a77b27cea2193bfaa90baf3f6f50307ad"
         }
       ]
     },
@@ -340,7 +344,7 @@
       "grundlage": "§§ 6, 7, 9 VerpackDG (Durchführung der VO (EU) 2025/40)",
       "quelle": "https://www.gesetze-im-internet.de/verpackdg/__6.html",
       "pruefstand": "belegt",
-      "geprueft": "2026-11-08",
+      "geprueft": "2026-12-14",
       "anmerkung": "Das VerpackDG löst nach Sekundärquellen das Verpackungsgesetz zum 12.08.2026 ab; frühere Fassung dieses Eintrags nannte noch § 9 VerpackG (überholt, korrigiert am 2026-11-08).",
       "pruefquellen": [
         {
@@ -367,7 +371,7 @@
       "grundlage": "§§ 1 Abs. 3, 3 Abs. 1, 3 BFSG",
       "quelle": "https://www.gesetze-im-internet.de/bfsg/__3.html",
       "pruefstand": "belegt",
-      "geprueft": "2026-11-08",
+      "geprueft": "2026-12-14",
       "pruefquellen": [
         {
           "url": "https://www.gesetze-im-internet.de/bfsg/__1.html",
@@ -388,7 +392,7 @@
       "grundlage": "§ 14 GewO",
       "quelle": "https://www.gesetze-im-internet.de/gewo/__14.html",
       "pruefstand": "belegt",
-      "geprueft": "2026-11-08",
+      "geprueft": "2026-12-14",
       "pruefquellen": [
         {
           "url": "https://www.gesetze-im-internet.de/gewo/__14.html",
@@ -525,7 +529,7 @@
     }
   ],
   "_pruefung": {
-    "zuletzt_abgeglichen": "2026-12-07",
+    "zuletzt_abgeglichen": "2026-12-14",
     "quellen_unveraendert": 28,
     "abweichungen": 0,
     "nicht_pruefbar": 6
