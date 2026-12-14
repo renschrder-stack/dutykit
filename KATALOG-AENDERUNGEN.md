@@ -2,6 +2,11 @@
 
 Öffentlich geführt, damit nachvollziehbar ist, wann und warum sich Aussagen geändert haben. Neueste zuerst.
 
+## 2026-12-14
+- **Quellenabgleich:** 28 Quellen unverändert, 0 Abweichungen, 6 nicht prüfbar (alle sechs EUR-Lex, kein Abruf). Alle deutschen und luxemburgischen Quellen waren abrufbar.
+- **Gegenprüfung am Wortlaut, Inhalt unverändert:** `de-kleinunternehmer` (§ 19 Abs. 1 UStG, § 34a UStDV), `de-verpackungsregister` (§§ 6, 7, 9 VerpackDG), `de-barrierefreiheit` (§ 1 Abs. 3, § 3 Abs. 1 und 3 BFSG), `de-gewerbeanmeldung` (§ 14 Abs. 1 GewO).
+- **`de-kleinunternehmer`:** § 34a UStDV hat jetzt eine eigene Prüfsumme und wird beim Quellenabgleich mit überwacht.
+
 ## 2026-12-07
 - **Quellenabgleich:** 28 Quellen unverändert, 6 nicht prüfbar (alle sechs EUR-Lex, leere Antwort). Eine Abweichung bei § 257 HGB, geklärt (nächste Zeile).
 - **Gegenprüfung `de-aufbewahrung`:** Die Prüfsumme der Seite zu § 257 HGB wich ab. Der Eintrag stützt sich auf Absatz 4 und 5; deren Wortlaut wurde am 07.12. abgerufen und stimmt mit dem Eintrag überein (zehn, acht und sechs Jahre; Beginn mit dem Schluss des Kalenderjahres). Ebenfalls am Wortlaut geprüft: § 147 Abs. 3 AO und § 14b Abs. 1 UStG. Welcher andere Teil der Seite sich geändert hat, ließ sich nicht feststellen, weil der frühere Text nicht gespeichert ist. Die Prüfsumme überwacht bei § 257 HGB jetzt nur noch Absatz 4 und 5. Inhalt des Eintrags unverändert.
