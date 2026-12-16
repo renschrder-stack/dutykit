@@ -1,6 +1,6 @@
 # Verzeichnisse: Eintragstexte und Stand
 
-Alle Texte sind wahrheitsgemäß zum Stand 2026-12-14 (Katalog: DE, LU, EU; kostenlose Beta; kein Konto nötig).
+Alle Texte sind wahrheitsgemäß zum Stand 2026-12-16 (Katalog: DE, LU, EU; kostenlose Beta; kein Konto nötig).
 
 ## Fertige Texte (zum Einfügen)
 
@@ -34,21 +34,21 @@ Höchstens eine alle 48 Stunden. Vor jeder Einreichung diese Liste lesen.
 | 2026-11-23 06:16 | mcp.directory | Formular `https://mcp.directory/submit` (GitHub-Adresse und Kurzbeschreibung, keine E-Mail angegeben) | Antwort der Seite: „Server submitted for review!“, Veröffentlichung laut Seite binnen 24 Stunden. Vorher geprüft: Suche nach „dutykit“ ergab „No servers found“ |
 | 2026-11-25 06:17 | mcpservers.org | Formular `https://mcpservers.org/submit`, kostenlose Variante (Name, Kategorie „Other“, Kurzbeschreibung, GitHub-Adresse, Registry-Name, Endpoint `https://dutykit.dev/mcp` ohne Anmeldung, Kontakt `hallo@dutykit.dev`) | Antwort der Seite: „Submission Successful!“, Prüfung laut Seite binnen 2 Wochen, Nachricht an die Kontaktadresse. Vorher geprüft: Websuche auf mcpservers.org nach „dutykit“ ohne Treffer (die Suche der Seite selbst ist für automatische Abrufe gesperrt) |
 
-**Stand 14.12.:** Keine Einreichung seit 25.11. Die kostenlosen Formulare sind ausgeschöpft. Übrig sind Pull Requests in fremden Repositories (awesome-remote-mcp-servers, Docker MCP Catalog, ToolHive-Katalog). Der GitHub-Zugang des Agenten gilt nur für `renschrder-stack/dutykit`. Der einmalige Auftrag vom 30.11. sagt außerdem: keine neuen Verzeichnisse, keine Einreichungen.
+**Stand 16.12.:** Keine Einreichung seit 25.11. Die kostenlosen Formulare sind ausgeschöpft. Übrig sind Pull Requests in fremden Repositories (awesome-remote-mcp-servers, Docker MCP Catalog, ToolHive-Katalog). Der GitHub-Zugang des Agenten gilt nur für `renschrder-stack/dutykit`. Der einmalige Auftrag vom 30.11. sagt außerdem: keine neuen Verzeichnisse, keine Einreichungen.
 
-## Stand je Verzeichnis (geprüft im Lauf 2026-12-14)
+## Stand je Verzeichnis (geprüft im Lauf 2026-12-16)
 
-| Verzeichnis | Stand 2026-12-14 |
+| Verzeichnis | Stand 2026-12-16 |
 |---|---|
 | Offizielle MCP-Registry | **eingetragen**: `io.github.renschrder-stack/dutykit` 0.2.0 ist `isLatest`. Alter Eintrag `io.github.r08150816s-star/dutykit` 0.1.0 steht weiter |
 | Glama | **eingetragen**: Abzeichen zeigt „rated A“. Abzeichen im README, Website verlinkt den Eintrag |
-| awesome-mcp-servers | **offen, wartet auf den Betreuer**: Der Inhaber hat am 09.12. im Pull Request https://github.com/punkpeye/awesome-mcp-servers/pull/19292 geantwortet (Abzeichen im README, Link von der Website). Am 14.12. offen, keine neue Nachricht des Betreuers (letzte vom 23.11.). `README.md` der Liste enthält den Eintrag noch nicht |
-| mcp.directory | **eingereicht am 23.11.**, am 14.12. noch nicht sichtbar (Suche: „No servers found“) |
+| awesome-mcp-servers | **offen, wartet auf den Betreuer**: Der Inhaber hat am 09.12. im Pull Request https://github.com/punkpeye/awesome-mcp-servers/pull/19292 geantwortet (Abzeichen im README, Link von der Website). Am 16.12. offen, keine neue Nachricht des Betreuers (letzte vom 23.11.). `README.md` der Liste enthält den Eintrag noch nicht |
+| mcp.directory | **eingereicht am 23.11.**, am 16.12. noch nicht sichtbar (Suche: „No servers found“) |
 | mcpservers.org | **eingereicht am 25.11.**, Prüfung laut Seite binnen 2 Wochen; Sichtbarkeit nicht prüfbar (Suche der Seite ist für automatische Abrufe gesperrt) |
 | PulseMCP | **nicht prüfbar**: „Access Denied“ |
 | Smithery | **nicht eingetragen**: Suche zeigt „0 servers“ |
-| awesome-remote-mcp-servers (jaw9c) | **offen**: Pull Request 3792 „Add DutyKit (Legal & Compliance)“ vom Inhaber, gestellt am 10.12.2026, am 14.12. offen, noch keine Reaktion. README der Liste enthält „dutykit“ noch nicht |
-| awesome-remote-mcp-servers (punkpeye) | **eingetragen**: am 14.12. an der Liste geprüft, `README.md` auf `main` enthält „dutykit“ |
+| awesome-remote-mcp-servers (jaw9c) | **offen**: Pull Request 3792 „Add DutyKit (Legal & Compliance)“ vom Inhaber, gestellt am 10.12.2026, am 16.12. offen, noch keine Reaktion. README der Liste enthält „dutykit“ noch nicht |
+| awesome-remote-mcp-servers (punkpeye) | **eingetragen**: am 16.12. an der Liste geprüft, `README.md` auf `main` enthält „dutykit“ |
 | mcp.so | **zurückgestellt**: nur bezahlte Einreichung (39 $) |
 
 ## Weitere Fundstellen (Recherche 2026-11-18, Angaben Dritter, vor dem Einreichen auf der jeweiligen Seite prüfen)
@@ -72,3 +72,4 @@ Für alle passen die fertigen Texte oben unverändert (Name, Endpoint, Kurzbesch
 - 25.11.: `closermethod/emea-compliance-mcp` ist ein lokaler Server mit Vertriebshinweisen für Europa (Kategorien CRM, Legal & Compliance, Marketing), kein Pflichtenkatalog. `josemvelez78/mcp-europe-business` steht unter Legal & Compliance und Finance. Abgeleitet: keine Änderung am Server; der neue Leitfaden zu den Anbieterangaben deckt ein Thema ab, das beide nicht haben.
 - 03.12.: `AgentIA1984-cmd/mcp-conformite-ia` (AI Act und DSGVO, französisch) und `mdfifty50-boop/compliance-shield-mcp` (Nachweise für den AI Act) haben bei Glama beide kein lauffähiges Release. DutyKit hat eines und einen öffentlichen Endpunkt. Abgeleitet: keine Änderung.
 - 09.12.: `josemvelez78/mcp-europe-business` (28 Tools, entfernter Server) und `closermethod/emea-compliance-mcp` (7 Tools, lokal) erneut angesehen, beide unverändert. Abgeleitet: `katalog_status` nennt jetzt den nächsten Schritt, weil Aufrufer oft dort stehen bleiben.
+- 16.12.: `AgentIA1984-cmd/mcp-conformite-ia` (5 Tools, AI Act und DSGVO, lokal) und `mdfifty50-boop/compliance-shield-mcp` (6 Tools, Nachweise für den AI Act, lokal) angesehen. Beide laut Glama ohne lauffähiges Release und „Inactive“; keiner deckt Rechnungen oder Umsatzsteuer ab. Abgeleitet: keine Änderung am Server. Notiert für den Backlog: `rechnung_vorpruefen` prüft die kurze Liste des § 34a UStDV (Kleinunternehmer) noch nicht.
