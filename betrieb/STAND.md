@@ -1,6 +1,6 @@
 # DutyKit: Stand
 
-Stand: 2026-12-14. Der Agent schreibt diese Seite bei jedem Lauf neu. Kurze Sätze, keine Erklärungen.
+Stand: 2026-12-16. Der Agent schreibt diese Seite bei jedem Lauf neu. Kurze Sätze, keine Erklärungen.
 
 ## Läuft allein
 | Was | Wer | Wann |
@@ -26,20 +26,20 @@ Stand: 2026-12-14. Der Agent schreibt diese Seite bei jedem Lauf neu. Kurze Sät
 | Alles, was Geld kostet | nur der Inhaber |
 
 ## Zahlen
-Abgerufen am 14.12.2026, 06:15 UTC.
-- Aufrufe 08.–14.12.: 24 ohne Prüfsonden. Vorwoche (01.–07.12.): 32. Veränderung: −25 %.
-- Je Werkzeug: katalog_status 13, angebot 2, ki_hinweis 2, pflichten 2, vat_pruefen 2, werbung_vorpruefen 2, rechnung_vorpruefen 1.
-- Prüfsonden: 23 (Vorwoche 26).
-- Unterschiedliche Aufrufer je Tag: 11.12.: 1, 12.12.: 2, 13.12.: 2, 14.12.: 2 (bis 06:15 UTC).
-- Seitenaufrufe der Website 08.–14.12.: 92 (Startseite 30, Leitfäden und Blog 50, Impressum und Datenschutz 12). Vorwoche: 51.
+Abgerufen am 16.12.2026, 06:14 UTC.
+- Aufrufe 10.–16.12.: 29 ohne Prüfsonden. Vorwoche (03.–09.12.): 37. Veränderung: −22 %.
+- Je Werkzeug: katalog_status 14, ki_hinweis 3, pflichten 3, vat_pruefen 3, werbung_vorpruefen 3, rechnung_vorpruefen 2, angebot 1.
+- Prüfsonden: 25 (Vorwoche 28).
+- Unterschiedliche Aufrufer je Tag: 11.12.: 1, 12.12.: 2, 13.12.: 2, 14.12.: 4, 15.12.: 1, 16.12.: 1 (bis 06:14 UTC).
+- Seitenaufrufe der Website 10.–16.12.: 94 (Startseite 29, Leitfäden und Blog 53, Impressum und Datenschutz 12). Vorwoche: 63.
 - Katalog: 26 von 26 Einträgen belegt.
-- Quellenabgleich 14.12.: 28 unverändert, 0 Abweichungen, 6 nicht prüfbar (alle EUR-Lex).
+- Quellenabgleich: zuletzt 14.12. (28 unverändert, 0 Abweichungen, 6 nicht prüfbar). Nächster am Montag.
 - Server: gesund. Tests: 34 bestanden.
 
 ## Verzeichnisse
 - Offizielle MCP-Registry: eingetragen (0.2.0).
 - Glama: eingetragen, Note A.
-- awesome-remote-mcp-servers (punkpeye): eingetragen, am 14.12. an der Liste geprüft.
+- awesome-remote-mcp-servers (punkpeye): eingetragen, am 16.12. an der Liste geprüft.
 - awesome-mcp-servers: offen. Pull Request 19292, der Betreuer hat auf Ihre Antwort vom 09.12. nicht reagiert.
 - awesome-remote-mcp-servers (jaw9c): offen. Ihr Pull Request 3792 vom 10.12. wartet auf den Betreuer.
 - mcp.directory: am 23.11. eingereicht, noch nicht sichtbar.
@@ -49,17 +49,16 @@ Abgerufen am 14.12.2026, 06:15 UTC.
 - mcp.so: nicht möglich ohne Geld (39 $).
 
 ## Zuletzt erledigt
-Lauf vom 14.12.2026:
+Lauf vom 16.12.2026:
 - Server geprüft: `/health`, Startseite, `tools/list` und drei Werkzeugaufrufe in Ordnung.
-- Quellenabgleich: keine Abweichung.
-- Vier Einträge am Gesetzestext geprüft, alle unverändert richtig: Kleinunternehmer, Verpackungsregister, Barrierefreiheit, Gewerbeanmeldung. § 34a UStDV wird jetzt mit überwacht.
-- EU-Änderungen gesucht: nichts Neues.
-- Wochenbericht KW 51 geschrieben. Gemailt: ja (Versand vom Mail-Werkzeug bestätigt, Kennung S77).
-- Fund: Die konsolidierte luxemburgische Loi TVA gibt es als PDF bei pfi.public.lu (Fassung 01.01.2025, abrufbar). Das hilft bei Punkt 4 des Auftrags vom 09.12.
+- Neuer Leitfaden: Was muss auf der Rechnung eines Kleinunternehmers stehen (§ 19 UStG, § 34a UStDV). Beide Gesetzestexte heute abgerufen, unverändert.
+- Verlinkt von der Startseite, der Blog-Übersicht, dem Rechnungsleitfaden und dem README. Sitemap und `llms.txt` ergänzt.
+- Auswertung: Der Leitfaden zum 30-Tage-Preis ist mit 17 Aufrufen die meistgelesene Unterseite. Nachgebessert: Die Beschreibung der Blog-Übersicht nennt jetzt alle Themen.
+- Wettbewerb: zwei Server zum AI Act angesehen, beide ohne lauffähiges Release. Keine Änderung abgeleitet.
+- Notiert: `rechnung_vorpruefen` prüft die kurze Liste für Kleinunternehmer (§ 34a UStDV) noch nicht. Der Leitfaden sagt das offen.
 
 ## Nicht geschafft
 - Einreichung: keine. Formulare ausgeschöpft, Pull Requests in fremden Repositories kann der Agent nicht stellen.
-- Am Wortlaut geprüft wurden vier statt bis zu acht Einträge. Die übrigen ältesten Einträge liegen bei EUR-Lex (kein Abruf) oder haben keine abrufbare Quelle.
 
 ## Braucht Sie
 - Weiterhin offen seit 11.12.: Bitte den Absatz zur Zählung der Aufrufer auf https://dutykit.dev/datenschutz.html lesen (unter „Freistufe“).
