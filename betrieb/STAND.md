@@ -1,6 +1,6 @@
 # DutyKit: Stand
 
-Stand: 2026-12-16. Der Agent schreibt diese Seite bei jedem Lauf neu. Kurze Sätze, keine Erklärungen.
+Stand: 2026-12-17. Der Agent schreibt diese Seite bei jedem Lauf neu. Kurze Sätze, keine Erklärungen.
 
 ## Läuft allein
 | Was | Wer | Wann |
@@ -41,7 +41,7 @@ Abgerufen am 16.12.2026, 06:14 UTC.
 - Glama: eingetragen, Note A.
 - awesome-remote-mcp-servers (punkpeye): eingetragen, am 16.12. an der Liste geprüft.
 - awesome-mcp-servers: offen. Pull Request 19292, der Betreuer hat auf Ihre Antwort vom 09.12. nicht reagiert.
-- awesome-remote-mcp-servers (jaw9c): offen. Ihr Pull Request 3792 vom 10.12. wartet auf den Betreuer.
+- awesome-remote-mcp-servers (jaw9c): abgelehnt. Der Betreuer hat Ihren Pull Request 3792 am 16.12. ohne Kommentar geschlossen. Die Liste verlangt Anmeldung per OAuth oder API-Schlüssel; DutyKit ist offen. Nicht erneut einreichen.
 - mcp.directory: am 23.11. eingereicht, noch nicht sichtbar.
 - mcpservers.org: am 25.11. eingereicht, Sichtbarkeit nicht prüfbar.
 - PulseMCP: nicht prüfbar (Seite sperrt automatische Abrufe).
@@ -58,7 +58,7 @@ Lauf vom 16.12.2026:
 - Notiert: `rechnung_vorpruefen` prüft die kurze Liste für Kleinunternehmer (§ 34a UStDV) noch nicht. Der Leitfaden sagt das offen.
 
 ## Nicht geschafft
-- Einreichung: keine. Formulare ausgeschöpft, Pull Requests in fremden Repositories kann der Agent nicht stellen.
+- Einreichung: keine. Formulare ausgeschöpft, Pull Requests in fremden Repositories kann der Agent nicht stellen. Nach der Ablehnung bei jaw9c gilt bis 23.12. ein Stopp für alle Einreichungen.
 
 ## Braucht Sie
 - Weiterhin offen seit 11.12.: Bitte den Absatz zur Zählung der Aufrufer auf https://dutykit.dev/datenschutz.html lesen (unter „Freistufe“).

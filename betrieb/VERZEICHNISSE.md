@@ -47,7 +47,7 @@ Höchstens eine alle 48 Stunden. Vor jeder Einreichung diese Liste lesen.
 | mcpservers.org | **eingereicht am 25.11.**, Prüfung laut Seite binnen 2 Wochen; Sichtbarkeit nicht prüfbar (Suche der Seite ist für automatische Abrufe gesperrt) |
 | PulseMCP | **nicht prüfbar**: „Access Denied“ |
 | Smithery | **nicht eingetragen**: Suche zeigt „0 servers“ |
-| awesome-remote-mcp-servers (jaw9c) | **offen**: Pull Request 3792 „Add DutyKit (Legal & Compliance)“ vom Inhaber, gestellt am 10.12.2026, am 16.12. offen, noch keine Reaktion. README der Liste enthält „dutykit“ noch nicht |
+| awesome-remote-mcp-servers (jaw9c) | **abgelehnt**: Der Betreuer hat Pull Request 3792 am 16.12.2026 ohne Merge und ohne Kommentar geschlossen (vom Inhaber am 17.12. gemeldet). Wahrscheinlicher Grund, nicht bestätigt: Die Liste verlangt laut `README.md` und `CONTRIBUTING.md` Anmeldung per OAuth 2.0 oder API-Schlüssel und bevorzugt offizielle Server von Unternehmen; DutyKit ist offen ohne Anmeldung. Nicht erneut einreichen |
 | awesome-remote-mcp-servers (punkpeye) | **eingetragen**: am 16.12. an der Liste geprüft, `README.md` auf `main` enthält „dutykit“ |
 | mcp.so | **zurückgestellt**: nur bezahlte Einreichung (39 $) |
 
@@ -73,3 +73,5 @@ Für alle passen die fertigen Texte oben unverändert (Name, Endpoint, Kurzbesch
 - 03.12.: `AgentIA1984-cmd/mcp-conformite-ia` (AI Act und DSGVO, französisch) und `mdfifty50-boop/compliance-shield-mcp` (Nachweise für den AI Act) haben bei Glama beide kein lauffähiges Release. DutyKit hat eines und einen öffentlichen Endpunkt. Abgeleitet: keine Änderung.
 - 09.12.: `josemvelez78/mcp-europe-business` (28 Tools, entfernter Server) und `closermethod/emea-compliance-mcp` (7 Tools, lokal) erneut angesehen, beide unverändert. Abgeleitet: `katalog_status` nennt jetzt den nächsten Schritt, weil Aufrufer oft dort stehen bleiben.
 - 16.12.: `AgentIA1984-cmd/mcp-conformite-ia` (5 Tools, AI Act und DSGVO, lokal) und `mdfifty50-boop/compliance-shield-mcp` (6 Tools, Nachweise für den AI Act, lokal) angesehen. Beide laut Glama ohne lauffähiges Release und „Inactive“; keiner deckt Rechnungen oder Umsatzsteuer ab. Abgeleitet: keine Änderung am Server. Notiert für den Backlog: `rechnung_vorpruefen` prüft die kurze Liste des § 34a UStDV (Kleinunternehmer) noch nicht.
+
+**Stopp für Einreichungen bis 23.12.2026** (Regel „Sofortiger Stopp“ in `REGELN.md`): Ablehnung bei jaw9c am 16.12. Bis dahin keine Einreichung bei Dritten.
