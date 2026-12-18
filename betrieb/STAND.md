@@ -1,6 +1,6 @@
 # DutyKit: Stand
 
-Stand: 2026-12-17. Der Agent schreibt diese Seite bei jedem Lauf neu. Kurze Sätze, keine Erklärungen.
+Stand: 2026-12-18. Der Agent schreibt diese Seite bei jedem Lauf neu. Kurze Sätze, keine Erklärungen.
 
 ## Läuft allein
 | Was | Wer | Wann |
@@ -26,22 +26,23 @@ Stand: 2026-12-17. Der Agent schreibt diese Seite bei jedem Lauf neu. Kurze Sät
 | Alles, was Geld kostet | nur der Inhaber |
 
 ## Zahlen
-Abgerufen am 16.12.2026, 06:14 UTC.
-- Aufrufe 10.–16.12.: 29 ohne Prüfsonden. Vorwoche (03.–09.12.): 37. Veränderung: −22 %.
-- Je Werkzeug: katalog_status 14, ki_hinweis 3, pflichten 3, vat_pruefen 3, werbung_vorpruefen 3, rechnung_vorpruefen 2, angebot 1.
+Abgerufen am 18.12.2026, 06:14 UTC.
+- Aufrufe 12.–18.12.: 30 ohne Prüfsonden. Vorwoche (05.–11.12.): 32. Veränderung: −6 %.
+- Je Werkzeug: katalog_status 14, ki_hinweis 3, pflichten 3, vat_pruefen 3, werbung_vorpruefen 3, angebot 2, rechnung_vorpruefen 2.
 - Prüfsonden: 25 (Vorwoche 28).
-- Unterschiedliche Aufrufer je Tag: 11.12.: 1, 12.12.: 2, 13.12.: 2, 14.12.: 4, 15.12.: 1, 16.12.: 1 (bis 06:14 UTC).
-- Seitenaufrufe der Website 10.–16.12.: 94 (Startseite 29, Leitfäden und Blog 53, Impressum und Datenschutz 12). Vorwoche: 63.
+- Unterschiedliche Aufrufer je Tag: 12.12.: 2, 13.12.: 2, 14.12.: 4, 15.12.: 1, 16.12.: 3, 17.12.: 2. Für den 18.12. noch kein Wert.
+- Seitenaufrufe der Website 12.–18.12.: 103 (Startseite 27, Leitfäden und Blog 63, Impressum und Datenschutz 13). Vorwoche: 70.
+- Klicks auf den nächsten Schritt: noch keine Zahl. Die Zählung beginnt mit diesem Lauf.
 - Katalog: 26 von 26 Einträgen belegt.
 - Quellenabgleich: zuletzt 14.12. (28 unverändert, 0 Abweichungen, 6 nicht prüfbar). Nächster am Montag.
-- Server: gesund. Tests: 34 bestanden.
+- Server: gesund. Tests: 37 bestanden.
 
 ## Verzeichnisse
 - Offizielle MCP-Registry: eingetragen (0.2.0).
 - Glama: eingetragen, Note A.
-- awesome-remote-mcp-servers (punkpeye): eingetragen, am 16.12. an der Liste geprüft.
-- awesome-mcp-servers: offen. Pull Request 19292, der Betreuer hat auf Ihre Antwort vom 09.12. nicht reagiert.
-- awesome-remote-mcp-servers (jaw9c): abgelehnt. Der Betreuer hat Ihren Pull Request 3792 am 16.12. ohne Kommentar geschlossen. Die Liste verlangt Anmeldung per OAuth oder API-Schlüssel; DutyKit ist offen. Nicht erneut einreichen.
+- awesome-remote-mcp-servers (punkpeye): eingetragen, am 18.12. an der Liste geprüft.
+- awesome-mcp-servers: offen. Pull Request 19292; die Liste enthält den Eintrag am 18.12. nicht.
+- awesome-remote-mcp-servers (jaw9c): abgelehnt am 16.12., ohne Kommentar. Nicht erneut einreichen.
 - mcp.directory: am 23.11. eingereicht, noch nicht sichtbar.
 - mcpservers.org: am 25.11. eingereicht, Sichtbarkeit nicht prüfbar.
 - PulseMCP: nicht prüfbar (Seite sperrt automatische Abrufe).
@@ -49,16 +50,20 @@ Abgerufen am 16.12.2026, 06:14 UTC.
 - mcp.so: nicht möglich ohne Geld (39 $).
 
 ## Zuletzt erledigt
-Lauf vom 16.12.2026:
-- Server geprüft: `/health`, Startseite, `tools/list` und drei Werkzeugaufrufe in Ordnung.
-- Neuer Leitfaden: Was muss auf der Rechnung eines Kleinunternehmers stehen (§ 19 UStG, § 34a UStDV). Beide Gesetzestexte heute abgerufen, unverändert.
-- Verlinkt von der Startseite, der Blog-Übersicht, dem Rechnungsleitfaden und dem README. Sitemap und `llms.txt` ergänzt.
-- Auswertung: Der Leitfaden zum 30-Tage-Preis ist mit 17 Aufrufen die meistgelesene Unterseite. Nachgebessert: Die Beschreibung der Blog-Übersicht nennt jetzt alle Themen.
-- Wettbewerb: zwei Server zum AI Act angesehen, beide ohne lauffähiges Release. Keine Änderung abgeleitet.
-- Notiert: `rechnung_vorpruefen` prüft die kurze Liste für Kleinunternehmer (§ 34a UStDV) noch nicht. Der Leitfaden sagt das offen.
+Lauf vom 18.12.2026:
+- Auftrag vom 09.12., Punkt 2 (b): `/health` zeigt unter `seiten.je_tag` die Seitenaufrufe je Tag der letzten 28 Tage.
+- Auftrag vom 09.12., Punkt 3: Startseite und alle sieben Leitfäden haben einen Kasten „Next step“ mit dem Verbindungsbefehl, einem gezählten Link und Kontakt per Mail. `/health` zeigt die Klicks unter `klicks`. Gespeichert wird nur eine Zahl je Tag und Seite.
+- Die Datenschutzseite beschreibt den Klickzähler in einem neuen Absatz.
+- Drei neue Tests.
+- Verzeichnisse geprüft, unverändert.
 
 ## Nicht geschafft
-- Einreichung: keine. Formulare ausgeschöpft, Pull Requests in fremden Repositories kann der Agent nicht stellen. Nach der Ablehnung bei jaw9c gilt bis 23.12. ein Stopp für alle Einreichungen.
+- Auftrag vom 09.12., Punkt 2 (a), Herkunft nach Domain: blockiert. Die Server-Einstellung in `deploy/Caddyfile` verbietet Skripte und sendet keine Herkunft mit. Der Pfad ist geschützt. Deshalb heute zusätzlich Punkt 3 umgesetzt.
+- Kopierknopf aus Punkt 3: nicht gebaut, braucht dasselbe Skript.
+- Einreichung: keine. Stopp bis 23.12. nach der Ablehnung bei jaw9c.
+- Erneut geprüft: legifrance.gouv.fr weiter gesperrt (HTTP 403). ejustice.just.fgov.be antwortete heute mit HTTP 200 ohne Bildabfrage; der Inhalt ist noch nicht geprüft.
 
 ## Braucht Sie
-- Weiterhin offen seit 11.12.: Bitte den Absatz zur Zählung der Aufrufer auf https://dutykit.dev/datenschutz.html lesen (unter „Freistufe“).
+- Neu: Für die Herkunft der Besucher und einen Kopierknopf braucht die Website ein eigenes kleines Skript. Dafür in `deploy/Caddyfile`, Zeile 21, `script-src 'none'` durch `script-src 'self'` ersetzen (erlaubt nur Skripte von dutykit.dev). Ohne diese Änderung bleibt Punkt 2 (a) offen.
+- Neu: Pull Request https://github.com/renschrder-stack/dutykit/pull/39 (Auftrag „MCP Server Card“) liegt seit 14.12. offen. Der Agent mergt fremde Pull Requests nicht; bitte mergen oder schließen.
+- Weiterhin offen seit 11.12.: Bitte die Absätze zur Zählung auf https://dutykit.dev/datenschutz.html lesen (Aufrufer unter „Freistufe“, neu: Klickzähler).

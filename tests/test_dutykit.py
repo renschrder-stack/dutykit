@@ -335,3 +335,62 @@ def test_health_zeigt_aufrufer_und_sonden_zaehlen_nicht(tmp_path, monkeypatch):
     h = json.loads(gesendet[1]["body"])
     (tag, wert), = h["aufrufer"]["je_tag"].items()
     assert wert == {"alle": 1, "je_werkzeug": {"pflichten": 1}} and len(aufgerufen) == 4
+
+
+def test_seiten_je_tag_letzte_28_tage(tmp_path):
+    import app as a
+    f = tmp_path / "s.json"
+    f.write_text(json.dumps({"2026-11-01": {"start": 9}, "2026-12-10": {"start": 2, "blog": 1}, "2026-12-12": {"start": 4}}))
+    z = a.seiten_zusammenfassung("2026-12-12", str(f))["je_tag"]
+    assert len(z) == 28 and list(z)[-1] == "2026-12-12" and "2026-11-01" not in z   # nur die letzten 28 Tage
+    assert z["2026-12-10"] == 3 and z["2026-12-11"] == 0 and z["2026-12-12"] == 4      # Tage ohne Aufruf stehen mit 0 da
+    f.write_text(json.dumps({"2026-12-11": {"start": 1}}))
+    assert a.seiten_zusammenfassung("2026-12-12", str(f))["je_tag"] == {"2026-12-11": 1, "2026-12-12": 0}  # nicht vor dem ersten Zähltag
+
+
+def test_klick_auf_naechsten_schritt_zaehlt_ohne_ip_und_cookie(tmp_path, monkeypatch):
+    import asyncio
+    import app as a
+    monkeypatch.setattr(a, "KLICKS", str(tmp_path / "k.json"))
+    monkeypatch.setattr(a, "SEITEN", str(tmp_path / "s.json"))
+
+    def abruf(pfad, query=b"", ua=b"x"):
+        gesendet = []
+
+        async def send(m):
+            gesendet.append(m)
+
+        async def receive():
+            return {"type": "http.request", "body": b"", "more_body": False}
+
+        asyncio.run(a.app({"type": "http", "path": pfad, "method": "GET", "query_string": query,
+                           "headers": [(b"user-agent", ua), (b"x-forwarded-for", b"203.0.113.9")]}, receive, send))
+        return gesendet
+
+    r = abruf("/mcp/k", b"z=verbinden&s=blog-rechnung-de")
+    assert r[0]["status"] == 302 and (b"location", b"/#connect") in r[0]["headers"]
+    assert not any(k == b"set-cookie" for k, _ in r[0]["headers"])
+    abruf("/mcp/k", b"z=verbinden&s=start")
+    abruf("/mcp/k", b"z=verbinden&s=start", b"DutyKit-Pruefagent/1.0")          # eigene Prüfläufe zählen nicht
+    for q in (b"z=https://boese.example&s=start", b"z=verbinden&s=../x", b""):   # keine offene Weiterleitung
+        r = abruf("/mcp/k", q)
+        assert r[0]["status"] == 302 and (b"location", b"/") in r[0]["headers"]
+    import time
+    tag = time.strftime("%Y-%m-%d", time.gmtime())
+    roh = (tmp_path / "k.json").read_text()
+    assert json.loads(roh) == {tag: {"blog-rechnung-de": 1, "start": 1}} and "203.0.113.9" not in roh
+    h = json.loads(abruf("/health")[1]["body"])
+    assert h["klicks"]["woche_aktuell"] == {"aufrufe": 2, "je_seite": {"blog-rechnung-de": 1, "start": 1}}
+    assert tag in h["seiten"]["je_tag"] or h["seiten"]["je_tag"] == {}
+
+
+def test_startseite_und_jeder_leitfaden_haben_genau_einen_naechsten_schritt():
+    import re
+    seiten = [s.HIER / "site" / "index.html"] + [p for p in (s.HIER / "site" / "blog").glob("*.html") if p.name != "index.html"]
+    assert len(seiten) >= 8
+    for p in seiten:
+        t = p.read_text(encoding="utf-8")
+        name = re.search(r"z\.gif\?s=([a-z0-9-]+)", t).group(1)
+        assert t.count('class="next"') == 1 and t.count(f'href="/mcp/k?z=verbinden&amp;s={name}"') == 1, p
+        assert "mailto:hallo@dutykit.dev" in t
+    assert 'id="connect"' in (s.HIER / "site" / "index.html").read_text(encoding="utf-8")
