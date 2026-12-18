@@ -394,3 +394,54 @@ def test_startseite_und_jeder_leitfaden_haben_genau_einen_naechsten_schritt():
         assert t.count('class="next"') == 1 and t.count(f'href="/mcp/k?z=verbinden&amp;s={name}"') == 1, p
         assert "mailto:hallo@dutykit.dev" in t
     assert 'id="connect"' in (s.HIER / "site" / "index.html").read_text(encoding="utf-8")
+
+
+def test_herkunft_nur_domain_und_kopierknopf_ohne_ip_und_cookie(tmp_path, monkeypatch):
+    import asyncio
+    import time
+    import app as a
+    monkeypatch.setattr(a, "HERKUNFT", str(tmp_path / "h.json"))
+    monkeypatch.setattr(a, "KOPIEN", str(tmp_path / "c.json"))
+
+    def abruf(pfad, query=b"", ua=b"x"):
+        gesendet = []
+
+        async def send(m):
+            gesendet.append(m)
+
+        async def receive():
+            return {"type": "http.request", "body": b"", "more_body": False}
+
+        asyncio.run(a.app({"type": "http", "path": pfad, "method": "GET", "query_string": query,
+                           "headers": [(b"user-agent", ua), (b"x-forwarded-for", b"203.0.113.9")]}, receive, send))
+        return gesendet
+
+    r = abruf("/mcp/h", b"d=www.google.com")
+    assert r[0]["status"] == 200 and not any(k == b"set-cookie" for k, _ in r[0]["headers"])
+    abruf("/mcp/h", b"d=Google.com")
+    abruf("/mcp/h", b"d=news.ycombinator.com")
+    for q in (b"d=dutykit.dev", b"d=https://boese.example/pfad", b"d=localhost", b"d=a.b/../c", b""):
+        abruf("/mcp/h", q)                                                    # eigene Domain, Pfade, Unsinn: keine Zählung
+    abruf("/mcp/h", b"d=google.com", b"DutyKit-Pruefagent/1.0")              # eigene Prüfläufe zählen nicht
+    abruf("/mcp/c", b"s=start")
+    abruf("/mcp/c", b"s=../x")
+    tag = time.strftime("%Y-%m-%d", time.gmtime())
+    roh = (tmp_path / "h.json").read_text()
+    assert json.loads(roh) == {tag: {"google.com": 2, "news.ycombinator.com": 1}} and "203.0.113.9" not in roh
+    assert json.loads((tmp_path / "c.json").read_text()) == {tag: {"start": 1}}
+    h = json.loads(abruf("/health")[1]["body"])
+    assert h["herkunft"]["woche_aktuell"]["je_domain"] == {"google.com": 2, "news.ycombinator.com": 1}
+    assert list(h["herkunft"]["woche_aktuell"]["je_domain"])[0] == "google.com"   # größte zuerst
+    assert h["kopien"]["woche_aktuell"] == {"aufrufe": 1, "je_seite": {"start": 1}}
+
+
+def test_jede_seite_laedt_das_eigene_skript_und_nur_dieses():
+    import re
+    js = (s.HIER / "site" / "dk.js").read_text(encoding="utf-8")
+    assert "document.cookie" not in js and "localStorage" not in js and "http" not in js   # nur eigener Server
+    for p in (s.HIER / "site").rglob("*.html"):
+        t = p.read_text(encoding="utf-8")
+        assert t.count('<script src="/dk.js" defer></script>') == 1, p
+        fremd = [m for m in re.findall(r"<script\b([^>]*)>", t) if 'type="application/ld+json"' not in m and m.strip() != 'src="/dk.js" defer']
+        assert fremd == [], p                                                 # keine Inline-Skripte, keine fremden Quellen
+    assert (s.HIER / "site" / "index.html").read_text(encoding="utf-8").count("<pre data-copy>") == 3
