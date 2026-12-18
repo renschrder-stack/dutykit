@@ -189,9 +189,14 @@ def _seite_zaehlen(query: bytes, datei: str | None = None) -> None:
     name = m.group(1).decode("ascii", "ignore") if m else ""
     if not _SEITE_OK.match(name):
         return
+    _tageszahl_erhoehen(datei or SEITEN, name)
+
+
+def _tageszahl_erhoehen(datei: str, name: str) -> None:
+    """Erhöht in `datei` die Zahl für heute (UTC) und `name`. Gespeichert wird nur Tag, Name, Zahl."""
     tag = time.strftime("%Y-%m-%d", time.gmtime())
     try:
-        with open(datei or SEITEN, encoding="utf-8") as f:
+        with open(datei, encoding="utf-8") as f:
             daten = json.load(f)
     except Exception:
         daten = {}
@@ -200,14 +205,42 @@ def _seite_zaehlen(query: bytes, datei: str | None = None) -> None:
         return
     heute[name] = heute.get(name, 0) + 1
     try:
-        with open(datei or SEITEN, "w", encoding="utf-8") as f:
+        with open(datei, "w", encoding="utf-8") as f:
             json.dump(daten, f)
     except OSError:
         pass  # Zähler darf den Dienst nie stören
 
 
-def seiten_zusammenfassung(heute: str | None = None, datei: str | None = None) -> dict:
-    """Seitenaufrufe der Website: letzte 7 Tage gegen die 7 Tage davor."""
+KLICKS = os.environ.get("DUTYKIT_KLICKS_DATEI", "/data/klicks.json")
+KLICK_ZIELE = {"verbinden": "/#connect"}  # feste Liste: keine offene Weiterleitung
+
+
+def _klick_ziel(query: bytes) -> tuple[str, str]:
+    """Liest Ziel und Herkunftsseite eines Klicks auf den nächsten Schritt. Unbekanntes Ziel: Startseite, keine Zählung."""
+    z = re.search(rb"(?:^|&)z=([^&]*)", query)
+    s = re.search(rb"(?:^|&)s=([^&]*)", query)
+    ziel = z.group(1).decode("ascii", "ignore") if z else ""
+    seite = s.group(1).decode("ascii", "ignore") if s else ""
+    if ziel not in KLICK_ZIELE or not _SEITE_OK.match(seite):
+        return "/", ""
+    return KLICK_ZIELE[ziel], seite
+
+
+_HINWEIS_SEITEN = ("Zählt geladene Zählbilder der Website, keine Besucher. Keine IP-Adresse, kein Cookie. "
+                   "Abrufe ohne Bilder (z. B. llms.txt, viele Agenten) werden nicht erfasst. "
+                   "je_tag: Summe je Tag (UTC) der letzten 28 Tage ab dem ersten gezählten Tag.")
+_HINWEIS_KLICKS = ("Zählt Klicks auf den nächsten Schritt (Verbinden) je Tag und Seite, auf der geklickt wurde. "
+                   "Keine IP-Adresse, kein Cookie. Automatische Abrufe des Links zählen mit; "
+                   "der Prüfagent zählt nicht.")
+
+
+def klicks_zusammenfassung(heute: str | None = None, datei: str | None = None) -> dict:
+    """Klicks auf den nächsten Schritt: gleiche Form wie die Seitenaufrufe."""
+    return seiten_zusammenfassung(heute, datei or KLICKS, _HINWEIS_KLICKS)
+
+
+def seiten_zusammenfassung(heute: str | None = None, datei: str | None = None, hinweis: str = _HINWEIS_SEITEN) -> dict:
+    """Seitenaufrufe der Website: letzte 7 Tage gegen die 7 Tage davor, dazu Tagessummen der letzten 28 Tage."""
     from datetime import date, timedelta
     try:
         with open(datei or SEITEN, encoding="utf-8") as f:
@@ -223,9 +256,13 @@ def seiten_zusammenfassung(heute: str | None = None, datei: str | None = None) -
                 je[seite] = je.get(seite, 0) + n
         return {"aufrufe": sum(je.values()), "je_seite": je}
 
-    return {"woche_aktuell": woche(0), "woche_vorher": woche(7),
-            "hinweis": "Zählt geladene Zählbilder der Website, keine Besucher. Keine IP-Adresse, kein Cookie. "
-                       "Abrufe ohne Bilder (z. B. llms.txt, viele Agenten) werden nicht erfasst."}
+    erster = min(daten) if daten else ""
+    je_tag = {}
+    for i in range(27, -1, -1):
+        t = (tag0 - timedelta(days=i)).isoformat()
+        if erster and t >= erster:
+            je_tag[t] = sum(daten.get(t, {}).values())
+    return {"woche_aktuell": woche(0), "woche_vorher": woche(7), "je_tag": je_tag, "hinweis": hinweis}
 
 
 def _client_ip(scope) -> str:
@@ -249,7 +286,15 @@ async def app(scope, receive, send):
         return await _antwort(send, 200, {"ok": True, "billing": billing.AKTIV,
                                            "nutzung": statistik_zusammenfassung(),
                                            "aufrufer": aufrufer_zusammenfassung(),
-                                           "seiten": seiten_zusammenfassung()})
+                                           "seiten": seiten_zusammenfassung(),
+                                           "klicks": klicks_zusammenfassung()})
+    if scope["type"] == "http" and scope["path"] == "/mcp/k" and scope["method"] == "GET":
+        ort, seite = _klick_ziel(scope.get("query_string", b""))
+        if seite and not _eigene_pruefung(scope):
+            _tageszahl_erhoehen(KLICKS, seite)
+        await send({"type": "http.response.start", "status": 302,
+                    "headers": [(b"location", ort.encode()), (b"cache-control", b"no-store")]})
+        return await send({"type": "http.response.body", "body": b""})
     if scope["type"] == "http" and scope["path"] == "/mcp/z.gif" and scope["method"] == "GET":
         if not _eigene_pruefung(scope):
             _seite_zaehlen(scope.get("query_string", b""))

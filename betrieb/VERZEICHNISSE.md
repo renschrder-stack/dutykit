@@ -1,6 +1,6 @@
 # Verzeichnisse: Eintragstexte und Stand
 
-Alle Texte sind wahrheitsgemäß zum Stand 2026-12-16 (Katalog: DE, LU, EU; kostenlose Beta; kein Konto nötig).
+Alle Texte sind wahrheitsgemäß zum Stand 2026-12-18 (Katalog: DE, LU, EU; kostenlose Beta; kein Konto nötig).
 
 ## Fertige Texte (zum Einfügen)
 
@@ -34,21 +34,21 @@ Höchstens eine alle 48 Stunden. Vor jeder Einreichung diese Liste lesen.
 | 2026-11-23 06:16 | mcp.directory | Formular `https://mcp.directory/submit` (GitHub-Adresse und Kurzbeschreibung, keine E-Mail angegeben) | Antwort der Seite: „Server submitted for review!“, Veröffentlichung laut Seite binnen 24 Stunden. Vorher geprüft: Suche nach „dutykit“ ergab „No servers found“ |
 | 2026-11-25 06:17 | mcpservers.org | Formular `https://mcpservers.org/submit`, kostenlose Variante (Name, Kategorie „Other“, Kurzbeschreibung, GitHub-Adresse, Registry-Name, Endpoint `https://dutykit.dev/mcp` ohne Anmeldung, Kontakt `hallo@dutykit.dev`) | Antwort der Seite: „Submission Successful!“, Prüfung laut Seite binnen 2 Wochen, Nachricht an die Kontaktadresse. Vorher geprüft: Websuche auf mcpservers.org nach „dutykit“ ohne Treffer (die Suche der Seite selbst ist für automatische Abrufe gesperrt) |
 
-**Stand 16.12.:** Keine Einreichung seit 25.11. Die kostenlosen Formulare sind ausgeschöpft. Übrig sind Pull Requests in fremden Repositories (awesome-remote-mcp-servers, Docker MCP Catalog, ToolHive-Katalog). Der GitHub-Zugang des Agenten gilt nur für `renschrder-stack/dutykit`. Der einmalige Auftrag vom 30.11. sagt außerdem: keine neuen Verzeichnisse, keine Einreichungen.
+**Stand 18.12.:** Keine Einreichung seit 25.11. Die kostenlosen Formulare sind ausgeschöpft. Übrig sind Pull Requests in fremden Repositories (awesome-remote-mcp-servers, Docker MCP Catalog, ToolHive-Katalog). Der GitHub-Zugang des Agenten gilt nur für `renschrder-stack/dutykit`. Der einmalige Auftrag vom 30.11. sagt außerdem: keine neuen Verzeichnisse, keine Einreichungen.
 
-## Stand je Verzeichnis (geprüft im Lauf 2026-12-16)
+## Stand je Verzeichnis (geprüft im Lauf 2026-12-18)
 
-| Verzeichnis | Stand 2026-12-16 |
+| Verzeichnis | Stand 2026-12-18 |
 |---|---|
 | Offizielle MCP-Registry | **eingetragen**: `io.github.renschrder-stack/dutykit` 0.2.0 ist `isLatest`. Alter Eintrag `io.github.r08150816s-star/dutykit` 0.1.0 steht weiter |
 | Glama | **eingetragen**: Abzeichen zeigt „rated A“. Abzeichen im README, Website verlinkt den Eintrag |
 | awesome-mcp-servers | **offen, wartet auf den Betreuer**: Der Inhaber hat am 09.12. im Pull Request https://github.com/punkpeye/awesome-mcp-servers/pull/19292 geantwortet (Abzeichen im README, Link von der Website). Am 16.12. offen, keine neue Nachricht des Betreuers (letzte vom 23.11.). `README.md` der Liste enthält den Eintrag noch nicht |
-| mcp.directory | **eingereicht am 23.11.**, am 16.12. noch nicht sichtbar (Suche: „No servers found“) |
+| mcp.directory | **eingereicht am 23.11.**, am 18.12. noch nicht sichtbar (Suche: „No servers found“) |
 | mcpservers.org | **eingereicht am 25.11.**, Prüfung laut Seite binnen 2 Wochen; Sichtbarkeit nicht prüfbar (Suche der Seite ist für automatische Abrufe gesperrt) |
 | PulseMCP | **nicht prüfbar**: „Access Denied“ |
 | Smithery | **nicht eingetragen**: Suche zeigt „0 servers“ |
 | awesome-remote-mcp-servers (jaw9c) | **abgelehnt**: Der Betreuer hat Pull Request 3792 am 16.12.2026 ohne Merge und ohne Kommentar geschlossen (vom Inhaber am 17.12. gemeldet). Wahrscheinlicher Grund, nicht bestätigt: Die Liste verlangt laut `README.md` und `CONTRIBUTING.md` Anmeldung per OAuth 2.0 oder API-Schlüssel und bevorzugt offizielle Server von Unternehmen; DutyKit ist offen ohne Anmeldung. Nicht erneut einreichen |
-| awesome-remote-mcp-servers (punkpeye) | **eingetragen**: am 16.12. an der Liste geprüft, `README.md` auf `main` enthält „dutykit“ |
+| awesome-remote-mcp-servers (punkpeye) | **eingetragen**: am 18.12. an der Liste geprüft, `README.md` auf `main` enthält „dutykit“ |
 | mcp.so | **zurückgestellt**: nur bezahlte Einreichung (39 $) |
 
 ## Weitere Fundstellen (Recherche 2026-11-18, Angaben Dritter, vor dem Einreichen auf der jeweiligen Seite prüfen)
