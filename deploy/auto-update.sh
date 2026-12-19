@@ -24,6 +24,8 @@ liefern() {  # $1 = Commit; jeder Schritt muss gelingen (set -e gilt innerhalb v
   cp -r site/. "$APP_DIR/site/" || return 1
   [ -f "$APP_DIR/deploy/.env" ] || cp deploy/.env.example "$APP_DIR/deploy/.env" || return 1
   (cd "$APP_DIR/deploy" && docker compose up -d --build) || return 1
+  # Caddy liest die eingebundene Caddyfile nur beim Start: ohne Reload greifen Header-Änderungen nicht.
+  (cd "$APP_DIR/deploy" && docker compose exec -T caddy caddy reload --config /etc/caddy/Caddyfile) || return 1
 }
 gesund() {
   for _ in 1 2 3 4 5 6; do
