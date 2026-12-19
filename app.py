@@ -226,6 +226,36 @@ def _klick_ziel(query: bytes) -> tuple[str, str]:
     return KLICK_ZIELE[ziel], seite
 
 
+HERKUNFT = os.environ.get("DUTYKIT_HERKUNFT_DATEI", "/data/herkunft.json")
+KOPIEN = os.environ.get("DUTYKIT_KOPIEN_DATEI", "/data/kopien.json")
+_DOMAIN_OK = re.compile(r"^(?=.{4,80}$)[a-z0-9-]+(\.[a-z0-9-]+)+$")
+EIGENE_DOMAINS = {"dutykit.dev"}
+
+
+def _herkunft_zaehlen(query: bytes, datei: str | None = None) -> None:
+    """Zählt die Domain der verweisenden Seite (von /dk.js gemeldet). Nur Domain, nie Pfad, keine IP, kein Cookie."""
+    m = re.search(rb"(?:^|&)d=([^&]*)", query)
+    domain = m.group(1).decode("ascii", "ignore").lower() if m else ""
+    domain = domain.removeprefix("www.")
+    if not _DOMAIN_OK.match(domain) or domain in EIGENE_DOMAINS:
+        return
+    _tageszahl_erhoehen(datei or HERKUNFT, domain)
+
+
+def _kopie_zaehlen(query: bytes, datei: str | None = None) -> None:
+    """Zählt einen Klick auf den Kopierknopf je Tag und Seite."""
+    m = re.search(rb"(?:^|&)s=([^&]*)", query)
+    seite = m.group(1).decode("ascii", "ignore") if m else ""
+    if _SEITE_OK.match(seite):
+        _tageszahl_erhoehen(datei or KOPIEN, seite)
+
+
+_HINWEIS_HERKUNFT = ("Zählt Seitenaufrufe nach Domain der verweisenden Seite, gemeldet vom eigenen Skript /dk.js. "
+                     "Nur die Domain, nie die volle Adresse; keine IP-Adresse, kein Cookie. Direkte Aufrufe, Aufrufe "
+                     "ohne Skript und verweisende Seiten, die keine Herkunft mitsenden, fehlen. Höchstens 40 Domains je Tag.")
+_HINWEIS_KOPIEN = ("Zählt Klicks auf den Kopierknopf (Verbindungsbefehl oder Adresse) je Tag und Seite. "
+                   "Keine IP-Adresse, kein Cookie.")
+
 _HINWEIS_SEITEN = ("Zählt geladene Zählbilder der Website, keine Besucher. Keine IP-Adresse, kein Cookie. "
                    "Abrufe ohne Bilder (z. B. llms.txt, viele Agenten) werden nicht erfasst. "
                    "je_tag: Summe je Tag (UTC) der letzten 28 Tage ab dem ersten gezählten Tag.")
@@ -239,7 +269,18 @@ def klicks_zusammenfassung(heute: str | None = None, datei: str | None = None) -
     return seiten_zusammenfassung(heute, datei or KLICKS, _HINWEIS_KLICKS)
 
 
-def seiten_zusammenfassung(heute: str | None = None, datei: str | None = None, hinweis: str = _HINWEIS_SEITEN) -> dict:
+def herkunft_zusammenfassung(heute: str | None = None, datei: str | None = None) -> dict:
+    """Herkunft nach Domain: gleiche Form wie die Seitenaufrufe, Schlüssel je_domain."""
+    return seiten_zusammenfassung(heute, datei or HERKUNFT, _HINWEIS_HERKUNFT, "je_domain")
+
+
+def kopien_zusammenfassung(heute: str | None = None, datei: str | None = None) -> dict:
+    """Klicks auf den Kopierknopf: gleiche Form wie die Seitenaufrufe."""
+    return seiten_zusammenfassung(heute, datei or KOPIEN, _HINWEIS_KOPIEN)
+
+
+def seiten_zusammenfassung(heute: str | None = None, datei: str | None = None, hinweis: str = _HINWEIS_SEITEN,
+                           schluessel: str = "je_seite") -> dict:
     """Seitenaufrufe der Website: letzte 7 Tage gegen die 7 Tage davor, dazu Tagessummen der letzten 28 Tage."""
     from datetime import date, timedelta
     try:
@@ -254,7 +295,7 @@ def seiten_zusammenfassung(heute: str | None = None, datei: str | None = None, h
         for i in range(7):
             for seite, n in daten.get((tag0 - timedelta(days=ende_offset + i)).isoformat(), {}).items():
                 je[seite] = je.get(seite, 0) + n
-        return {"aufrufe": sum(je.values()), "je_seite": je}
+        return {"aufrufe": sum(je.values()), schluessel: dict(sorted(je.items(), key=lambda x: -x[1]))}
 
     erster = min(daten) if daten else ""
     je_tag = {}
@@ -287,7 +328,9 @@ async def app(scope, receive, send):
                                            "nutzung": statistik_zusammenfassung(),
                                            "aufrufer": aufrufer_zusammenfassung(),
                                            "seiten": seiten_zusammenfassung(),
-                                           "klicks": klicks_zusammenfassung()})
+                                           "klicks": klicks_zusammenfassung(),
+                                           "herkunft": herkunft_zusammenfassung(),
+                                           "kopien": kopien_zusammenfassung()})
     if scope["type"] == "http" and scope["path"] == "/mcp/k" and scope["method"] == "GET":
         ort, seite = _klick_ziel(scope.get("query_string", b""))
         if seite and not _eigene_pruefung(scope):
@@ -295,9 +338,10 @@ async def app(scope, receive, send):
         await send({"type": "http.response.start", "status": 302,
                     "headers": [(b"location", ort.encode()), (b"cache-control", b"no-store")]})
         return await send({"type": "http.response.body", "body": b""})
-    if scope["type"] == "http" and scope["path"] == "/mcp/z.gif" and scope["method"] == "GET":
+    zaehlbilder = {"/mcp/z.gif": _seite_zaehlen, "/mcp/h": _herkunft_zaehlen, "/mcp/c": _kopie_zaehlen}
+    if scope["type"] == "http" and scope["path"] in zaehlbilder and scope["method"] == "GET":
         if not _eigene_pruefung(scope):
-            _seite_zaehlen(scope.get("query_string", b""))
+            zaehlbilder[scope["path"]](scope.get("query_string", b""))
         await send({"type": "http.response.start", "status": 200,
                     "headers": [(b"content-type", b"image/gif"), (b"cache-control", b"no-store")]})
         return await send({"type": "http.response.body", "body": _GIF})
