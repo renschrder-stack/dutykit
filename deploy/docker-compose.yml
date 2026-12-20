@@ -12,6 +12,8 @@ services:
 
   caddy:
     image: caddy:2
+    # --watch: Caddy lädt die Caddyfile bei jeder Änderung selbst neu (das Auto-Update startet Caddy sonst nicht neu).
+    command: caddy run --config /etc/caddy/Caddyfile --adapter caddyfile --watch
     restart: unless-stopped
     ports:
       - "80:80"
