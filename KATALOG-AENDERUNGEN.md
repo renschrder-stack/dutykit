@@ -2,6 +2,12 @@
 
 Öffentlich geführt, damit nachvollziehbar ist, wann und warum sich Aussagen geändert haben. Neueste zuerst.
 
+## 2026-12-21
+- **Quellenabgleich:** zwei Durchläufe wegen vieler Verbindungsabbrüche zu gesetze-im-internet.de. Zusammen: 27 Quellen unverändert, 0 Abweichungen, 8 nicht prüfbar (sechs EUR-Lex ohne Inhalt, dazu § 14 GewO und § 4 PAngV mit Verbindungsabbruch in beiden Durchläufen; § 4 PAngV wurde von Hand am Wortlaut gelesen und stimmt).
+- **Gegenprüfung am Wortlaut, Inhalt unverändert:** `de-widerrufsbelehrung` (§ 312g Abs. 1–2, § 355 Abs. 2 BGB, Art. 246a § 1 Abs. 2 EGBGB), `de-preisangabe` (§§ 2 Nr. 3, 3, 4, 11 PAngV), `de-widerrufsfunktion` (§ 356a BGB), `de-werbung` (§ 7 Abs. 2 und 3 UWG), `de-impressum` (§ 5 Abs. 1 DDG).
+- **Präzisierung `lu-niederlassung`:** Art. 1 und Art. 3 der Loi du 2 septembre 2011 am Wortlaut der Urfassung im Journal officiel geprüft. Art. 1 nennt neben Handel, Handwerk und freien Berufen auch die Industrie; der Eintrag nennt sie jetzt. Neue Prüfsumme auf Art. 1. Spätere Änderungen des Gesetzes sind nicht geprüft.
+- **Beobachtet, nicht übernommen:** Mehrere Beratungsseiten berichten, das BMF beanstande für Umsätze aus 2025 und 2026 Papier- oder PDF-Rechnungen nicht, wenn sie bis 30.06.2027 ausgestellt werden (Antwort an den Deutschen Steuerberaterverband vom 03.12.2026, kein Gesetz). Die BMF-Seite war heute nicht abrufbar (HTTP 503). `de-e-rechnung` gibt weiter den Gesetzeswortlaut von § 27 Abs. 38 UStG wieder; Nachprüfung am Mittwoch.
+
 ## 2026-12-14
 - **Quellenabgleich:** 28 Quellen unverändert, 0 Abweichungen, 6 nicht prüfbar (alle sechs EUR-Lex, kein Abruf). Alle deutschen und luxemburgischen Quellen waren abrufbar.
 - **Gegenprüfung am Wortlaut, Inhalt unverändert:** `de-kleinunternehmer` (§ 19 Abs. 1 UStG, § 34a UStDV), `de-verpackungsregister` (§§ 6, 7, 9 VerpackDG), `de-barrierefreiheit` (§ 1 Abs. 3, § 3 Abs. 1 und 3 BFSG), `de-gewerbeanmeldung` (§ 14 Abs. 1 GewO).
