@@ -134,7 +134,7 @@
       "grundlage": "§ 5 Abs. 1 DDG",
       "quelle": "https://www.gesetze-im-internet.de/ddg/__5.html",
       "pruefstand": "belegt",
-      "geprueft": "2026-11-25",
+      "geprueft": "2026-12-21",
       "pruefquellen": [
         {
           "url": "https://www.gesetze-im-internet.de/ddg/__5.html",
@@ -210,7 +210,7 @@
       "grundlage": "§ 7 Abs. 2 UWG",
       "quelle": "https://www.gesetze-im-internet.de/uwg_2004/__7.html",
       "pruefstand": "belegt",
-      "geprueft": "2026-11-23",
+      "geprueft": "2026-12-21",
       "pruefquellen": [
         {
           "url": "https://www.gesetze-im-internet.de/uwg_2004/__7.html",
@@ -227,7 +227,7 @@
       "grundlage": "§§ 312g Abs. 1–2, 355 Abs. 2 BGB; Art. 246a § 1 Abs. 2 EGBGB",
       "quelle": "https://www.gesetze-im-internet.de/bgbeg/art_246a__1.html",
       "pruefstand": "belegt",
-      "geprueft": "2026-11-08",
+      "geprueft": "2026-12-21",
       "pruefquellen": [
         {
           "url": "https://www.gesetze-im-internet.de/bgbeg/art_246a__1.html",
@@ -270,7 +270,7 @@
       "grundlage": "§§ 2 Nr. 3, 3, 4, 11 PAngV",
       "quelle": "https://www.gesetze-im-internet.de/pangv_2022/__3.html",
       "pruefstand": "belegt",
-      "geprueft": "2026-11-08",
+      "geprueft": "2026-12-21",
       "pruefquellen": [
         {
           "url": "https://www.gesetze-im-internet.de/pangv_2022/__2.html",
@@ -409,7 +409,7 @@
       "grundlage": "§ 356a BGB",
       "quelle": "https://www.gesetze-im-internet.de/bgb/__356a.html",
       "pruefstand": "belegt",
-      "geprueft": "2026-11-08",
+      "geprueft": "2026-12-21",
       "pruefquellen": [
         {
           "url": "https://www.gesetze-im-internet.de/bgb/__356a.html",
@@ -426,12 +426,20 @@
         "online_handel",
         "website"
       ],
-      "pflicht": "Für kaufmännische, handwerkliche und bestimmte freie Berufe ist vor Aufnahme der Tätigkeit eine Niederlassungsgenehmigung (autorisation d'établissement) nötig.",
-      "grundlage": "Loi modifiée du 2 septembre 2011, Art. 3 („au préalable“)",
+      "pflicht": "Wer gewerbsmäßig eine selbstständige Tätigkeit in Handel, Handwerk, Industrie oder in einem der im Gesetz genannten freien Berufe ausübt, braucht vorher eine Niederlassungsgenehmigung (autorisation d'établissement).",
+      "grundlage": "Loi du 2 septembre 2011, Art. 1 und Art. 3 („au préalable“)",
       "quelle": "https://guichet.public.lu/fr/entreprises/creation-developpement/autorisation-etablissement.html",
       "pruefstand": "belegt",
-      "geprueft": "2026-11-07",
-      "anmerkung": "Gesetzentwurf 8759 (21.07.2026) will „au préalable“ streichen – Stand beobachten. Ob reine Softwaredienste darunter fallen: beim Service des autorisations d'établissement klären."
+      "geprueft": "2026-12-21",
+      "anmerkung": "Geprüft am Wortlaut der Urfassung im Journal officiel; spätere Änderungen des Gesetzes sind nicht geprüft. Gesetzentwurf 8759 (21.07.2026) will „au préalable“ streichen – Stand beobachten. Ob reine Softwaredienste darunter fallen: beim Service des autorisations d'établissement klären.",
+      "pruefquellen": [
+        {
+          "url": "https://legilux.public.lu/filestore/eli/etat/leg/loi/2011/09/02/n1/jo/fr/html/eli-etat-leg-loi-2011-09-02-n1-jo-fr-html.html",
+          "anker": "Art. 1 er . Nul ne peut",
+          "ende": "Art. 2. ",
+          "sha256": "92cd2895d94617640278903a7c3b4cdf3b86c723b99509cb78e1df28f2dbf0fb"
+        }
+      ]
     },
     {
       "id": "lu-franchise-tva",
@@ -529,9 +537,9 @@
     }
   ],
   "_pruefung": {
-    "zuletzt_abgeglichen": "2026-12-14",
-    "quellen_unveraendert": 28,
+    "zuletzt_abgeglichen": "2026-12-21",
+    "quellen_unveraendert": 27,
     "abweichungen": 0,
-    "nicht_pruefbar": 6
+    "nicht_pruefbar": 8
   }
 }
