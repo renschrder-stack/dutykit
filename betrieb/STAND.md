@@ -59,7 +59,7 @@ Lauf vom 21.12.2026:
 - Quellenabgleich in zwei Durchläufen.
 - Sechs Einträge am Wortlaut geprüft. `lu-niederlassung` nennt jetzt auch die Industrie (Art. 1) und hat eine Prüfsumme.
 - EU-Änderungen gesucht: Digital Omnibus weiter nur Verhandlungsmandat des Rates.
-- Wochenbericht KW 52.
+- Wochenbericht KW 52, gemailt (Versand vom Mail-Werkzeug bestätigt).
 
 ## Nicht geschafft
 - Einreichung: keine. Stopp bis 23.12. nach der Ablehnung bei jaw9c.
