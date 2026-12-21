@@ -16,7 +16,7 @@ Steht aktuell in `betrieb/STAND.md`. Ein einziger Agent pflegt DutyKit (Montag, 
 - `scripts/katalog_pruefen.py` (Format), `scripts/quellen_pruefen.py` (Gesetzestexte gegen Prüfsummen), `scripts/awesome-mcp-eintrag.sh`.
 - `deploy/`: Docker, Caddy, `auto-update.sh`, `install-auto-update.sh`. `Dockerfile` im Hauptordner: lokaler Modus (stdio) für Glama.
 - `KATALOG-AENDERUNGEN.md`: öffentliches Änderungsprotokoll. `VERZEICHNISSE.md`: Texte und Stand der Verzeichnisse. `OPERATIONS.md`: Regeln der Agenten.
-- Branch `claude/linkedin-entwuerfe`: LinkedIn-Themenplan und Entwürfe (nie auf `main`).
+- LinkedIn: Themenplan und Regeln liegen seit 11.12.2026 im Repo `pontoit-betrieb`. `betrieb/linkedin/` bleibt nur als Verlauf stehen.
 
 **Server:** Hetzner, Projekt „Default“, Server `dutykit-1` (CPX02, Nürnberg), IP `2.31.184.250`.
 - Dienst in Docker unter `/opt/dutykit` (Dateien) und `/opt/dutykit/deploy` (Compose, Caddy, `.env`, `data/`). Quellcode-Kopie: `/opt/dutykit-src`.
@@ -50,13 +50,13 @@ Steht aktuell in `betrieb/STAND.md`. Ein einziger Agent pflegt DutyKit (Montag, 
 
 **Container-Log:** `ssh … "cd /opt/dutykit/deploy && docker compose logs --tail 50 dutykit"`
 
-**Eine Routine pausieren oder ändern:** claude.ai/code → geplante Aufgaben (Routinen). Dort lässt sich jede der drei DutyKit-Routinen pausieren, sofort ausführen oder ändern.
+**Eine Routine pausieren oder ändern:** claude.ai/code → geplante Aufgaben (Routinen). Dort lässt sich der DutyKit-Agent (die einzige DutyKit-Routine) pausieren, sofort ausführen oder ändern.
 
 **Den LinkedIn-Beitrag stoppen oder ändern:** Seit 11.12.2026 plant der Auftrag „LinkedIn-Post PontoIt“ (Repo `pontoit-betrieb`) den DutyKit-Beitrag donnerstags für 11:47 Uhr ein. Stoppen: im Postiz-Kalender den Beitrag löschen oder bearbeiten, oder dem Auftrag „stopp Seite“ antworten.
 
 **Eine Änderung zurücknehmen:** Auf GitHub den betreffenden Pull Request „Revert“ klicken und mergen. Der Server holt sich den Stand innerhalb von 10 Minuten.
 
-**Wenn der Server nicht antwortet:** (1) `/health` prüfen, (2) per SSH das Log ansehen (s. o.), (3) `docker compose ps` im Ordner `/opt/dutykit/deploy`. Docker startet abgestürzte Container selbst neu. Fehlerhafte neue Versionen rollen sich zurück. Im Zweifel den Prüfagenten oder mich fragen und den Logtext mitschicken.
+**Wenn der Server nicht antwortet:** (1) `/health` prüfen, (2) per SSH das Log ansehen (s. o.), (3) `docker compose ps` im Ordner `/opt/dutykit/deploy`. Docker startet abgestürzte Container selbst neu. Fehlerhafte neue Versionen rollen sich zurück. Im Zweifel den DutyKit-Agenten fragen und den Logtext mitschicken.
 
 ## 6. Bekannte Einschränkungen
 
@@ -81,4 +81,4 @@ Steht aktuell in `betrieb/STAND.md`. Ein einziger Agent pflegt DutyKit (Montag, 
 Stehen aktuell in `betrieb/STAND.md` und im jüngsten Wochenbericht unter `betrieb/berichte/`.
 
 ## 9. Was ich nicht weiß
-Wie viele Agenten DutyKit wirklich nutzen, ob die Verzeichnisse echte Nutzer bringen und wann der Pull Request bei awesome-mcp-servers geprüft wird. Das zeigen die Wochenberichte des Prüfagenten.
+Wie viele Agenten DutyKit wirklich nutzen, ob die Verzeichnisse echte Nutzer bringen und wann der Pull Request bei awesome-mcp-servers geprüft wird. Das zeigen die Wochenberichte des DutyKit-Agenten.
