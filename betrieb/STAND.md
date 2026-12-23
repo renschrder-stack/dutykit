@@ -1,6 +1,6 @@
 # DutyKit: Stand
 
-Stand: 2026-12-21. Der Agent schreibt diese Seite bei jedem Lauf neu. Kurze Sätze, keine Erklärungen.
+Stand: 2026-12-23. Der Agent schreibt diese Seite bei jedem Lauf neu. Kurze Sätze, keine Erklärungen.
 
 ## Läuft allein
 | Was | Wer | Wann |
@@ -26,45 +26,41 @@ Stand: 2026-12-21. Der Agent schreibt diese Seite bei jedem Lauf neu. Kurze Sät
 | Alles, was Geld kostet | nur der Inhaber |
 
 ## Zahlen
-Abgerufen am 21.12.2026, 06:27 UTC.
-- Aufrufe 15.–21.12.: 9 ohne Prüfsonden. Vorwoche (08.–14.12.): 37. Veränderung: −76 %.
-- Je Werkzeug: katalog_status 8, angebot 1.
-- Prüfsonden: 29 (Vorwoche 27).
-- Unterschiedliche Aufrufer je Tag: 15.12.: 1, 16.12.: 3, 17.12.: 2, 18.12.: 1, 19.12.: 1, 20.12.: 1.
-- Seitenaufrufe der Website 15.–21.12.: 97 (Startseite 23, Leitfäden und Blog 62, Impressum und Datenschutz 12). Vorwoche: 95.
-- Klicks auf den nächsten Schritt 18.–21.12.: 105. Mehr Klicks als Seitenaufrufe, fast gleich über alle Seiten verteilt: überwiegend automatische Abrufe. Ab heute zählen nur noch Klicks, die der Browser als vom Menschen ausgelöst meldet.
-- Herkunft nach Domain: 0 Meldungen. Kopierknopf: 0 Klicks. Beides ist seit spätestens 21.12. live.
-- Donnerstag und Freitag: im Schnitt 10,2 Seitenaufrufe je Tag, übrige Tage 9,3 (24.11.–20.12.). Kein deutlicher Unterschied.
+Abgerufen am 23.12.2026, 06:16 UTC.
+- Aufrufe 17.–23.12.: 9 ohne Prüfsonden (katalog_status 8, angebot 1). Vorwoche: −71 %.
+- Prüfsonden: 28.
+- Unterschiedliche Aufrufer je Tag: 19.12.: 1, 20.12.: 1, 21.12.: 2, 22.12.: 1.
+- Seitenaufrufe 17.–23.12.: 103. Meistgelesen: Startseite 28, Leitfaden 30-Tage-Preis 14.
+- Klicks auf den nächsten Schritt je Tag: 21.12.: 25, 22.12.: 8, 23.12.: 3. Seit 21.12. ohne Crawler, ab heute zusätzlich nur von eigenen Seiten aus.
+- Herkunft nach Domain: 0. Kopierknopf: 0. Mit einem Browser geprüft: Das Skript meldet die Herkunft und zeigt den Knopf. Es gab bisher keinen Besucher mit Skript, der über einen Link von außen kam.
 - Katalog: 26 von 26 Einträgen belegt.
-- Quellenabgleich 21.12.: 27 unverändert, 0 Abweichungen, 8 nicht prüfbar (6 EUR-Lex, 2 Verbindungsabbrüche).
+- Quellenabgleich: zuletzt 21.12. (27 unverändert, 0 Abweichungen, 8 nicht prüfbar). Nächster am Montag.
 - Server: gesund. Tests: 39 bestanden.
 
 ## Verzeichnisse
-- Offizielle MCP-Registry: eingetragen (0.2.0).
-- Glama: eingetragen, Note A.
-- awesome-remote-mcp-servers (punkpeye): eingetragen, am 21.12. an der Liste geprüft.
-- awesome-mcp-servers: offen. Pull Request 19292; die Liste enthält den Eintrag am 21.12. nicht.
+- Offizielle MCP-Registry: eingetragen (0.2.0), am 23.12. geprüft.
+- Glama: eingetragen, Note A, am 23.12. geprüft.
+- awesome-remote-mcp-servers (punkpeye): eingetragen, am 23.12. geprüft.
+- awesome-mcp-servers: offen. Pull Request 19292; die Liste enthält den Eintrag am 23.12. nicht.
 - awesome-remote-mcp-servers (jaw9c): abgelehnt am 16.12. Nicht erneut einreichen.
 - mcp.directory: am 23.11. eingereicht, am 21.12. nicht gefunden.
 - mcpservers.org: am 25.11. eingereicht, Sichtbarkeit nicht prüfbar.
 - PulseMCP: nicht prüfbar.
-- Smithery: nicht eingetragen; am 21.12. nicht prüfbar (HTTP 404).
+- Smithery: nicht eingetragen; am 21.12. nicht prüfbar.
 - mcp.so: nicht möglich ohne Geld (39 $).
 
 ## Zuletzt erledigt
-Lauf vom 21.12.2026:
+Lauf vom 23.12.2026:
 - Server geprüft: Startseite, `/health`, `tools/list` (7 Werkzeuge), `katalog_status`, `pflichten`, `rechnung_vorpruefen` ohne Fehler.
-- Die Server-Regel `script-src 'self'` ist live. `/dk.js` lädt.
-- Klickzähler repariert: Crawler zählen nicht mehr mit. Ein neuer Prüfschritt im Test.
-- Quellenabgleich in zwei Durchläufen.
-- Sechs Einträge am Wortlaut geprüft. `lu-niederlassung` nennt jetzt auch die Industrie (Art. 1) und hat eine Prüfsumme.
-- EU-Änderungen gesucht: Digital Omnibus weiter nur Verhandlungsmandat des Rates.
-- Wochenbericht KW 52, gemailt (Versand vom Mail-Werkzeug bestätigt).
+- Klickzähler nachgeschärft: Headless-Browser senden beim direkten Aufruf ebenfalls „vom Menschen ausgelöst“. Gezählt wird jetzt nur, wenn der Klick zusätzlich von einer Seite von dutykit.dev kommt. Mit einem Browser geprüft, Test erweitert.
+- Neuer Leitfaden: Widerrufsbutton nach § 356a BGB (seit 19.06.2026, Geltungsbeginn am Bundesgesetzblatt 2026 I Nr. 28 geprüft). Eingetragen in Blog, Startseite, Sitemap, `llms.txt`.
+- Verlinkt vom Leitfaden zum Bestellbutton und vom meistgelesenen Leitfaden (30-Tage-Preis).
+- Wettbewerb: `Ansvar-Systems/German-law-mcp` und `Ozycore/xrechnung-mcp` angesehen. Keine Änderung abgeleitet.
+- Verzeichnisse geprüft, unverändert.
 
 ## Nicht geschafft
-- Einreichung: keine. Stopp bis 23.12. nach der Ablehnung bei jaw9c.
-- `de-e-rechnung`: Meldung über eine BMF-Nichtbeanstandung bis 30.06.2027 nicht an der Quelle geprüft. Die BMF-Seite antwortete mit HTTP 503.
-- Prüfsummen von § 14 GewO und § 4 PAngV: in beiden Durchläufen Verbindungsabbruch.
+- Einreichung: keine. Stopp bis einschließlich 23.12. nach der Ablehnung bei jaw9c. Die kostenlosen Formulare sind ausgeschöpft.
+- BMF-Regel zur E-Rechnung (Papier oder PDF für Umsätze vor 2027, wenn bis 30.06.2027 ausgestellt): nicht prüfbar. Die FAQ-Seite des BMF antwortete dreimal mit HTTP 503. Der Suchindex zeigt die Regel auf der BMF-Seite, den Wortlaut konnte der Agent nicht selbst abrufen. Katalog unverändert.
 
 ## Braucht Sie
 - Weiterhin offen seit KW 50: Bitte die Absätze zur Zählung auf https://dutykit.dev/datenschutz.html lesen (Aufrufer unter „Freistufe“, Klickzähler).

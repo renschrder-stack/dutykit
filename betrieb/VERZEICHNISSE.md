@@ -1,6 +1,6 @@
 # Verzeichnisse: Eintragstexte und Stand
 
-Alle Texte sind wahrheitsgemäß zum Stand 2026-12-21 (Katalog: DE, LU, EU; kostenlose Beta; kein Konto nötig).
+Alle Texte sind wahrheitsgemäß zum Stand 2026-12-23 (Katalog: DE, LU, EU; kostenlose Beta; kein Konto nötig).
 
 ## Fertige Texte (zum Einfügen)
 
@@ -34,9 +34,9 @@ Höchstens eine alle 48 Stunden. Vor jeder Einreichung diese Liste lesen.
 | 2026-11-23 06:16 | mcp.directory | Formular `https://mcp.directory/submit` (GitHub-Adresse und Kurzbeschreibung, keine E-Mail angegeben) | Antwort der Seite: „Server submitted for review!“, Veröffentlichung laut Seite binnen 24 Stunden. Vorher geprüft: Suche nach „dutykit“ ergab „No servers found“ |
 | 2026-11-25 06:17 | mcpservers.org | Formular `https://mcpservers.org/submit`, kostenlose Variante (Name, Kategorie „Other“, Kurzbeschreibung, GitHub-Adresse, Registry-Name, Endpoint `https://dutykit.dev/mcp` ohne Anmeldung, Kontakt `hallo@dutykit.dev`) | Antwort der Seite: „Submission Successful!“, Prüfung laut Seite binnen 2 Wochen, Nachricht an die Kontaktadresse. Vorher geprüft: Websuche auf mcpservers.org nach „dutykit“ ohne Treffer (die Suche der Seite selbst ist für automatische Abrufe gesperrt) |
 
-**Stand 21.12.:** Keine Einreichung seit 25.11. Stopp bis 23.12. (siehe unten). Die kostenlosen Formulare sind ausgeschöpft. Übrig sind Pull Requests in fremden Repositories (awesome-remote-mcp-servers, Docker MCP Catalog, ToolHive-Katalog). Der GitHub-Zugang des Agenten gilt nur für `renschrder-stack/dutykit`. Der einmalige Auftrag vom 30.11. sagt außerdem: keine neuen Verzeichnisse, keine Einreichungen.
+**Stand 23.12.:** Keine Einreichung seit 25.11. Stopp bis einschließlich 23.12. (siehe unten). Die kostenlosen Formulare sind ausgeschöpft. Übrig sind Pull Requests in fremden Repositories (awesome-remote-mcp-servers, Docker MCP Catalog, ToolHive-Katalog). Der GitHub-Zugang des Agenten gilt nur für `renschrder-stack/dutykit`. Der einmalige Auftrag vom 30.11. sagt außerdem: keine neuen Verzeichnisse, keine Einreichungen.
 
-## Stand je Verzeichnis (geprüft im Lauf 2026-12-21)
+## Stand je Verzeichnis (geprüft im Lauf 2026-12-23; Registry, Glama und beide awesome-Listen am 23.12. erneut geprüft, unverändert)
 
 | Verzeichnis | Stand 2026-12-21 |
 |---|---|
@@ -73,5 +73,7 @@ Für alle passen die fertigen Texte oben unverändert (Name, Endpoint, Kurzbesch
 - 03.12.: `AgentIA1984-cmd/mcp-conformite-ia` (AI Act und DSGVO, französisch) und `mdfifty50-boop/compliance-shield-mcp` (Nachweise für den AI Act) haben bei Glama beide kein lauffähiges Release. DutyKit hat eines und einen öffentlichen Endpunkt. Abgeleitet: keine Änderung.
 - 09.12.: `josemvelez78/mcp-europe-business` (28 Tools, entfernter Server) und `closermethod/emea-compliance-mcp` (7 Tools, lokal) erneut angesehen, beide unverändert. Abgeleitet: `katalog_status` nennt jetzt den nächsten Schritt, weil Aufrufer oft dort stehen bleiben.
 - 16.12.: `AgentIA1984-cmd/mcp-conformite-ia` (5 Tools, AI Act und DSGVO, lokal) und `mdfifty50-boop/compliance-shield-mcp` (6 Tools, Nachweise für den AI Act, lokal) angesehen. Beide laut Glama ohne lauffähiges Release und „Inactive“; keiner deckt Rechnungen oder Umsatzsteuer ab. Abgeleitet: keine Änderung am Server. Notiert für den Backlog: `rechnung_vorpruefen` prüft die kurze Liste des § 34a UStDV (Kleinunternehmer) noch nicht.
+
+- 23.12.: `Ansvar-Systems/German-law-mcp` (deutsches Recht, laut Glama jetzt über ein Gateway mit OAuth-Anmeldung, 28 Rechtsordnungen, wörtliche Zitate; bei Glama ohne lauffähiges Release) und `Ozycore/xrechnung-mcp` (prüft und liest E-Rechnungen im Format XRechnung, ZUGFeRD und Factur-X, lokal, ohne Schlüssel, 3 Tools). Abgeleitet: keine Änderung am Server. Beide prüfen keine Pflichten vor dem Handeln; DutyKit bleibt ohne Konto nutzbar. `rechnung_vorpruefen` sagt bereits, dass es das E-Rechnungsformat nicht prüft.
 
 **Stopp für Einreichungen bis 23.12.2026** (Regel „Sofortiger Stopp“ in `REGELN.md`): Ablehnung bei jaw9c am 16.12. Bis dahin keine Einreichung bei Dritten.
