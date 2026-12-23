@@ -354,7 +354,7 @@ def test_klick_auf_naechsten_schritt_zaehlt_ohne_ip_und_cookie(tmp_path, monkeyp
     monkeypatch.setattr(a, "KLICKS", str(tmp_path / "k.json"))
     monkeypatch.setattr(a, "SEITEN", str(tmp_path / "s.json"))
 
-    def abruf(pfad, query=b"", ua=b"x", mensch=True):
+    def abruf(pfad, query=b"", ua=b"x", mensch=True, ort=b"same-origin"):
         gesendet = []
 
         async def send(m):
@@ -365,12 +365,13 @@ def test_klick_auf_naechsten_schritt_zaehlt_ohne_ip_und_cookie(tmp_path, monkeyp
 
         asyncio.run(a.app({"type": "http", "path": pfad, "method": "GET", "query_string": query,
                            "headers": [(b"user-agent", ua), (b"x-forwarded-for", b"203.0.113.9")]
-                           + ([(b"sec-fetch-user", b"?1")] if mensch else [])}, receive, send))
+                           + ([(b"sec-fetch-user", b"?1"), (b"sec-fetch-site", ort)] if mensch else [])}, receive, send))
         return gesendet
 
     r = abruf("/mcp/k", b"z=verbinden&s=blog-rechnung-de")
     r2 = abruf("/mcp/k", b"z=verbinden&s=blog-rechnung-de", b"Googlebot", mensch=False)  # Crawler: weiterleiten, nicht zählen
     assert r2[0]["status"] == 302 and (b"location", b"/#connect") in r2[0]["headers"]
+    abruf("/mcp/k", b"z=verbinden&s=start", ort=b"none")                          # direkter Abruf, z. B. Headless-Crawler
     assert r[0]["status"] == 302 and (b"location", b"/#connect") in r[0]["headers"]
     assert not any(k == b"set-cookie" for k, _ in r[0]["headers"])
     abruf("/mcp/k", b"z=verbinden&s=start")

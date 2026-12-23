@@ -260,9 +260,10 @@ _HINWEIS_SEITEN = ("Zählt geladene Zählbilder der Website, keine Besucher. Kei
                    "Abrufe ohne Bilder (z. B. llms.txt, viele Agenten) werden nicht erfasst. "
                    "je_tag: Summe je Tag (UTC) der letzten 28 Tage ab dem ersten gezählten Tag.")
 _HINWEIS_KLICKS = ("Zählt Klicks auf den nächsten Schritt (Verbinden) je Tag und Seite, auf der geklickt wurde. "
-                   "Keine IP-Adresse, kein Cookie. Seit 21.12.2026 zählen nur Klicks, die der Browser als vom Menschen "
-                   "ausgelöst meldet (Sec-Fetch-User); automatische Abrufe des Links und der Prüfagent zählen nicht. "
-                   "Ältere Browser ohne diese Angabe fehlen. Werte bis 21.12.2026 enthalten automatische Abrufe.")
+                   "Keine IP-Adresse, kein Cookie. Seit 23.12.2026 zählen nur Klicks, die der Browser als vom Menschen "
+                   "ausgelöst und von einer Seite von dutykit.dev kommend meldet (Sec-Fetch-User, Sec-Fetch-Site); "
+                   "direkte Abrufe des Links und der Prüfagent zählen nicht. Ältere Browser ohne diese Angaben fehlen. "
+                   "Werte bis 21.12.2026 enthalten automatische Abrufe, bis 23.12.2026 möglicherweise noch direkte.")
 
 
 def klicks_zusammenfassung(heute: str | None = None, datei: str | None = None) -> dict:
@@ -334,8 +335,10 @@ async def app(scope, receive, send):
                                            "kopien": kopien_zusammenfassung()})
     if scope["type"] == "http" and scope["path"] == "/mcp/k" and scope["method"] == "GET":
         ort, seite = _klick_ziel(scope.get("query_string", b""))
-        # Nur echte Klicks: Browser senden Sec-Fetch-User nur bei vom Menschen ausgelöster Navigation, Crawler nie.
-        if seite and not _eigene_pruefung(scope) and _kopf(scope, b"sec-fetch-user") == "?1":
+        # Nur echte Klicks: vom Menschen ausgelöste Navigation (Sec-Fetch-User) von einer eigenen Seite aus
+        # (Sec-Fetch-Site same-origin). Direkte Abrufe des Links, auch aus Headless-Browsern, zählen nicht.
+        if (seite and not _eigene_pruefung(scope) and _kopf(scope, b"sec-fetch-user") == "?1"
+                and _kopf(scope, b"sec-fetch-site") == "same-origin"):
             _tageszahl_erhoehen(KLICKS, seite)
         await send({"type": "http.response.start", "status": 302,
                     "headers": [(b"location", ort.encode()), (b"cache-control", b"no-store")]})
