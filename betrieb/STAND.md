@@ -1,6 +1,6 @@
 # DutyKit: Stand
 
-Stand: 2026-12-23. Der Agent schreibt diese Seite bei jedem Lauf neu. Kurze Sätze, keine Erklärungen.
+Stand: 2026-12-25. Der Agent schreibt diese Seite bei jedem Lauf neu. Kurze Sätze, keine Erklärungen.
 
 ## Läuft allein
 | Was | Wer | Wann |
@@ -26,41 +26,42 @@ Stand: 2026-12-23. Der Agent schreibt diese Seite bei jedem Lauf neu. Kurze Sät
 | Alles, was Geld kostet | nur der Inhaber |
 
 ## Zahlen
-Abgerufen am 23.12.2026, 06:16 UTC.
-- Aufrufe 17.–23.12.: 9 ohne Prüfsonden (katalog_status 8, angebot 1). Vorwoche: −71 %.
-- Prüfsonden: 28.
-- Unterschiedliche Aufrufer je Tag: 19.12.: 1, 20.12.: 1, 21.12.: 2, 22.12.: 1.
-- Seitenaufrufe 17.–23.12.: 103. Meistgelesen: Startseite 28, Leitfaden 30-Tage-Preis 14.
-- Klicks auf den nächsten Schritt je Tag: 21.12.: 25, 22.12.: 8, 23.12.: 3. Seit 21.12. ohne Crawler, ab heute zusätzlich nur von eigenen Seiten aus.
-- Herkunft nach Domain: 0. Kopierknopf: 0. Mit einem Browser geprüft: Das Skript meldet die Herkunft und zeigt den Knopf. Es gab bisher keinen Besucher mit Skript, der über einen Link von außen kam.
+Abgerufen am 25.12.2026, 06:15 UTC.
+- Aufrufe 19.–25.12.: 17 ohne Prüfsonden. Je Werkzeug: katalog_status 10, angebot 2, pflichten 1, ki_hinweis 1, vat_pruefen 1, rechnung_vorpruefen 1, werbung_vorpruefen 1.
+- Prüfsonden: 26.
+- Unterschiedliche Aufrufer je Tag: 22.12.: 1, 23.12.: 2, 24.12.: 3.
+- Seitenaufrufe 19.–25.12.: 150. Je Tag: 22.12.: 20, 23.12.: 39, 24.12.: 33. Der neue Leitfaden zum Widerrufsbutton: 56 Aufrufe seit 23.12.
+- Klicks auf den nächsten Schritt: 23.12.: 22 (vor dem neuen Filter), 24.12.: 0.
+- Herkunft nach Domain: erste Meldung am 24.12. (aocr.org, 1). Kopierknopf: 0.
 - Katalog: 26 von 26 Einträgen belegt.
 - Quellenabgleich: zuletzt 21.12. (27 unverändert, 0 Abweichungen, 8 nicht prüfbar). Nächster am Montag.
-- Server: gesund. Tests: 39 bestanden.
+- Server: gesund. Tests: 40 bestanden.
 
 ## Verzeichnisse
-- Offizielle MCP-Registry: eingetragen (0.2.0), am 23.12. geprüft.
-- Glama: eingetragen, Note A, am 23.12. geprüft.
-- awesome-remote-mcp-servers (punkpeye): eingetragen, am 23.12. geprüft.
-- awesome-mcp-servers: offen. Pull Request 19292; die Liste enthält den Eintrag am 23.12. nicht.
+- Offizielle MCP-Registry: eingetragen (0.2.0), am 25.12. geprüft.
+- Glama: eingetragen, Note A, am 25.12. geprüft.
+- awesome-remote-mcp-servers (punkpeye): eingetragen, am 25.12. geprüft.
+- awesome-mcp-servers: offen. Pull Request 19292; die Liste enthält den Eintrag am 25.12. nicht.
 - awesome-remote-mcp-servers (jaw9c): abgelehnt am 16.12. Nicht erneut einreichen.
 - mcp.directory: am 23.11. eingereicht, am 21.12. nicht gefunden.
 - mcpservers.org: am 25.11. eingereicht, Sichtbarkeit nicht prüfbar.
+- mcpub.dev: neu gefunden, nimmt offene Endpunkte über das MCP-Werkzeug `submit` auf. Am 25.12. nicht gelistet.
 - PulseMCP: nicht prüfbar.
 - Smithery: nicht eingetragen; am 21.12. nicht prüfbar.
 - mcp.so: nicht möglich ohne Geld (39 $).
 
 ## Zuletzt erledigt
-Lauf vom 23.12.2026:
+Lauf vom 25.12.2026:
 - Server geprüft: Startseite, `/health`, `tools/list` (7 Werkzeuge), `katalog_status`, `pflichten`, `rechnung_vorpruefen` ohne Fehler.
-- Klickzähler nachgeschärft: Headless-Browser senden beim direkten Aufruf ebenfalls „vom Menschen ausgelöst“. Gezählt wird jetzt nur, wenn der Klick zusätzlich von einer Seite von dutykit.dev kommt. Mit einem Browser geprüft, Test erweitert.
-- Neuer Leitfaden: Widerrufsbutton nach § 356a BGB (seit 19.06.2026, Geltungsbeginn am Bundesgesetzblatt 2026 I Nr. 28 geprüft). Eingetragen in Blog, Startseite, Sitemap, `llms.txt`.
-- Verlinkt vom Leitfaden zum Bestellbutton und vom meistgelesenen Leitfaden (30-Tage-Preis).
-- Wettbewerb: `Ansvar-Systems/German-law-mcp` und `Ozycore/xrechnung-mcp` angesehen. Keine Änderung abgeleitet.
-- Verzeichnisse geprüft, unverändert.
+- Auftrag vom 09.12., Punkt 4 begonnen: `quellen/quellen.json` führt den koordinierten Text der Loi TVA Luxemburg (Stand 01.01.2025) mit Quelle, Abrufdatum und Prüfsumme. Ein neuer Test prüft das Format.
+- `lu-franchise-tva` am Gesetz im Journal officiel geprüft (Loi du 20 décembre 2024). Neu belegt: der Pflichtvermerk auf Rechnungen „TVA non applicable – Article 57bis de la loi modifiée du 12 février 1979“.
+- `/.well-known/mcp.json` angelegt (Voraussetzung für die Einreichung bei mcpub.dev).
 
 ## Nicht geschafft
-- Einreichung: keine. Stopp bis einschließlich 23.12. nach der Ablehnung bei jaw9c. Die kostenlosen Formulare sind ausgeschöpft.
-- BMF-Regel zur E-Rechnung (Papier oder PDF für Umsätze vor 2027, wenn bis 30.06.2027 ausgestellt): nicht prüfbar. Die FAQ-Seite des BMF antwortete dreimal mit HTTP 503. Der Suchindex zeigt die Regel auf der BMF-Seite, den Wortlaut konnte der Agent nicht selbst abrufen. Katalog unverändert.
+- Abzug als Datei: Die PDF der Loi TVA liegt nicht im Repo. Laut Deckblatt ist die Wiedergabe nur zu nicht kommerziellen Zwecken erlaubt. Eine Fassung zum 01.01.2026 war nicht abrufbar (HTTP 404).
+- Frankreich und Belgien: legifrance.gouv.fr antwortete mit HTTP 403, ejustice.just.fgov.be mit „Request Rejected“.
+- BMF-Regel zur E-Rechnung: weiter nicht prüfbar, die FAQ-Seite antwortete mit HTTP 503.
 
 ## Braucht Sie
+- Neu: Darf der koordinierte Text der Loi TVA (PDF der Steuerverwaltung, Wiedergabe laut Deckblatt „à des fins exclusivement non commerciales“) ins öffentliche Repo? Ja heißt: Der Agent legt die Datei unter `quellen/` ab. Nein heißt: Es bleibt bei Adresse und Prüfsumme in `quellen/quellen.json`.
 - Weiterhin offen seit KW 50: Bitte die Absätze zur Zählung auf https://dutykit.dev/datenschutz.html lesen (Aufrufer unter „Freistufe“, Klickzähler).

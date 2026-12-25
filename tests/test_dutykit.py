@@ -449,3 +449,25 @@ def test_jede_seite_laedt_das_eigene_skript_und_nur_dieses():
         fremd = [m for m in re.findall(r"<script\b([^>]*)>", t) if 'type="application/ld+json"' not in m and m.strip() != 'src="/dk.js" defer']
         assert fremd == [], p                                                 # keine Inline-Skripte, keine fremden Quellen
     assert (s.HIER / "site" / "index.html").read_text(encoding="utf-8").count("<pre data-copy>") == 3
+
+
+def test_quellen_haben_quelle_abrufdatum_und_pruefsumme():
+    """Abzüge unter quellen/ (Auftrag 09.12.2026, Punkt 4): je Text amtliche Quelle, Abrufdatum und SHA-256;
+    liegt die Datei im Repo, muss ihre Prüfsumme stimmen."""
+    import datetime
+    import hashlib
+    import pathlib
+    wurzel = pathlib.Path(__file__).resolve().parent.parent
+    q = json.loads((wurzel / "quellen" / "quellen.json").read_text())
+    assert q["texte"]
+    ids = set()
+    for t in q["texte"]:
+        assert t["id"] not in ids
+        ids.add(t["id"])
+        assert t["url"].startswith("https://") and t["herausgeber"] and t["titel"]
+        datetime.date.fromisoformat(t["abgerufen"])
+        assert len(t["sha256"]) == 64 and int(t["sha256"], 16) >= 0
+        assert isinstance(t["verbindlich"], bool)
+        if t.get("datei_im_repo"):
+            datei = wurzel / "quellen" / t["datei_im_repo"]
+            assert hashlib.sha256(datei.read_bytes()).hexdigest() == t["sha256"]
