@@ -45,7 +45,7 @@ Abgerufen am 25.12.2026, 06:15 UTC.
 - awesome-remote-mcp-servers (jaw9c): abgelehnt am 16.12. Nicht erneut einreichen.
 - mcp.directory: am 23.11. eingereicht, am 21.12. nicht gefunden.
 - mcpservers.org: am 25.11. eingereicht, Sichtbarkeit nicht prüfbar.
-- mcpub.dev: neu gefunden, nimmt offene Endpunkte über das MCP-Werkzeug `submit` auf. Am 25.12. nicht gelistet.
+- mcpub.dev: am 25.12., 06:32 UTC eingereicht und eingetragen. In der Suche des Verzeichnisses gefunden.
 - PulseMCP: nicht prüfbar.
 - Smithery: nicht eingetragen; am 21.12. nicht prüfbar.
 - mcp.so: nicht möglich ohne Geld (39 $).
@@ -56,6 +56,7 @@ Lauf vom 25.12.2026:
 - Auftrag vom 09.12., Punkt 4 begonnen: `quellen/quellen.json` führt den koordinierten Text der Loi TVA Luxemburg (Stand 01.01.2025) mit Quelle, Abrufdatum und Prüfsumme. Ein neuer Test prüft das Format.
 - `lu-franchise-tva` am Gesetz im Journal officiel geprüft (Loi du 20 décembre 2024). Neu belegt: der Pflichtvermerk auf Rechnungen „TVA non applicable – Article 57bis de la loi modifiée du 12 février 1979“.
 - `/.well-known/mcp.json` angelegt (Voraussetzung für die Einreichung bei mcpub.dev).
+- Eingereicht bei mcpub.dev, eingetragen. Nach dem Merge 15 Minuten lang alle 8 Gesundheitsprüfungen gesund.
 
 ## Nicht geschafft
 - Abzug als Datei: Die PDF der Loi TVA liegt nicht im Repo. Laut Deckblatt ist die Wiedergabe nur zu nicht kommerziellen Zwecken erlaubt. Eine Fassung zum 01.01.2026 war nicht abrufbar (HTTP 404).
