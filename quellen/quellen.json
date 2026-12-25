@@ -12,7 +12,7 @@
       "sha256": "289138138854c184ef405c2f30edf38dc3b84f2eddf56ff73c9aa96c56a3f71f",
       "datei_im_repo": null,
       "verbindlich": false,
-      "anmerkung": "Laut Deckblatt nicht verbindlich („n'est pas opposable à l'administration“); verbindlich sind nur die Texte im Journal officiel (Mémorial A). Wiedergabe laut Deckblatt nur zu nicht kommerziellen Zwecken erlaubt, deshalb liegt die Datei nicht im Repo, bis der Inhaber entscheidet. Prüfen: Datei laden, SHA-256 vergleichen. Eine Fassung zum 01.01.2026 war am 25.12.2026 unter der entsprechenden Adresse nicht abrufbar (HTTP 404)."
+      "anmerkung": "Laut Deckblatt nicht verbindlich („n'est pas opposable à l'administration“); verbindlich sind nur die Texte im Journal officiel (Mémorial A). Wiedergabe laut Deckblatt nur zu nicht kommerziellen Zwecken erlaubt, deshalb liegt die Datei nicht im Repo (Entscheidung des Inhabers vom 25.12.2026: nur Adresse und Prüfsumme). Prüfen: Datei laden, SHA-256 vergleichen. Eine Fassung zum 01.01.2026 war am 25.12.2026 unter der entsprechenden Adresse nicht abrufbar (HTTP 404)."
     }
   ]
 }

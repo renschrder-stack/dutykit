@@ -59,10 +59,9 @@ Lauf vom 25.12.2026:
 - Eingereicht bei mcpub.dev, eingetragen. Nach dem Merge 15 Minuten lang alle 8 Gesundheitsprüfungen gesund.
 
 ## Nicht geschafft
-- Abzug als Datei: Die PDF der Loi TVA liegt nicht im Repo. Laut Deckblatt ist die Wiedergabe nur zu nicht kommerziellen Zwecken erlaubt. Eine Fassung zum 01.01.2026 war nicht abrufbar (HTTP 404).
+- Abzug als Datei: Die PDF der Loi TVA bleibt außerhalb des Repos (Entscheidung des Inhabers vom 25.12.: nur Adresse und Prüfsumme). Eine Fassung zum 01.01.2026 war nicht abrufbar (HTTP 404).
 - Frankreich und Belgien: legifrance.gouv.fr antwortete mit HTTP 403, ejustice.just.fgov.be mit „Request Rejected“.
 - BMF-Regel zur E-Rechnung: weiter nicht prüfbar, die FAQ-Seite antwortete mit HTTP 503.
 
 ## Braucht Sie
-- Neu: Darf der koordinierte Text der Loi TVA (PDF der Steuerverwaltung, Wiedergabe laut Deckblatt „à des fins exclusivement non commerciales“) ins öffentliche Repo? Ja heißt: Der Agent legt die Datei unter `quellen/` ab. Nein heißt: Es bleibt bei Adresse und Prüfsumme in `quellen/quellen.json`.
 - Weiterhin offen seit KW 50: Bitte die Absätze zur Zählung auf https://dutykit.dev/datenschutz.html lesen (Aufrufer unter „Freistufe“, Klickzähler).
