@@ -468,6 +468,8 @@ def test_quellen_haben_quelle_abrufdatum_und_pruefsumme():
         datetime.date.fromisoformat(t["abgerufen"])
         assert len(t["sha256"]) == 64 and int(t["sha256"], 16) >= 0
         assert isinstance(t["verbindlich"], bool)
+        assert t.get("nutzung"), "Nutzungsbedingungen fehlen"
         if t.get("datei_im_repo"):
+            assert "kommerziell" in t["nutzung"] and "nicht kommerziell" not in t["nutzung"], t["id"]
             datei = wurzel / "quellen" / t["datei_im_repo"]
             assert hashlib.sha256(datei.read_bytes()).hexdigest() == t["sha256"]
