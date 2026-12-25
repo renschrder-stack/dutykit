@@ -1,5 +1,5 @@
 {
-  "_hinweis": "Abzüge amtlicher Gesetzestexte (Auftrag des Inhabers vom 09.12.2026, Punkt 4). Je Eintrag: amtliche Quelle, Abrufdatum, Prüfsumme. Erneuern am ersten Montag jedes Monats. Gilt als Abzug im Sinne von REGELN.md höchstens 35 Tage nach dem Abrufdatum.",
+  "_hinweis": "Abzüge amtlicher Gesetzestexte (Auftrag des Inhabers vom 09.12.2026, Punkt 4). Je Eintrag: amtliche Quelle, Abrufdatum, Prüfsumme. Erneuern am ersten Montag jedes Monats. Gilt als Abzug im Sinne von REGELN.md höchstens 35 Tage nach dem Abrufdatum. Weil DutyKit später Geld verdienen soll (Entscheidung des Inhabers vom 25.12.2026), liegt eine Datei nur dann im Repo, wenn ihre Nutzungsbedingungen kommerzielle Nutzung erlauben und das mit Fundstelle im Feld \"nutzung\" vermerkt ist. Sonst nur Adresse, Abrufdatum und Prüfsumme.",
   "texte": [
     {
       "id": "lu-loi-tva-koordiniert",
@@ -12,7 +12,8 @@
       "sha256": "289138138854c184ef405c2f30edf38dc3b84f2eddf56ff73c9aa96c56a3f71f",
       "datei_im_repo": null,
       "verbindlich": false,
-      "anmerkung": "Laut Deckblatt nicht verbindlich („n'est pas opposable à l'administration“); verbindlich sind nur die Texte im Journal officiel (Mémorial A). Wiedergabe laut Deckblatt nur zu nicht kommerziellen Zwecken erlaubt, deshalb liegt die Datei nicht im Repo (Entscheidung des Inhabers vom 25.12.2026: nur Adresse und Prüfsumme). Prüfen: Datei laden, SHA-256 vergleichen. Eine Fassung zum 01.01.2026 war am 25.12.2026 unter der entsprechenden Adresse nicht abrufbar (HTTP 404)."
+      "anmerkung": "Laut Deckblatt nicht verbindlich („n'est pas opposable à l'administration“); verbindlich sind nur die Texte im Journal officiel (Mémorial A). Wiedergabe laut Deckblatt nur zu nicht kommerziellen Zwecken erlaubt, deshalb liegt die Datei nicht im Repo (Entscheidung des Inhabers vom 25.12.2026: nur Adresse und Prüfsumme). Prüfen: Datei laden, SHA-256 vergleichen. Eine Fassung zum 01.01.2026 war am 25.12.2026 unter der entsprechenden Adresse nicht abrufbar (HTTP 404).",
+      "nutzung": "Wiedergabe laut Deckblatt nur „à des fins exclusivement non commerciales“: keine Datei im Repo."
     }
   ]
 }
