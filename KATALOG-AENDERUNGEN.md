@@ -2,6 +2,10 @@
 
 Öffentlich geführt, damit nachvollziehbar ist, wann und warum sich Aussagen geändert haben. Neueste zuerst.
 
+## 2026-12-25
+- **`lu-franchise-tva` am Wortlaut geprüft und präzisiert:** Art. 57bis der Loi TVA in der Fassung der Loi du 20 décembre 2024 (Journal officiel, Mémorial A Nr. 574, in Kraft 01.01.2025). Neu belegt ist der Pflichtvermerk auf Rechnungen: „TVA non applicable – Article 57bis de la loi modifiée du 12 février 1979“ (Abs. 5). Dazu die Toleranz von 10 % genauer (Abs. 6) und die Möglichkeit, die Franchise zu beantragen (Abs. 7). Die Angabe „vorher 35.000 €“ ist entfallen, weil sie nicht gegen den Text geprüft war. Quelle ist jetzt das Gesetz im Journal officiel statt der FAQ der Steuerverwaltung; neue Prüfsumme auf Art. 57bis.
+- **Neu `quellen/quellen.json`:** koordinierter Text der Loi TVA der Steuerverwaltung (Stand 01.01.2025) mit Adresse, Abrufdatum und SHA-256. Die Datei selbst liegt nicht im Repo (siehe Anmerkung dort).
+
 ## 2026-12-21
 - **Quellenabgleich:** zwei Durchläufe wegen vieler Verbindungsabbrüche zu gesetze-im-internet.de. Zusammen: 27 Quellen unverändert, 0 Abweichungen, 8 nicht prüfbar (sechs EUR-Lex ohne Inhalt, dazu § 14 GewO und § 4 PAngV mit Verbindungsabbruch in beiden Durchläufen; § 4 PAngV wurde von Hand am Wortlaut gelesen und stimmt).
 - **Gegenprüfung am Wortlaut, Inhalt unverändert:** `de-widerrufsbelehrung` (§ 312g Abs. 1–2, § 355 Abs. 2 BGB, Art. 246a § 1 Abs. 2 EGBGB), `de-preisangabe` (§§ 2 Nr. 3, 3, 4, 11 PAngV), `de-widerrufsfunktion` (§ 356a BGB), `de-werbung` (§ 7 Abs. 2 und 3 UWG), `de-impressum` (§ 5 Abs. 1 DDG).

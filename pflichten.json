@@ -447,12 +447,20 @@
         "rechnung",
         "online_handel"
       ],
-      "pflicht": "Franchise-Regelung TVA (optional): nationaler Jahresumsatz bis 50.000 € seit 01.01.2025 (vorher 35.000 €), Toleranz 10 %; keine Vorsteuer. Pflichtvermerk auf der Rechnung noch nicht belegt.",
-      "grundlage": "Loi TVA Art. 57bis (Umsetzung RL 2020/285)",
-      "quelle": "https://pfi.public.lu/dam-assets/pdf/tva/sme/faq-fr.pdf",
+      "pflicht": "Franchise-Regelung TVA: Lieferungen und Leistungen im Inland eines in Luxemburg ansässigen Unternehmers, dessen Jahresumsatz in Luxemburg 50.000 € nicht übersteigt, sind von der TVA befreit (seit 01.01.2025). Wird die Schwelle im laufenden Jahr um höchstens 10 % überschritten, gilt die Befreiung bis Jahresende weiter; bei mehr als 10 % endet sie ab dem Folgetag. Kein Vorsteuerabzug, keine TVA auf Rechnungen; Rechnungen tragen den Vermerk „TVA non applicable – Article 57bis de la loi modifiée du 12 février 1979“. Unternehmer im Normalregime können die Franchise beantragen.",
+      "grundlage": "Loi TVA Art. 57bis Abs. 1, 5, 6, 7 i. d. F. der Loi du 20 décembre 2024 (Umsetzung RL (EU) 2020/285)",
+      "quelle": "https://legilux.public.lu/filestore/eli/etat/leg/loi/2024/12/20/a574/jo/fr/html/eli-etat-leg-loi-2024-12-20-a574-jo-fr-html.html",
       "pruefstand": "belegt",
-      "geprueft": "2026-11-07",
-      "anmerkung": "Rechnungsvermerk vor Nutzung gegen konsolidierte Loi TVA (Legilux) prüfen."
+      "geprueft": "2026-12-25",
+      "anmerkung": "Geprüft am Wortlaut der Loi du 20 décembre 2024 (Journal officiel, Mémorial A Nr. 574, in Kraft 01.01.2025, Art. 23) und am koordinierten Text der Steuerverwaltung (Stand 01.01.2025, siehe quellen/). Änderungen nach dem 20.12.2024 sind nicht geprüft.",
+      "pruefquellen": [
+        {
+          "url": "https://legilux.public.lu/filestore/eli/etat/leg/loi/2024/12/20/a574/jo/fr/html/eli-etat-leg-loi-2024-12-20-a574-jo-fr-html.html",
+          "anker": "Art. 57 bis . 1. Sont exonérées",
+          "ende": "7. L’assujetti établi",
+          "sha256": "cfd02b843b06f6181f810c00865b787ba71d2b6f3ef9e789960b52074374f3d6"
+        }
+      ]
     },
     {
       "id": "lu-anbieterinfo",

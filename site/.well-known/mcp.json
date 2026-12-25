@@ -1,0 +1,10 @@
+{
+  "name": "DutyKit",
+  "description": "EU business duties for AI agents: legal obligations with sources and pre-checks (DE, LU, EU). Not legal advice.",
+  "endpoint": "https://dutykit.dev/mcp",
+  "transport": "streamable-http",
+  "authentication": "none",
+  "registry": "io.github.renschrder-stack/dutykit",
+  "repository": "https://github.com/renschrder-stack/dutykit",
+  "documentation": "https://dutykit.dev/llms.txt"
+}
