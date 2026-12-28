@@ -2,6 +2,10 @@
 
 Öffentlich geführt, damit nachvollziehbar ist, wann und warum sich Aussagen geändert haben. Neueste zuerst.
 
+## 2026-12-28
+- **Quellenabgleich:** 12 Quellen unverändert, 0 Abweichungen, 25 nicht prüfbar (6 EUR-Lex ohne Inhalt, 19 Seiten von gesetze-im-internet.de mit Verbindungsabbruch, auch nach einer zweiten Runde mit fünf Versuchen je Seite). Alle luxemburgischen Quellen waren abrufbar.
+- **Gegenprüfung am Wortlaut, Inhalt unverändert:** `lu-anbieterinfo` (Art. 5 Loi du 14 août 2000), `lu-rcs` (Art. 1 Loi du 19 décembre 2002), `lu-rbe` (Art. 3 Abs. 1 und Art. 4 Abs. 1 Loi du 13 janvier 2019), jeweils an der Urfassung im Journal officiel.
+
 ## 2026-12-25
 - **`lu-franchise-tva` am Wortlaut geprüft und präzisiert:** Art. 57bis der Loi TVA in der Fassung der Loi du 20 décembre 2024 (Journal officiel, Mémorial A Nr. 574, in Kraft 01.01.2025). Neu belegt ist der Pflichtvermerk auf Rechnungen: „TVA non applicable – Article 57bis de la loi modifiée du 12 février 1979“ (Abs. 5). Dazu die Toleranz von 10 % genauer (Abs. 6) und die Möglichkeit, die Franchise zu beantragen (Abs. 7). Die Angabe „vorher 35.000 €“ ist entfallen, weil sie nicht gegen den Text geprüft war. Quelle ist jetzt das Gesetz im Journal officiel statt der FAQ der Steuerverwaltung; neue Prüfsumme auf Art. 57bis.
 - **Neu `quellen/quellen.json`:** koordinierter Text der Loi TVA der Steuerverwaltung (Stand 01.01.2025) mit Adresse, Abrufdatum und SHA-256. Die Datei selbst liegt nicht im Repo (siehe Anmerkung dort).
