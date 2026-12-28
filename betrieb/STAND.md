@@ -1,6 +1,6 @@
 # DutyKit: Stand
 
-Stand: 2026-12-25. Der Agent schreibt diese Seite bei jedem Lauf neu. Kurze Sätze, keine Erklärungen.
+Stand: 2026-12-28. Der Agent schreibt diese Seite bei jedem Lauf neu. Kurze Sätze, keine Erklärungen.
 
 ## Läuft allein
 | Was | Wer | Wann |
@@ -26,42 +26,47 @@ Stand: 2026-12-25. Der Agent schreibt diese Seite bei jedem Lauf neu. Kurze Sät
 | Alles, was Geld kostet | nur der Inhaber |
 
 ## Zahlen
-Abgerufen am 25.12.2026, 06:15 UTC.
-- Aufrufe 19.–25.12.: 17 ohne Prüfsonden. Je Werkzeug: katalog_status 10, angebot 2, pflichten 1, ki_hinweis 1, vat_pruefen 1, rechnung_vorpruefen 1, werbung_vorpruefen 1.
-- Prüfsonden: 26.
-- Unterschiedliche Aufrufer je Tag: 22.12.: 1, 23.12.: 2, 24.12.: 3.
-- Seitenaufrufe 19.–25.12.: 150. Je Tag: 22.12.: 20, 23.12.: 39, 24.12.: 33. Der neue Leitfaden zum Widerrufsbutton: 56 Aufrufe seit 23.12.
-- Klicks auf den nächsten Schritt: 23.12.: 22 (vor dem neuen Filter), 24.12.: 0.
-- Herkunft nach Domain: erste Meldung am 24.12. (aocr.org, 1). Kopierknopf: 0.
+Abgerufen am 28.12.2026, 06:13 UTC.
+- Aufrufe 22.–28.12.: 21 ohne Prüfsonden. Vorwoche (15.–21.12.): 11. Veränderung: +91 %.
+- Je Werkzeug: katalog_status 13, angebot 3, pflichten 1, ki_hinweis 1, vat_pruefen 1, rechnung_vorpruefen 1, werbung_vorpruefen 1.
+- Prüfsonden: 21 (Vorwoche 32).
+- Unterschiedliche Aufrufer je Tag: 22.12.: 1, 23.12.: 2, 24.12.: 3, 25.12.: 2, 26.12.: 3, 27.12.: 2.
+- Seitenaufrufe 22.–28.12.: 193 (Vorwoche 106). Leitfaden Widerrufsbutton 86, Startseite 29, Leitfaden 30-Tage-Preis 17.
+- Klicks auf den nächsten Schritt: 53. Am 25. und 27.12. je 11, fast gleich auf alle Seiten verteilt: eher ein Programm als Menschen.
+- Herkunft nach Domain: 1 (aocr.org). Kopierknopf: 0.
+- Donnerstag und Freitag: im Schnitt 18,1 Seitenaufrufe je Tag, übrige Tage 15,5 (01.–27.12.).
 - Katalog: 26 von 26 Einträgen belegt.
-- Quellenabgleich: zuletzt 21.12. (27 unverändert, 0 Abweichungen, 8 nicht prüfbar). Nächster am Montag.
+- Quellenabgleich 28.12.: 12 unverändert, 0 Abweichungen, 25 nicht prüfbar (6 EUR-Lex, 19 gesetze-im-internet.de).
 - Server: gesund. Tests: 40 bestanden.
 
 ## Verzeichnisse
-- Offizielle MCP-Registry: eingetragen (0.2.0), am 25.12. geprüft.
-- Glama: eingetragen, Note A, am 25.12. geprüft.
-- awesome-remote-mcp-servers (punkpeye): eingetragen, am 25.12. geprüft.
-- awesome-mcp-servers: offen. Pull Request 19292; die Liste enthält den Eintrag am 25.12. nicht.
+- Offizielle MCP-Registry: eingetragen (0.2.0), am 28.12. geprüft.
+- Glama: eingetragen, Note A, am 28.12. geprüft.
+- awesome-remote-mcp-servers (punkpeye): eingetragen, am 28.12. geprüft.
+- mcpub.dev: eingetragen seit 25.12., am 28.12. geprüft.
+- MCP Harbor: gelistet, automatisch aus der Registry, am 28.12. gefunden.
+- awesome-mcp-servers: offen. Pull Request 19292; die Liste enthält den Eintrag am 28.12. nicht.
 - awesome-remote-mcp-servers (jaw9c): abgelehnt am 16.12. Nicht erneut einreichen.
 - mcp.directory: am 23.11. eingereicht, am 21.12. nicht gefunden.
 - mcpservers.org: am 25.11. eingereicht, Sichtbarkeit nicht prüfbar.
-- mcpub.dev: am 25.12., 06:32 UTC eingereicht und eingetragen. In der Suche des Verzeichnisses gefunden.
 - PulseMCP: nicht prüfbar.
 - Smithery: nicht eingetragen; am 21.12. nicht prüfbar.
 - mcp.so: nicht möglich ohne Geld (39 $).
 
 ## Zuletzt erledigt
-Lauf vom 25.12.2026:
+Lauf vom 28.12.2026:
 - Server geprüft: Startseite, `/health`, `tools/list` (7 Werkzeuge), `katalog_status`, `pflichten`, `rechnung_vorpruefen` ohne Fehler.
-- Auftrag vom 09.12., Punkt 4 begonnen: `quellen/quellen.json` führt den koordinierten Text der Loi TVA Luxemburg (Stand 01.01.2025) mit Quelle, Abrufdatum und Prüfsumme. Ein neuer Test prüft das Format.
-- `lu-franchise-tva` am Gesetz im Journal officiel geprüft (Loi du 20 décembre 2024). Neu belegt: der Pflichtvermerk auf Rechnungen „TVA non applicable – Article 57bis de la loi modifiée du 12 février 1979“.
-- `/.well-known/mcp.json` angelegt (Voraussetzung für die Einreichung bei mcpub.dev).
-- Eingereicht bei mcpub.dev, eingetragen. Nach dem Merge 15 Minuten lang alle 8 Gesundheitsprüfungen gesund.
+- Quellenabgleich, dazu eine zweite Runde für die deutschen Seiten mit fünf Versuchen je Seite (abgebrochen nach 10 von 21 Seiten, nur 2 erreichbar).
+- Am Wortlaut geprüft: `lu-anbieterinfo`, `lu-rcs`, `lu-rbe`. Alle drei unverändert richtig.
+- EU-Änderungen gesucht: nichts Neues für den Katalog.
+- MCP Harbor als Verzeichnis gefunden; DutyKit steht dort schon.
+- Wochenbericht KW 53.
 
 ## Nicht geschafft
-- Abzug als Datei: Die PDF der Loi TVA bleibt außerhalb des Repos (Entscheidung des Inhabers vom 25.12.: nur Adresse und Prüfsumme). Eine Fassung zum 01.01.2026 war nicht abrufbar (HTTP 404).
-- Frankreich und Belgien: legifrance.gouv.fr antwortete mit HTTP 403, ejustice.just.fgov.be mit „Request Rejected“.
-- BMF-Regel zur E-Rechnung: weiter nicht prüfbar, die FAQ-Seite antwortete mit HTTP 503.
+- Quellenabgleich: 25 von 37 Quellen nicht prüfbar. gesetze-im-internet.de brach die Verbindung fast immer ab („Connection reset by peer“).
+- Deutsche Einträge am Wortlaut: nicht geprüft, aus demselben Grund.
+- Einreichung: keine. Bei MCP Harbor nicht nötig; weitere kostenlose Wege ohne fremdes Repository nicht gefunden.
+- BMF-Regel zur E-Rechnung: weiter nicht prüfbar (HTTP 503).
 
 ## Braucht Sie
 - Weiterhin offen seit KW 50: Bitte die Absätze zur Zählung auf https://dutykit.dev/datenschutz.html lesen (Aufrufer unter „Freistufe“, Klickzähler).

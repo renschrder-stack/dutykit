@@ -472,7 +472,7 @@
       "grundlage": "Loi du 14 août 2000 relative au commerce électronique, Art. 5",
       "quelle": "https://legilux.public.lu/filestore/eli/etat/leg/loi/2000/08/14/n8/jo/fr/html/eli-etat-leg-loi-2000-08-14-n8-jo-fr-html.html",
       "pruefstand": "belegt",
-      "geprueft": "2026-11-23",
+      "geprueft": "2026-12-28",
       "anmerkung": "Geprüft am Wortlaut der Urfassung im Journal officiel (Mémorial A, Loi du 14 août 2000). Spätere Änderungen des Gesetzes sind nicht geprüft, eine konsolidierte Fassung war nicht abrufbar; die DSA-Anpassung (Dossier 5095) läuft. Der Inhalt entspricht Art. 5 der Richtlinie 2000/31/EG (Eintrag eu-anbieterinfo).",
       "pruefquellen": [
         {
@@ -492,7 +492,7 @@
       "grundlage": "Loi du 19 décembre 2002 concernant le registre de commerce et des sociétés, Art. 1",
       "quelle": "https://legilux.public.lu/filestore/eli/etat/leg/loi/2002/12/19/n1/jo/fr/html/eli-etat-leg-loi-2002-12-19-n1-jo-fr-html.html",
       "pruefstand": "belegt",
-      "geprueft": "2026-11-27",
+      "geprueft": "2026-12-28",
       "anmerkung": "Geprüft am Wortlaut der Urfassung im Journal officiel. Spätere Änderungen des Gesetzes sind nicht geprüft, eine konsolidierte Fassung war nicht abrufbar.",
       "pruefquellen": [
         {
@@ -512,7 +512,7 @@
       "grundlage": "Loi du 13 janvier 2019 instituant un Registre des bénéficiaires effectifs, Art. 3 Abs. 1 und Art. 4 Abs. 1",
       "quelle": "https://legilux.public.lu/filestore/eli/etat/leg/loi/2019/01/13/a15/jo/fr/html/eli-etat-leg-loi-2019-01-13-a15-jo-fr-html.html",
       "pruefstand": "belegt",
-      "geprueft": "2026-11-27",
+      "geprueft": "2026-12-28",
       "anmerkung": "Geprüft am Wortlaut der Urfassung im Journal officiel. Spätere Änderungen des Gesetzes sind nicht geprüft, eine konsolidierte Fassung war nicht abrufbar. Wer „eingetragene Einheit“ ist, bestimmt Art. 1 Nr. 4 (Einheiten nach Art. 1 Nr. 2 bis 15 des RCS-Gesetzes in geänderter Fassung). Börsennotierte Gesellschaften tragen nach Art. 3 Abs. 2 nur den Namen des Marktes ein.",
       "pruefquellen": [
         {
@@ -545,9 +545,9 @@
     }
   ],
   "_pruefung": {
-    "zuletzt_abgeglichen": "2026-12-21",
-    "quellen_unveraendert": 27,
+    "zuletzt_abgeglichen": "2026-12-28",
+    "quellen_unveraendert": 12,
     "abweichungen": 0,
-    "nicht_pruefbar": 8
+    "nicht_pruefbar": 25
   }
 }

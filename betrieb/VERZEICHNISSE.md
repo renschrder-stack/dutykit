@@ -1,6 +1,6 @@
 # Verzeichnisse: Eintragstexte und Stand
 
-Alle Texte sind wahrheitsgemäß zum Stand 2026-12-23 (Katalog: DE, LU, EU; kostenlose Beta; kein Konto nötig).
+Alle Texte sind wahrheitsgemäß zum Stand 2026-12-28 (Katalog: DE, LU, EU; kostenlose Beta; kein Konto nötig).
 
 ## Fertige Texte (zum Einfügen)
 
@@ -37,7 +37,7 @@ Höchstens eine alle 48 Stunden. Vor jeder Einreichung diese Liste lesen.
 
 **Stand 25.12.:** Letzte Einreichung 25.12., 06:32 UTC (mcpub.dev). Nächste frühestens 27.12., 06:32 UTC. Die kostenlosen Formulare sind ausgeschöpft. Übrig sind Pull Requests in fremden Repositories (awesome-remote-mcp-servers, Docker MCP Catalog, ToolHive-Katalog). Der GitHub-Zugang des Agenten gilt nur für `renschrder-stack/dutykit`. Der einmalige Auftrag vom 30.11. sagt außerdem: keine neuen Verzeichnisse, keine Einreichungen.
 
-## Stand je Verzeichnis (geprüft im Lauf 2026-12-23; Registry, Glama und beide awesome-Listen am 23.12. erneut geprüft, unverändert)
+## Stand je Verzeichnis (geprüft im Lauf 2026-12-28; Registry, Glama, beide awesome-Listen und mcpub.dev am 28.12. geprüft, unverändert)
 
 | Verzeichnis | Stand 2026-12-21 |
 |---|---|
@@ -50,7 +50,8 @@ Höchstens eine alle 48 Stunden. Vor jeder Einreichung diese Liste lesen.
 | Smithery | **nicht eingetragen** (Stand 18.12.); am 21.12. nicht prüfbar, Suchseite liefert HTTP 404 |
 | awesome-remote-mcp-servers (jaw9c) | **abgelehnt**: Der Betreuer hat Pull Request 3792 am 16.12.2026 ohne Merge und ohne Kommentar geschlossen (vom Inhaber am 17.12. gemeldet). Wahrscheinlicher Grund, nicht bestätigt: Die Liste verlangt laut `README.md` und `CONTRIBUTING.md` Anmeldung per OAuth 2.0 oder API-Schlüssel und bevorzugt offizielle Server von Unternehmen; DutyKit ist offen ohne Anmeldung. Nicht erneut einreichen |
 | awesome-remote-mcp-servers (punkpeye) | **eingetragen**: am 21.12. an der Liste geprüft, `README.md` auf `main` enthält „dutykit“ |
-| mcpub.dev | **eingetragen** am 25.12.2026, über die eigene Suche des Verzeichnisses gefunden |
+| mcpub.dev | **eingetragen** am 25.12.2026, am 28.12. über die eigene Suche des Verzeichnisses gefunden |
+| MCP Harbor (ai.mcpharbor.dev) | **gelistet** ohne Einreichung: übernimmt die offizielle Registry automatisch; am 28.12. per `search_servers` gefunden (auch der alte Eintrag `io.github.r08150816s-star/dutykit`) |
 | mcp.so | **zurückgestellt**: nur bezahlte Einreichung (39 $) |
 
 ## Weitere Fundstellen (Recherche 2026-11-18, Angaben Dritter, vor dem Einreichen auf der jeweiligen Seite prüfen)
