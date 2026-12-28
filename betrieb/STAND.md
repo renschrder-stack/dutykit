@@ -60,7 +60,7 @@ Lauf vom 28.12.2026:
 - Am Wortlaut geprüft: `lu-anbieterinfo`, `lu-rcs`, `lu-rbe`. Alle drei unverändert richtig.
 - EU-Änderungen gesucht: nichts Neues für den Katalog.
 - MCP Harbor als Verzeichnis gefunden; DutyKit steht dort schon.
-- Wochenbericht KW 53.
+- Wochenbericht KW 53, gemailt (Versand vom Mail-Werkzeug bestätigt).
 
 ## Nicht geschafft
 - Quellenabgleich: 25 von 37 Quellen nicht prüfbar. gesetze-im-internet.de brach die Verbindung fast immer ab („Connection reset by peer“).
