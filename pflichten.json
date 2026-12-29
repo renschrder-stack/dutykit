@@ -138,7 +138,13 @@
       "pruefquellen": [
         {
           "url": "https://www.gesetze-im-internet.de/ddg/__5.html",
-          "sha256": "9079d8283022a1ff8627570572cb6a3889aa1dc456e543d13b195bef6445008f"
+          "sha256": "9079d8283022a1ff8627570572cb6a3889aa1dc456e543d13b195bef6445008f",
+          "ersatz": {
+            "abk": "DDG",
+            "anker": "§ 5 Allgemeine Informationspflichten (1) Diensteanbieter haben",
+            "ende": "§ 6 ",
+            "sha256": "d1b0c9f056ae33075a0056a6cd2e8848c0ad2fea3973396606516245de649778"
+          }
         }
       ]
     },
@@ -157,7 +163,8 @@
           "url": "https://www.gesetze-im-internet.de/ustg_1980/__14.html",
           "sha256": "e4b0a72e33f7124953ae5d25d4929a3b0be8f609e9557388a858a403ce01d27d"
         }
-      ]
+      ],
+      "anmerkung": "Quellenabgleich 29.12.2026: Seite zu § 14 UStG geändert durch Art. 13 Nr. 2 Jahressteuergesetz 2026 (BGBl. 2026 I Nr. 408, in Kraft 23.12.2026). Geändert ist nur ein Verweis in Abs. 7 Satz 2; Abs. 4 (Grundlage dieses Eintrags) ist unverändert. Prüfsumme wird neu gesetzt, sobald gesetze-im-internet.de wieder abrufbar ist."
     },
     {
       "id": "de-e-rechnung",
@@ -196,7 +203,13 @@
         },
         {
           "url": "https://www.gesetze-im-internet.de/ustdv_1980/__34a.html",
-          "sha256": "a51f9354b7721cfb8bb7cc8b5049c63a77b27cea2193bfaa90baf3f6f50307ad"
+          "sha256": "a51f9354b7721cfb8bb7cc8b5049c63a77b27cea2193bfaa90baf3f6f50307ad",
+          "ersatz": {
+            "abk": "UStDV",
+            "anker": "§ 34a Rechnungen von Kleinunternehmern Eine Rechnung",
+            "ende": "- Zu § 15 des Gesetzes",
+            "sha256": "f1345672fdc645662f30f2aff83492fca0fde5df6a88f54d1e973a22e0c29a2f"
+          }
         }
       ]
     },
@@ -274,19 +287,43 @@
       "pruefquellen": [
         {
           "url": "https://www.gesetze-im-internet.de/pangv_2022/__2.html",
-          "sha256": "369e0e337ce3e614f479e9f4578fe8020e32d3f59ab990e935b3ee22bee6644a"
+          "sha256": "369e0e337ce3e614f479e9f4578fe8020e32d3f59ab990e935b3ee22bee6644a",
+          "ersatz": {
+            "abk": "PAngV",
+            "anker": "§ 2 Begriffsbestimmungen Im Sinne",
+            "ende": "Abschnitt 2 Grundvorschriften",
+            "sha256": "65cb4e9bf759a7c36331baa261e7dfa992a34a8879f5244598862cb3a293167c"
+          }
         },
         {
           "url": "https://www.gesetze-im-internet.de/pangv_2022/__3.html",
-          "sha256": "0968831003b694bc6483f2df5a216e2f92aaca4c76a1f9fa1e89d60b4e81168e"
+          "sha256": "0968831003b694bc6483f2df5a216e2f92aaca4c76a1f9fa1e89d60b4e81168e",
+          "ersatz": {
+            "abk": "PAngV",
+            "anker": "§ 3 Pflicht zur Angabe des Gesamtpreises (1)",
+            "ende": "§ 4 Pflicht zur Angabe",
+            "sha256": "3159464d1ed926c7b2f39b45238637ee57304e0fa5a5697b6e9d7b392167b445"
+          }
         },
         {
           "url": "https://www.gesetze-im-internet.de/pangv_2022/__4.html",
-          "sha256": "0676cede31eecb270176e24be8edea3f1b0e77058f95ef45bfe5f09ccda164f5"
+          "sha256": "0676cede31eecb270176e24be8edea3f1b0e77058f95ef45bfe5f09ccda164f5",
+          "ersatz": {
+            "abk": "PAngV",
+            "anker": "§ 4 Pflicht zur Angabe des Grundpreises (1)",
+            "ende": "§ 5 Mengeneinheit",
+            "sha256": "58dbcc9b8af7327b360436bc236a0a97641fd3baa615ec11cb9a61a71a64d5f7"
+          }
         },
         {
           "url": "https://www.gesetze-im-internet.de/pangv_2022/__11.html",
-          "sha256": "29b313d165a490bbb71c9a213f8d916b7080977e2d7b0a901c6176e5a9b2a825"
+          "sha256": "29b313d165a490bbb71c9a213f8d916b7080977e2d7b0a901c6176e5a9b2a825",
+          "ersatz": {
+            "abk": "PAngV",
+            "anker": "§ 11 Zusätzliche Preisangabenpflicht bei Preisermäßigungen für Waren (1)",
+            "ende": "§ 12 Preisangaben",
+            "sha256": "7b158ff1bb03284263a1b167c4ef2a1667191833f82d34b153bc7582a489b29d"
+          }
         }
       ]
     },
@@ -349,15 +386,33 @@
       "pruefquellen": [
         {
           "url": "https://www.gesetze-im-internet.de/verpackdg/__6.html",
-          "sha256": "a175a79d4b56cc79b86147f9d2a5228f58617a0700d73626b0cb414bb1f47f40"
+          "sha256": "a175a79d4b56cc79b86147f9d2a5228f58617a0700d73626b0cb414bb1f47f40",
+          "ersatz": {
+            "abk": "VerpackDG",
+            "anker": "§ 6 Registrierung; zuständige Behörde (1)",
+            "ende": "§ 7 Systembeteiligungspflicht",
+            "sha256": "e3da0cb0b9ec87a9b40f5eeedc3de0b2d4bd362151960858a23d4a9b581f01f8"
+          }
         },
         {
           "url": "https://www.gesetze-im-internet.de/verpackdg/__7.html",
-          "sha256": "9aec6d59bdcc05458b9f9ad2540a6b805a45f4197089926f5dec34abc2d42c2c"
+          "sha256": "9aec6d59bdcc05458b9f9ad2540a6b805a45f4197089926f5dec34abc2d42c2c",
+          "ersatz": {
+            "abk": "VerpackDG",
+            "anker": "§ 7 Systembeteiligungspflicht (1)",
+            "ende": "§ 8 Branchenlösungen",
+            "sha256": "27b714cc5a4ce5e7acf3cb83f26581beee326a6642d9dde436a2f772a0dca3e2"
+          }
         },
         {
           "url": "https://www.gesetze-im-internet.de/verpackdg/__9.html",
-          "sha256": "942394c51fccf2e21cc8468ea6aaec6ab98a7791bb59b88319d5938e7d993248"
+          "sha256": "942394c51fccf2e21cc8468ea6aaec6ab98a7791bb59b88319d5938e7d993248",
+          "ersatz": {
+            "abk": "VerpackDG",
+            "anker": "§ 9 Datenmeldungen (1)",
+            "ende": "§ 10 Vollständigkeitserklärungen",
+            "sha256": "3755db4c5af713f828961dcbe2215c88c9027c9004a930474ca888e5cd0ee1ad"
+          }
         }
       ]
     },
@@ -375,11 +430,23 @@
       "pruefquellen": [
         {
           "url": "https://www.gesetze-im-internet.de/bfsg/__1.html",
-          "sha256": "262b514cf8ab0b0a18839990c9bc85a735938c10a6d3346e82b684402f20a0a7"
+          "sha256": "262b514cf8ab0b0a18839990c9bc85a735938c10a6d3346e82b684402f20a0a7",
+          "ersatz": {
+            "abk": "BFSG",
+            "anker": "§ 1 Zweck und Anwendungsbereich (1)",
+            "ende": "§ 2 Begriffsbestimmungen",
+            "sha256": "82835841ba38819d88ba72a4bb23c54f8ca4c0b60ae25857ce7d4e9510cbe249"
+          }
         },
         {
           "url": "https://www.gesetze-im-internet.de/bfsg/__3.html",
-          "sha256": "db24dec8d577711c5b3419bc47220a8e5b2950dadae5c6a8a0e179ca8e9cb069"
+          "sha256": "db24dec8d577711c5b3419bc47220a8e5b2950dadae5c6a8a0e179ca8e9cb069",
+          "ersatz": {
+            "abk": "BFSG",
+            "anker": "§ 3 Barrierefreiheit, Verordnungsermächtigung (1)",
+            "ende": "§ 4 Konformitätsvermutung",
+            "sha256": "82a50865f52d746f249497f97860457140b35660b0c4fc8b992a7cb726399647"
+          }
         }
       ]
     },
@@ -545,9 +612,12 @@
     }
   ],
   "_pruefung": {
-    "zuletzt_abgeglichen": "2026-12-28",
-    "quellen_unveraendert": 12,
+    "zuletzt_abgeglichen": "2026-12-29",
+    "quellen_unveraendert": 26,
     "abweichungen": 0,
-    "nicht_pruefbar": 25
+    "nicht_pruefbar": 10,
+    "ueber_cellar": 6,
+    "ueber_bundesportal": 10,
+    "abweichungen_geklaert": 1
   }
 }

@@ -100,6 +100,12 @@ def test_normalisieren_gesetzesseite():
     assert qp.normalisieren(html, url="https://www.gesetze-im-internet.de/x/__1.html") == "Nichtamtliches Inhaltsverzeichnis § 1 Text hier "
 
 
+def test_fehlerseite_gilt_als_nicht_pruefbar():
+    import pytest
+    with pytest.raises(ValueError):
+        qp.normalisieren("<html>Service Unavailable</html>", url="https://www.gesetze-im-internet.de/x/__1.html")
+
+
 def test_normalisieren_anker_ende():
     assert qp.normalisieren("a Artikel 13 Text Artikel 14 mehr", "Artikel 13", "Artikel 14") == "Artikel 13 Text "
 
@@ -111,6 +117,36 @@ def test_abweichung_wird_erkannt():
     assert qp.abgleichen(daten, lambda u: "<p>A alt B</p>")["abweichungen"] == []
     assert len(qp.abgleichen(daten, lambda u: "<p>A neu B</p>")["abweichungen"]) == 1
     assert len(qp.abgleichen(daten, lambda u: "<p>kein anker</p>")["warnungen"]) == 1
+
+
+def test_eurlex_wird_ueber_cellar_abgerufen():
+    assert qp.cellar_adresse("https://eur-lex.europa.eu/legal-content/DE/TXT/HTML/?uri=CELEX:32016R0679") == \
+        "https://publications.europa.eu/resource/celex/32016R0679"
+    assert qp.cellar_adresse("https://www.gesetze-im-internet.de/bgb/__1.html") == ""
+
+
+def test_ersatzquelle_springt_ein_wenn_hauptquelle_ausfaellt():
+    er = {"abk": "XG", "anker": "§ 1 Titel (1)", "ende": "§ 2 "}
+    er["sha256"] = qp.pruefsumme({"url": "", **er}, "<p>§ 1 Titel (1) Text § 2 Rest</p>")
+    q = {"url": "https://www.gesetze-im-internet.de/xg/__1.html", "sha256": "alt", "ersatz": er}
+    daten = {"DE": [{"id": "de-x", "geprueft": "2026-01-01", "pruefquellen": [q]}]}
+
+    def faellt_aus(url):
+        raise OSError("Connection reset by peer")
+    erg = qp.abgleichen(daten, faellt_aus, lambda abk: "<p>§ 1 Titel (1) Text § 2 Rest</p>")
+    assert erg["unveraendert"] == 1 and erg["wege"]["Bundesportal"] == 1 and not erg["warnungen"]
+    erg = qp.abgleichen(daten, faellt_aus, lambda abk: "<p>§ 1 Titel (1) geändert § 2 Rest</p>")
+    assert len(erg["abweichungen"]) == 1
+    erg = qp.abgleichen(daten, faellt_aus, faellt_aus)
+    assert len(erg["warnungen"]) == 1 and "Bundesportal" in erg["warnungen"][0]
+
+
+def test_ersatzquellen_im_katalog_vollstaendig():
+    for e in qp.alle_eintraege(json.loads(qp.KATALOG.read_text())):
+        for q in e.get("pruefquellen", []):
+            if "ersatz" in q:
+                er = q["ersatz"]
+                assert er["abk"] and er["anker"] and er["ende"] and len(er["sha256"]) == 64, e["id"]
 
 
 def test_alle_belegten_gesetzesquellen_ueberwacht():

@@ -2,6 +2,12 @@
 
 Öffentlich geführt, damit nachvollziehbar ist, wann und warum sich Aussagen geändert haben. Neueste zuerst.
 
+## 2026-12-29
+- **Quellenabgleich umgebaut (Wunsch des Inhabers):** EUR-Lex-Quellen werden jetzt über Cellar abgerufen, die Schnittstelle des Amts für Veröffentlichungen der EU (gleicher amtlicher Text, gleiche Prüfsumme). EUR-Lex selbst sperrt automatische Abrufe nach dem ersten Aufruf. Für 11 deutsche Quellen (PAngV §§ 2, 3, 4, 11; DDG § 5; UStDV § 34a; VerpackDG §§ 6, 7, 9; BFSG §§ 1, 3) gibt es eine Ersatzprüfung im Rechtsinformationsportal des Bundes (BMJ, Testphase), jeweils nach Lesen des Portaltextes; PAngV und DDG stimmten Wort für Wort mit gesetze-im-internet.de überein.
+- **Quellenabgleich:** 26 Quellen unverändert (6 über Cellar, 10 über das Bundesportal), 1 Abweichung (geklärt, nächste Zeile), 10 nicht prüfbar (gesetze-im-internet.de von dieser Umgebung aus nicht erreichbar; der Proxy der Umgebung meldete „Tunnel geschlossen“).
+- **Abweichung § 14 UStG, geklärt:** Das Jahressteuergesetz 2026 (BGBl. 2026 I Nr. 408, Art. 13 Nr. 2, in Kraft 23.12.2026) ersetzt in § 14 Abs. 7 Satz 2 den Verweis „Absatz 2 Satz 2“ durch „Absatz 2 Satz 5“. `de-rechnung` stützt sich auf Abs. 4; der ist nicht geändert. Eintrag inhaltlich unverändert. Neue Prüfsumme (dann nur auf Abs. 4) folgt, sobald die Seite abrufbar ist.
+- **Ebenfalls festgestellt:** Die UStDV wurde durch Art. 17 desselben Gesetzes geändert. § 34a UStDV (Grundlage von `de-kleinunternehmer`) entspricht im Bundesportal dem Stand des Leitfadens vom 16.12.2026 (sechs Angaben, inklusive Kleinunternehmer-Identifikationsnummer).
+
 ## 2026-12-28
 - **Quellenabgleich:** 12 Quellen unverändert, 0 Abweichungen, 25 nicht prüfbar (6 EUR-Lex ohne Inhalt, 19 Seiten von gesetze-im-internet.de mit Verbindungsabbruch, auch nach einer zweiten Runde mit fünf Versuchen je Seite). Alle luxemburgischen Quellen waren abrufbar.
 - **Gegenprüfung am Wortlaut, Inhalt unverändert:** `lu-anbieterinfo` (Art. 5 Loi du 14 août 2000), `lu-rcs` (Art. 1 Loi du 19 décembre 2002), `lu-rbe` (Art. 3 Abs. 1 und Art. 4 Abs. 1 Loi du 13 janvier 2019), jeweils an der Urfassung im Journal officiel.
