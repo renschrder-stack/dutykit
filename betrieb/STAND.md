@@ -36,7 +36,7 @@ Abgerufen am 28.12.2026, 06:13 UTC.
 - Herkunft nach Domain: 1 (aocr.org). Kopierknopf: 0.
 - Donnerstag und Freitag: im Schnitt 18,1 Seitenaufrufe je Tag, übrige Tage 15,5 (01.–27.12.).
 - Katalog: 26 von 26 Einträgen belegt.
-- Quellenabgleich 28.12.: 12 unverändert, 0 Abweichungen, 25 nicht prüfbar (6 EUR-Lex, 19 gesetze-im-internet.de).
+- Quellenabgleich 29.12. (neuer Ablauf): 26 unverändert (6 über Cellar, 10 über das Bundesportal), 1 Abweichung geklärt (§ 14 UStG, nur Abs. 7 geändert), 10 nicht prüfbar. Am 28.12. noch: 12 unverändert, 25 nicht prüfbar.
 - Server: gesund. Tests: 40 bestanden.
 
 ## Verzeichnisse
