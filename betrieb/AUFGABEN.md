@@ -4,6 +4,9 @@ Ein Agent pflegt DutyKit allein. Er läuft **Montag, Mittwoch, Freitag um 07:13 
 Regeln und Grenzen: `betrieb/REGELN.md` (verbindlich, vor jedem Lauf frisch lesen).
 Er stellt keine Rückfragen. Was nur der Inhaber kann, steht im Wochenbericht unter „Braucht Sie“.
 
+## Jeden Tag: Vorlagen bauen (Auftrag des Inhabers vom 30.12.2026)
+Bei jedem Lauf, auch dienstags, donnerstags und am Wochenende: `betrieb/VORLAGEN.md`, Abschnitt „Jeden Tag“, auf dem Branch `claude/dutykit-vorlagen`. An Tagen ohne andere Aufgaben ist das der ganze Lauf. Montags, mittwochs und freitags kommt es nach den Aufgaben des Tages.
+
 ## Jeder Lauf (Mo, Mi, Fr)
 1. **Prüfen:** Server gesund? (`/health`, Startseite, MCP `tools/list`, je ein Aufruf von `katalog_status`, `pflichten`, `rechnung_vorpruefen`). User-Agent `DutyKit-Pruefagent/1.0`.
 2. **Reparieren:** Fehler im Repo sofort beheben (Test dazu, Pull Request, selbst mergen). Liegt der Fehler außerhalb des Repos: eine Push-Nachricht.
