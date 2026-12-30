@@ -309,8 +309,8 @@ Args:
     anliegen: optional keywords, German works best, for example `wohnung kündigen` or `widerruf`. Empty lists all.
     land: optional `DE` or `LU` (case-insensitive).
 
-Returns: `treffer` (id, land, sprache, titel, fuer_wen, nicht_fuer) and `in_pruefung`, the number of further templates
-that are not released yet. An empty `treffer` means DutyKit has no checked template; do not assume there is no rule."""
+Returns: `treffer` (id, land, sprache, titel, fuer_wen, nicht_fuer) and `gesperrt`, the number of templates withdrawn
+until re-checked (law changed or check too old). An empty `treffer` means DutyKit has no checked template; do not assume there is no rule."""
     worte = [w for w in re.findall(r"\w+", anliegen.lower()) if len(w) > 2]
     treffer = []
     for v in _freigegeben():
@@ -322,7 +322,7 @@ that are not released yet. An empty `treffer` means DutyKit has no checked templ
             treffer.append((punkte, v))
     treffer.sort(key=lambda x: -x[0])
     return {"treffer": [{k: v[k] for k in ("id", "land", "sprache", "titel", "fuer_wen", "nicht_fuer")} for _, v in treffer],
-            "in_pruefung": len(VORLAGEN) - len(_freigegeben()), "hinweis": HINWEIS}
+            "gesperrt": len(VORLAGEN) - len(_freigegeben()), "hinweis": HINWEIS}
 
 
 @mcp.tool(title="Get a letter template", annotations=_NUR_LESEN)

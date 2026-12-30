@@ -9,13 +9,15 @@ from datetime import date
 from pathlib import Path
 
 DATEI = Path(__file__).parent.parent / "vorlagen.json"
+ENTWUERFE = DATEI.with_name("entwuerfe.json")
 FELDER = {"id", "land", "sprache", "titel", "anliegen", "fuer_wen", "nicht_fuer", "form", "frist", "versand", "mensch_noetig",
           "vorher_klaeren", "felder", "text", "quellen", "pruefstand", "geprueft"}
 
 
 def pruefen(vorlagen: list[dict] | None = None) -> list[str]:
     if vorlagen is None:
-        vorlagen = json.loads(DATEI.read_text(encoding="utf-8"))["vorlagen"]
+        live = json.loads(DATEI.read_text(encoding="utf-8"))["vorlagen"]
+        vorlagen = live + json.loads(ENTWUERFE.read_text(encoding="utf-8"))["entwuerfe"]
     fehler, ids = [], set()
     for v in vorlagen:
         n = v.get("id", "?")
@@ -35,7 +37,7 @@ def pruefen(vorlagen: list[dict] | None = None) -> list[str]:
                 fehler.append(f"{n}: Quelle braucht url, fundstelle und stuetzt")
             if v["pruefstand"] == "belegt" and not re.fullmatch(r"[0-9a-f]{64}", q.get("sha256", "")):
                 fehler.append(f"{n}: belegt nur mit Prüfsumme des abgerufenen Wortlauts je Quelle")
-        if v["pruefstand"] not in {"belegt", "zu_pruefen"}:
+        if v["pruefstand"] not in {"belegt", "zu_pruefen", "abgelehnt", "inhaber", "gesperrt"}:
             fehler.append(f"{n}: unbekannter Prüfstand")
         if v["pruefstand"] == "zu_pruefen" and not v.get("anmerkung"):
             fehler.append(f"{n}: 'zu_pruefen' braucht eine Anmerkung")
