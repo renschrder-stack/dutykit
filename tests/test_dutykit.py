@@ -511,3 +511,27 @@ def test_quellen_haben_quelle_abrufdatum_und_pruefsumme():
             assert "kommerziell" in t["nutzung"] and "nicht kommerziell" not in t["nutzung"], t["id"]
             datei = wurzel / "quellen" / t["datei_im_repo"]
             assert hashlib.sha256(datei.read_bytes()).hexdigest() == t["sha256"]
+
+
+def test_vorlagen_datei_ist_gueltig():
+    import vorlagen_pruefen
+    assert vorlagen_pruefen.pruefen() == []
+
+
+def test_vorlagen_nur_belegte_werden_ausgeliefert(monkeypatch):
+    from datetime import date
+    import vorlagen_pruefen
+    roh = [dict(v) for v in s.VORLAGEN]
+    offen = next(v for v in roh if v["id"] == "de-widerruf-kauf") | {"pruefstand": "zu_pruefen"}
+    monkeypatch.setattr(s, "VORLAGEN", [offen])
+    assert s.vorlagen_suchen("widerruf")["treffer"] == [] and s.vorlagen_suchen()["in_pruefung"] == 1
+    assert "fehler" in s.vorlage_holen("de-widerruf-kauf")
+    belegt = offen | {"pruefstand": "belegt", "geprueft": date.today().isoformat()}
+    monkeypatch.setattr(s, "VORLAGEN", [belegt])
+    assert [t["id"] for t in s.vorlagen_suchen("Kauf widerrufen", "de")["treffer"]] == ["de-widerruf-kauf"]
+    assert s.vorlagen_suchen("widerruf", "LU")["treffer"] == [] and s.vorlagen_suchen("steuererklärung")["treffer"] == []
+    assert "{bestellnummer}" in s.vorlage_holen("DE-Widerruf-Kauf")["text"]
+    monkeypatch.setattr(s, "VORLAGEN", [belegt | {"geprueft": "2020-01-01"}])  # veraltet: nicht mehr ausliefern
+    assert "fehler" in s.vorlage_holen("de-widerruf-kauf")
+    ohne = belegt | {"quellen": [{k: v for k, v in q.items() if k != "sha256"} for q in belegt["quellen"]]}
+    assert any("Prüfsumme" in f for f in vorlagen_pruefen.pruefen([ohne]))

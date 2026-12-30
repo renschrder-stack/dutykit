@@ -57,7 +57,7 @@ def _statistik(body: bytes) -> None:
 
 
 WERKZEUGE = frozenset({"angebot", "katalog_status", "pflichten", "ki_hinweis", "vat_pruefen",
-                       "rechnung_vorpruefen", "werbung_vorpruefen"})
+                       "rechnung_vorpruefen", "werbung_vorpruefen", "vorlagen_suchen", "vorlage_holen"})
 
 
 AUFRUFER = os.environ.get("DUTYKIT_AUFRUFER_DATEI", "/data/aufrufer.json")
