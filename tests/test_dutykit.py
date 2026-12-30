@@ -50,6 +50,8 @@ def test_rechnung_steuerbetrag_fehlt():
 
 def test_rechnung_nur_de():
     assert "fehler" in s.rechnung_vorpruefen({}, land="LU")
+    lu = s.rechnung_vorpruefen({}, land="LU")
+    assert "pflichten(land='LU'" in lu["naechster_schritt"] and "Article 57bis" in lu["hinweis"]
 
 
 def test_werbung_regeln():

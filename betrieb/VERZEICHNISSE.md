@@ -1,6 +1,6 @@
 # Verzeichnisse: Eintragstexte und Stand
 
-Alle Texte sind wahrheitsgemäß zum Stand 2026-12-28 (Katalog: DE, LU, EU; kostenlose Beta; kein Konto nötig).
+Alle Texte sind wahrheitsgemäß zum Stand 2026-12-30 (Katalog: DE, LU, EU; kostenlose Beta; kein Konto nötig).
 
 ## Fertige Texte (zum Einfügen)
 
@@ -78,5 +78,7 @@ Für alle passen die fertigen Texte oben unverändert (Name, Endpoint, Kurzbesch
 - 16.12.: `AgentIA1984-cmd/mcp-conformite-ia` (5 Tools, AI Act und DSGVO, lokal) und `mdfifty50-boop/compliance-shield-mcp` (6 Tools, Nachweise für den AI Act, lokal) angesehen. Beide laut Glama ohne lauffähiges Release und „Inactive“; keiner deckt Rechnungen oder Umsatzsteuer ab. Abgeleitet: keine Änderung am Server. Notiert für den Backlog: `rechnung_vorpruefen` prüft die kurze Liste des § 34a UStDV (Kleinunternehmer) noch nicht.
 
 - 23.12.: `Ansvar-Systems/German-law-mcp` (deutsches Recht, laut Glama jetzt über ein Gateway mit OAuth-Anmeldung, 28 Rechtsordnungen, wörtliche Zitate; bei Glama ohne lauffähiges Release) und `Ozycore/xrechnung-mcp` (prüft und liest E-Rechnungen im Format XRechnung, ZUGFeRD und Factur-X, lokal, ohne Schlüssel, 3 Tools). Abgeleitet: keine Änderung am Server. Beide prüfen keine Pflichten vor dem Handeln; DutyKit bleibt ohne Konto nutzbar. `rechnung_vorpruefen` sagt bereits, dass es das E-Rechnungsformat nicht prüft.
+
+- 30.12.: `Ansvar-Systems/EU_compliance_MCP` (Volltext und Suche über 61 EU-Verordnungen, Vergleich zwischen Verordnungen, lokal in TypeScript) und `AiAgentKarl/germany-mcp-server` (16 Tools mit Behördendaten: Autobahn, DWD, NINA, SMARD; entfernter Server, ohne Schlüssel). Keiner nennt Pflichten mit Prüfstand. Abgeleitet: keine Änderung am Server. Notiert: Agenten, die nach dem Wortlaut fragen, finden ihn bei Ansvar; DutyKit verlinkt dafür die amtliche Quelle.
 
 **Stopp für Einreichungen bis 23.12.2026** (Regel „Sofortiger Stopp“ in `REGELN.md`): Ablehnung bei jaw9c am 16.12. Bis dahin keine Einreichung bei Dritten.
