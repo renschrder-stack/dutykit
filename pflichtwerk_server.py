@@ -12,10 +12,12 @@ from datetime import date, datetime, timezone
 from pathlib import Path
 
 from mcp.server.mcpserver import MCPServer
+from mcp.types import ToolAnnotations
 
 HIER = Path(__file__).parent
 ANGEBOT = json.loads((HIER / "angebot.json").read_text(encoding="utf-8"))
 KATALOG = json.loads((HIER / "pflichten.json").read_text(encoding="utf-8"))
+VORLAGEN = json.loads((HIER / "vorlagen.json").read_text(encoding="utf-8"))["vorlagen"]
 # Serverseitiges Protokoll nur, wenn ausdrücklich eingeschaltet (Bezahlstufe); Freistufe speichert nichts.
 PROTOKOLL = Path(os.environ.get("DUTYKIT_PROTOKOLL_DATEI", HIER / "freigabe-protokoll.jsonl"))
 PROTOKOLL_AN = os.environ.get("DUTYKIT_PROTOKOLL", "1") == "1"
@@ -286,6 +288,60 @@ Returns: `erlaubt` (true = allowed, false = not allowed, null = a human must dec
                 "quelle": "https://www.gesetze-im-internet.de/uwg_2004/__7.html", "hinweis": HINWEIS}
     ergebnis["nachweis"] = _protokoll("werbung_vorpruefen", verantwortlich, {"kanal": kanal, "empfaenger": empfaenger}, ergebnis)
     return ergebnis
+
+
+_NUR_LESEN = ToolAnnotations(readOnlyHint=True, destructiveHint=False, idempotentHint=True, openWorldHint=False)
+
+
+def _freigegeben() -> list[dict]:
+    """Nur am Wortlaut geprüfte und noch frische Vorlagen verlassen den Server."""
+    return [v for v in VORLAGEN if v["pruefstand"] == "belegt" and _alter(v) <= MAX_ALTER_TAGE]
+
+
+@mcp.tool(title="Find letter templates", annotations=_NUR_LESEN)
+def vorlagen_suchen(anliegen: str = "", land: str = "") -> dict:
+    """Find source-checked letter templates for everyday legal declarations (withdraw from a purchase, cancel a contract).
+
+Use this when a person asks their agent to cancel, withdraw, terminate or claim something in Germany or Luxembourg.
+Then call `vorlage_holen` with the returned `id`. Read-only. Send only the topic, never names or contract details.
+
+Args:
+    anliegen: optional keywords, German works best, for example `wohnung kündigen` or `widerruf`. Empty lists all.
+    land: optional `DE` or `LU` (case-insensitive).
+
+Returns: `treffer` (id, land, sprache, titel, fuer_wen, nicht_fuer) and `gesperrt`, the number of templates withdrawn
+until re-checked (law changed or check too old). An empty `treffer` means DutyKit has no checked template; do not assume there is no rule."""
+    worte = [w for w in re.findall(r"\w+", anliegen.lower()) if len(w) > 2]
+    treffer = []
+    for v in _freigegeben():
+        if land and v["land"] != land.upper():
+            continue
+        suchtext = " ".join([v["titel"], v["fuer_wen"], *v["anliegen"]]).lower()
+        punkte = sum(w in suchtext for w in worte)
+        if not worte or punkte:
+            treffer.append((punkte, v))
+    treffer.sort(key=lambda x: -x[0])
+    return {"treffer": [{k: v[k] for k in ("id", "land", "sprache", "titel", "fuer_wen", "nicht_fuer")} for _, v in treffer],
+            "gesperrt": len(VORLAGEN) - len(_freigegeben()), "hinweis": HINWEIS}
+
+
+@mcp.tool(title="Get a letter template", annotations=_NUR_LESEN)
+def vorlage_holen(id: str) -> dict:
+    """Get one checked letter template with the rules an agent needs to use it correctly.
+
+Use this after `vorlagen_suchen`. Fill the `{placeholders}` yourself; DutyKit never needs personal data and sends nothing.
+Before use, read `nicht_fuer`, `form` (is e-mail enough or is a handwritten signature required?), `frist` (deadline),
+`versand` (how to deliver and prove it) and `mensch_noetig` (what a human must do). Ask the person `vorher_klaeren`.
+
+Args:
+    id: template id from `vorlagen_suchen`, for example `de-widerruf-kauf`.
+
+Returns: `text` with placeholders, `felder` (meaning of each placeholder), the rules above, `quellen` (legal basis with
+URL), `geprueft` (check date). Unknown or unreleased ids return `fehler`. Not legal advice for the individual case."""
+    for v in _freigegeben():
+        if v["id"] == id.strip().lower():
+            return _mit_frische(v) | {"hinweis": HINWEIS}
+    return {"fehler": "Vorlage unbekannt oder noch nicht freigegeben", "naechster_schritt": "vorlagen_suchen() aufrufen"}
 
 
 if __name__ == "__main__":

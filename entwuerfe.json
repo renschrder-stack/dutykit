@@ -1,0 +1,282 @@
+{
+  "_hinweis": "Entwürfe. Werden nie ausgeliefert (nicht im Server-Abbild). Freigabe nur durch den Prüfer über scripts/freigabe.py.",
+  "entwuerfe": [
+    {
+      "id": "de-widerruf-kauf",
+      "land": "DE",
+      "sprache": "de",
+      "titel": "Widerruf eines Online- oder Haustürkaufs",
+      "anliegen": [
+        "widerruf",
+        "online kauf",
+        "bestellung",
+        "zurückgeben",
+        "rücktritt"
+      ],
+      "fuer_wen": "Verbraucher, die im Fernabsatz oder außerhalb von Geschäftsräumen gekauft haben",
+      "nicht_fuer": [
+        "Käufe im Ladengeschäft",
+        "Ausnahmen des § 312g Abs. 2 BGB, z. B. Maßanfertigungen, schnell verderbliche Waren, geöffnete Hygieneartikel"
+      ],
+      "form": "Keine Schriftform nötig: eine eindeutige Erklärung genügt, eine Begründung ist nicht nötig.",
+      "frist": "14 Tage. Bei Waren beginnt die Frist grundsätzlich mit dem Erhalt, sonst mit Vertragsschluss; nicht, bevor der Unternehmer über das Widerrufsrecht belehrt hat. Rechtzeitiges Absenden genügt.",
+      "versand": [
+        "E-Mail oder Widerrufsfunktion des Shops",
+        "Sendezeit und Text aufbewahren"
+      ],
+      "mensch_noetig": "Freigabe durch die Person, in deren Namen widerrufen wird",
+      "vorher_klaeren": [
+        "Wann kam die Ware an?",
+        "Greift eine Ausnahme nach § 312g Abs. 2 BGB?"
+      ],
+      "felder": [
+        {
+          "name": "absender_name",
+          "bedeutung": "Vollständiger Name der erklärenden Person",
+          "pflicht": true
+        },
+        {
+          "name": "absender_anschrift",
+          "bedeutung": "Anschrift der erklärenden Person",
+          "pflicht": true
+        },
+        {
+          "name": "empfaenger_name",
+          "bedeutung": "Vertragspartner laut Vertrag oder Impressum",
+          "pflicht": true
+        },
+        {
+          "name": "empfaenger_anschrift",
+          "bedeutung": "Anschrift oder E-Mail-Adresse des Vertragspartners",
+          "pflicht": true
+        },
+        {
+          "name": "ort_datum",
+          "bedeutung": "Ort und Datum der Erklärung",
+          "pflicht": true
+        },
+        {
+          "name": "bestellnummer",
+          "bedeutung": "Bestell- oder Rechnungsnummer",
+          "pflicht": true
+        },
+        {
+          "name": "bestelldatum",
+          "bedeutung": "Datum der Bestellung",
+          "pflicht": true
+        },
+        {
+          "name": "ware",
+          "bedeutung": "Bezeichnung der Ware oder Leistung",
+          "pflicht": true
+        }
+      ],
+      "text": "{absender_name}\n{absender_anschrift}\n\nAn\n{empfaenger_name}\n{empfaenger_anschrift}\n\n{ort_datum}\n\nWiderruf meiner Bestellung {bestellnummer}\n\nGuten Tag,\n\nich widerrufe den Vertrag vom {bestelldatum} über: {ware}.\n\nBitte bestätigen Sie mir den Eingang dieses Widerrufs und erstatten Sie den gezahlten Betrag.\n\nMit freundlichen Grüßen\n{absender_name}",
+      "quellen": [
+        {
+          "fundstelle": "§ 355 BGB",
+          "url": "https://www.gesetze-im-internet.de/bgb/__355.html",
+          "stuetzt": "Frist, eindeutige Erklärung, keine Begründung, Absendung genügt"
+        },
+        {
+          "fundstelle": "§ 356 BGB",
+          "url": "https://www.gesetze-im-internet.de/bgb/__356.html",
+          "stuetzt": "Fristbeginn bei Waren, Belehrung"
+        },
+        {
+          "fundstelle": "§ 312g BGB",
+          "url": "https://www.gesetze-im-internet.de/bgb/__312g.html",
+          "stuetzt": "Wann das Widerrufsrecht besteht, Ausnahmen"
+        }
+      ],
+      "pruefstand": "zu_pruefen",
+      "geprueft": "2026-12-30",
+      "anmerkung": "Quellen am 30.12.2026 nur als Zusammenfassung gelesen, nicht im Wortlaut verglichen. Vor der Freigabe jede Quelle im Wortlaut abrufen und jede Aussage in form, frist und versand daran prüfen."
+    },
+    {
+      "id": "de-kuendigung-abo",
+      "land": "DE",
+      "sprache": "de",
+      "titel": "Kündigung eines laufenden Vertrags (Handy, Internet, Fitnessstudio, Abo)",
+      "anliegen": [
+        "kündigung",
+        "vertrag kündigen",
+        "handyvertrag",
+        "internet",
+        "fitnessstudio",
+        "abo"
+      ],
+      "fuer_wen": "Verbraucher mit einem laufenden Vertrag über Waren oder Dienstleistungen",
+      "nicht_fuer": [
+        "Mietverträge über Wohnraum (de-kuendigung-mietwohnung)",
+        "Arbeitsverträge",
+        "Versicherungen",
+        "fristlose Kündigung aus wichtigem Grund"
+      ],
+      "form": "In der Regel genügt Textform, z. B. E-Mail: Vorformulierte Klauseln dürfen bei Verträgen ohne notarielle Beurkundung keine strengere Form als die Textform verlangen.",
+      "frist": "Es gilt der Vertrag. Grenzen für vorformulierte Klauseln: höchstens ein Monat Kündigungsfrist zum Ende der ersten Laufzeit; stillschweigende Verlängerung nur auf unbestimmte Zeit und dann jederzeit mit höchstens einem Monat Frist kündbar. Ältere Verträge gesondert prüfen.",
+      "versand": [
+        "Bei online abschließbaren Verträgen: Kündigungsschaltfläche auf der Website des Anbieters",
+        "sonst E-Mail an die Adresse aus Vertrag oder Impressum",
+        "Bestätigung mit Datum und Uhrzeit aufbewahren"
+      ],
+      "mensch_noetig": "Freigabe durch den Vertragsinhaber",
+      "vorher_klaeren": [
+        "Ende der Laufzeit und Kündigungsfrist im Vertrag",
+        "Soll eine Rufnummer mitgenommen werden?"
+      ],
+      "felder": [
+        {
+          "name": "absender_name",
+          "bedeutung": "Vollständiger Name der erklärenden Person",
+          "pflicht": true
+        },
+        {
+          "name": "absender_anschrift",
+          "bedeutung": "Anschrift der erklärenden Person",
+          "pflicht": true
+        },
+        {
+          "name": "empfaenger_name",
+          "bedeutung": "Vertragspartner laut Vertrag oder Impressum",
+          "pflicht": true
+        },
+        {
+          "name": "empfaenger_anschrift",
+          "bedeutung": "Anschrift oder E-Mail-Adresse des Vertragspartners",
+          "pflicht": true
+        },
+        {
+          "name": "ort_datum",
+          "bedeutung": "Ort und Datum der Erklärung",
+          "pflicht": true
+        },
+        {
+          "name": "vertrag",
+          "bedeutung": "Art des Vertrags",
+          "pflicht": true
+        },
+        {
+          "name": "kundennummer",
+          "bedeutung": "Kunden- oder Vertragsnummer",
+          "pflicht": true
+        }
+      ],
+      "text": "{absender_name}\n{absender_anschrift}\n\nAn\n{empfaenger_name}\n{empfaenger_anschrift}\n\n{ort_datum}\n\nKündigung: {vertrag}, Nummer {kundennummer}\n\nGuten Tag,\n\nich kündige den oben genannten Vertrag ordentlich zum nächstmöglichen Zeitpunkt.\n\nBitte bestätigen Sie mir die Kündigung und nennen Sie mir das Datum, zu dem der Vertrag endet.\n\nMit freundlichen Grüßen\n{absender_name}",
+      "quellen": [
+        {
+          "fundstelle": "§ 309 BGB",
+          "url": "https://www.gesetze-im-internet.de/bgb/__309.html",
+          "stuetzt": "Nr. 9: Laufzeit, Verlängerung, Frist; Nr. 13: keine strengere Form als Textform"
+        },
+        {
+          "fundstelle": "§ 312k BGB",
+          "url": "https://www.gesetze-im-internet.de/bgb/__312k.html",
+          "stuetzt": "Kündigungsschaltfläche, Bestätigung, frühestmöglicher Zeitpunkt"
+        }
+      ],
+      "pruefstand": "zu_pruefen",
+      "geprueft": "2026-12-30",
+      "anmerkung": "Quellen am 30.12.2026 nur als Zusammenfassung gelesen, nicht im Wortlaut verglichen. Vor der Freigabe jede Quelle im Wortlaut abrufen und jede Aussage in form, frist und versand daran prüfen."
+    },
+    {
+      "id": "de-kuendigung-mietwohnung",
+      "land": "DE",
+      "sprache": "de",
+      "titel": "Kündigung der Mietwohnung durch den Mieter",
+      "anliegen": [
+        "kündigung",
+        "wohnung kündigen",
+        "mietvertrag",
+        "auszug"
+      ],
+      "fuer_wen": "Mieter von Wohnraum mit unbefristetem Mietvertrag",
+      "nicht_fuer": [
+        "Kündigung durch den Vermieter",
+        "befristete Mietverträge oder vereinbarter Kündigungsverzicht",
+        "fristlose Kündigung",
+        "Geschäftsräume"
+      ],
+      "form": "Schriftform: eigenhändige Unterschrift auf Papier (oder qualifizierte elektronische Signatur). Eine einfache E-Mail, ein Fax oder ein Messenger genügt nicht. Alle Mieter aus dem Vertrag müssen unterschreiben.",
+      "frist": "Spätestens am dritten Werktag eines Monats zum Ablauf des übernächsten Monats; der Zugang beim Vermieter zählt. Abweichungen zum Nachteil des Mieters sind unwirksam.",
+      "versand": [
+        "Ausdrucken und von allen Mietern unterschreiben lassen",
+        "per Bote mit Zeugen oder per Einschreiben zustellen",
+        "Zustellnachweis und Kopie aufbewahren"
+      ],
+      "mensch_noetig": "Ja: Unterschrift aller Mieter. Ein Agent darf dieses Schreiben vorbereiten, aber nicht selbst wirksam per E-Mail abgeben.",
+      "vorher_klaeren": [
+        "Wer steht als Mieter im Vertrag?",
+        "Gibt es eine Befristung oder einen Kündigungsverzicht?"
+      ],
+      "felder": [
+        {
+          "name": "absender_name",
+          "bedeutung": "Vollständiger Name der erklärenden Person",
+          "pflicht": true
+        },
+        {
+          "name": "absender_anschrift",
+          "bedeutung": "Anschrift der erklärenden Person",
+          "pflicht": true
+        },
+        {
+          "name": "empfaenger_name",
+          "bedeutung": "Vertragspartner laut Vertrag oder Impressum",
+          "pflicht": true
+        },
+        {
+          "name": "empfaenger_anschrift",
+          "bedeutung": "Anschrift oder E-Mail-Adresse des Vertragspartners",
+          "pflicht": true
+        },
+        {
+          "name": "ort_datum",
+          "bedeutung": "Ort und Datum der Erklärung",
+          "pflicht": true
+        },
+        {
+          "name": "wohnung",
+          "bedeutung": "Anschrift und Lage der Wohnung",
+          "pflicht": true
+        },
+        {
+          "name": "mietvertrag_datum",
+          "bedeutung": "Datum des Mietvertrags",
+          "pflicht": true
+        },
+        {
+          "name": "vertragsende",
+          "bedeutung": "Gewünschtes Ende, passend zur Frist",
+          "pflicht": true
+        },
+        {
+          "name": "unterschriften",
+          "bedeutung": "Namen aller Mieter, je mit Platz für die Unterschrift",
+          "pflicht": true
+        }
+      ],
+      "text": "{absender_name}\n{absender_anschrift}\n\nAn\n{empfaenger_name}\n{empfaenger_anschrift}\n\n{ort_datum}\n\nKündigung des Mietvertrags vom {mietvertrag_datum}\n\nGuten Tag,\n\nhiermit kündige ich, bei mehreren Mietern kündigen wir gemeinsam, das Mietverhältnis über die Wohnung {wohnung} ordentlich zum {vertragsende}, hilfsweise zum nächstmöglichen Zeitpunkt.\n\nBitte bestätigen Sie den Eingang und das Vertragsende schriftlich und schlagen Sie einen Termin für die Wohnungsübergabe vor.\n\nMit freundlichen Grüßen\n\n{unterschriften}",
+      "quellen": [
+        {
+          "fundstelle": "§ 568 BGB",
+          "url": "https://www.gesetze-im-internet.de/bgb/__568.html",
+          "stuetzt": "Schriftform der Kündigung"
+        },
+        {
+          "fundstelle": "§ 126 BGB",
+          "url": "https://www.gesetze-im-internet.de/bgb/__126.html",
+          "stuetzt": "Eigenhändige Unterschrift, elektronische Form"
+        },
+        {
+          "fundstelle": "§ 573c BGB",
+          "url": "https://www.gesetze-im-internet.de/bgb/__573c.html",
+          "stuetzt": "Kündigungsfrist"
+        }
+      ],
+      "pruefstand": "zu_pruefen",
+      "geprueft": "2026-12-30",
+      "anmerkung": "Quellen am 30.12.2026 nur als Zusammenfassung gelesen, nicht im Wortlaut verglichen. Vor der Freigabe jede Quelle im Wortlaut abrufen und jede Aussage in form, frist und versand daran prüfen."
+    }
+  ]
+}

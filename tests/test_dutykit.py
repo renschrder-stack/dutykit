@@ -511,3 +511,93 @@ def test_quellen_haben_quelle_abrufdatum_und_pruefsumme():
             assert "kommerziell" in t["nutzung"] and "nicht kommerziell" not in t["nutzung"], t["id"]
             datei = wurzel / "quellen" / t["datei_im_repo"]
             assert hashlib.sha256(datei.read_bytes()).hexdigest() == t["sha256"]
+
+
+def test_vorlagen_datei_ist_gueltig():
+    import vorlagen_pruefen
+    assert vorlagen_pruefen.pruefen() == []
+
+
+def _vorlage():
+    q = {"fundstelle": "§ 355 BGB", "url": "https://www.gesetze-im-internet.de/bgb/__355.html", "stuetzt": "Frist"}
+    return {"id": "de-widerruf-kauf", "land": "DE", "sprache": "de", "titel": "Widerruf", "anliegen": ["widerruf", "kauf"],
+            "fuer_wen": "Verbraucher", "nicht_fuer": ["Ladenkauf"], "form": "eindeutig", "frist": "14 Tage", "versand": ["E-Mail"],
+            "mensch_noetig": "Freigabe", "vorher_klaeren": ["Wann geliefert?"], "text": "Bestellung {bestellnummer}",
+            "felder": [{"name": "bestellnummer", "bedeutung": "Nummer", "pflicht": True}], "quellen": [q],
+            "pruefstand": "zu_pruefen", "geprueft": "2026-12-30", "anmerkung": "offen"}
+
+
+def _freigabe(tmp_path, monkeypatch, entwuerfe, vorlagen=()):
+    import freigabe as f
+    for n in ("ENTWUERFE", "VORLAGEN", "TESTFAELLE", "STOPP", "FEHLERBUCH"):
+        monkeypatch.setattr(f, n, tmp_path / n)
+    (tmp_path / "ENTWUERFE").write_text(json.dumps({"entwuerfe": entwuerfe}))
+    (tmp_path / "VORLAGEN").write_text(json.dumps({"vorlagen": list(vorlagen)}))
+    (tmp_path / "FEHLERBUCH").write_text("")
+    return f
+
+
+def test_freigabe_braucht_wortlaut(tmp_path, monkeypatch):
+    f = _freigabe(tmp_path, monkeypatch, [_vorlage()])
+
+    def gesperrt(q):
+        raise OSError("nicht erreichbar")
+    assert f.freigeben("de-widerruf-kauf", gesperrt)[0] is False and f.lies(f.VORLAGEN)["vorlagen"] == []
+    assert f.freigeben("de-widerruf-kauf", lambda q: "a" * 64)[0] is True
+    v = f.lies(f.VORLAGEN)["vorlagen"][0]
+    assert v["pruefstand"] == "belegt" and v["quellen"][0]["sha256"] == "a" * 64 and "anmerkung" not in v
+    assert f.lies(f.ENTWUERFE)["entwuerfe"] == []
+
+
+def test_uebersehener_testfall_stoppt_alle_freigaben(tmp_path, monkeypatch):
+    f = _freigabe(tmp_path, monkeypatch, [_vorlage(), _vorlage() | {"id": "de-zwei"}])
+    f.testfall("de-widerruf-kauf")
+    assert f.freigeben("de-widerruf-kauf", lambda q: "a" * 64)[0] is False
+    assert f.STOPP.exists() and f.lies(f.VORLAGEN)["vorlagen"] == []
+    assert f.freigeben("de-zwei", lambda q: "a" * 64)[0] is False
+
+
+def test_erkannter_testfall_verschwindet(tmp_path, monkeypatch):
+    f = _freigabe(tmp_path, monkeypatch, [_vorlage()])
+    f.testfall("de-widerruf-kauf")
+    f.ablehnen("de-widerruf-kauf", "Frist falsch")
+    assert not f.STOPP.exists() and f.lies(f.ENTWUERFE)["entwuerfe"] == [] and "Testfall erkannt" in f.FEHLERBUCH.read_text()
+
+
+def test_zweimal_abgelehnt_geht_an_inhaber(tmp_path, monkeypatch):
+    f = _freigabe(tmp_path, monkeypatch, [_vorlage()])
+    f.ablehnen("de-widerruf-kauf", "Frist fehlt")
+    assert f.lies(f.ENTWUERFE)["entwuerfe"][0]["pruefstand"] == "abgelehnt"
+    assert f.freigeben("de-widerruf-kauf", lambda q: "a" * 64)[0] is False
+    f.ablehnen("de-widerruf-kauf", "Frist fehlt noch")
+    assert f.lies(f.ENTWUERFE)["entwuerfe"][0]["pruefstand"] == "inhaber"
+
+
+def test_geaenderte_quelle_sperrt_vorlage(tmp_path, monkeypatch):
+    v = _vorlage() | {"pruefstand": "belegt"}
+    v["quellen"][0]["sha256"] = "a" * 64
+    f = _freigabe(tmp_path, monkeypatch, [], [v])
+
+    def aus(q):
+        raise OSError("weg")
+    assert f.abgleich(aus)["nicht_pruefbar"] and f.lies(f.VORLAGEN)["vorlagen"][0]["pruefstand"] == "belegt"
+    assert f.abgleich(lambda q: "b" * 64)["gesperrt"] == ["de-widerruf-kauf"]
+    assert f.lies(f.VORLAGEN)["vorlagen"][0]["pruefstand"] == "gesperrt"
+
+
+def test_vorlagen_nur_belegte_werden_ausgeliefert(monkeypatch):
+    from datetime import date
+    import vorlagen_pruefen
+    offen = _vorlage() | {"pruefstand": "zu_pruefen"}
+    monkeypatch.setattr(s, "VORLAGEN", [offen])
+    assert s.vorlagen_suchen("widerruf")["treffer"] == [] and s.vorlagen_suchen()["gesperrt"] == 1
+    assert "fehler" in s.vorlage_holen("de-widerruf-kauf")
+    belegt = offen | {"pruefstand": "belegt", "geprueft": date.today().isoformat()}
+    monkeypatch.setattr(s, "VORLAGEN", [belegt])
+    assert [t["id"] for t in s.vorlagen_suchen("Kauf widerrufen", "de")["treffer"]] == ["de-widerruf-kauf"]
+    assert s.vorlagen_suchen("widerruf", "LU")["treffer"] == [] and s.vorlagen_suchen("steuererklärung")["treffer"] == []
+    assert "{bestellnummer}" in s.vorlage_holen("DE-Widerruf-Kauf")["text"]
+    monkeypatch.setattr(s, "VORLAGEN", [belegt | {"geprueft": "2020-01-01"}])  # veraltet: nicht mehr ausliefern
+    assert "fehler" in s.vorlage_holen("de-widerruf-kauf")
+    ohne = belegt | {"quellen": [{k: v for k, v in q.items() if k != "sha256"} for q in belegt["quellen"]]}
+    assert any("Prüfsumme" in f for f in vorlagen_pruefen.pruefen([ohne]))
