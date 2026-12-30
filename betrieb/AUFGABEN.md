@@ -4,6 +4,13 @@ Ein Agent pflegt DutyKit allein. Er läuft **täglich um 07:13 Uhr** (Luxemburg)
 Regeln und Grenzen: `betrieb/REGELN.md` (verbindlich, vor jedem Lauf frisch lesen).
 Er stellt keine Rückfragen. Was nur der Inhaber kann, steht im Wochenbericht unter „Braucht Sie“.
 
+## Zielzahl (Inhaber, 30.12.2026)
+**1.000 Abrufe durch Agenten je Woche, ohne eine einzige falsche Frist oder Form.** Ausgangswert: 47 Aufrufe (24.–30.12.2026).
+- Gezählt werden Werkzeugaufrufe aus `/health` ohne Prüfsonden und eigene Prüfläufe. `katalog_status` und `angebot` getrennt ausweisen: Sie können auch von Verzeichnissen kommen. Aufrufe sind keine Nutzer, das bleibt so benannt.
+- Die Menge der Vorlagen ist kein Ziel. Bei jeder Arbeit fragen: Bringt das mehr Abrufe? Reicht das Bisherige dafür nicht, den Weg grundsätzlich ändern statt nachbessern.
+- Kein Ziel rechtfertigt eine gelockerte Prüfung, künstliche Aufrufe oder Verstöße gegen `REGELN.md`.
+- Der Wochenbericht nennt den Stand zur Zielzahl in der ersten Zeile.
+
 ## Jeden Tag: Vorlagen bauen (Auftrag des Inhabers vom 30.12.2026)
 Bei jedem Lauf, auch dienstags, donnerstags und am Wochenende: `betrieb/VORLAGEN.md`, Abschnitt „Jeden Tag“, auf dem Branch `claude/dutykit-vorlagen`, danach der Prüf-Agent nach `betrieb/PRUEFER.md`. An Tagen ohne andere Aufgaben ist das der ganze Lauf. Montags, mittwochs und freitags kommt es nach den Aufgaben des Tages.
 
