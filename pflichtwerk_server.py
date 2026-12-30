@@ -221,7 +221,14 @@ Args:
 Returns: `bestanden` (true only if nothing is missing), `fehlende_angaben` (list of missing fields in words),
 `grundlage`, `quelle`, `nicht_geprueft` (what this check does not cover) and `nachweis` (audit receipt)."""
     if land.upper() != "DE":
-        return {"fehler": "Rechnungsprüfung bisher nur für DE"}
+        antwort = {"fehler": "Rechnungsprüfung bisher nur für DE",
+                   "naechster_schritt": f"pflichten(land='{land.upper()}', taetigkeit='rechnung') nennt die "
+                                        "Rechnungspflichten dieses Landes mit Quelle."}
+        if land.upper() == "LU":
+            antwort["hinweis"] = ("Kleinunternehmer in Luxemburg (Franchise, Art. 57bis Loi TVA): Rechnung ohne TVA mit dem "
+                                  "Vermerk „TVA non applicable – Article 57bis de la loi modifiée du 12 février 1979“. "
+                                  "https://dutykit.dev/blog/luxembourg-vat-franchise-invoice.html")
+        return antwort
     brutto = rechnung.get("brutto")
     klein = isinstance(brutto, (int, float)) and not isinstance(brutto, bool) and 0 < brutto <= 250
     felder = {f: DE_RECHNUNGSFELDER[f] for f in DE_KLEINBETRAG_FELDER} if klein else DE_RECHNUNGSFELDER
