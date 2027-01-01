@@ -56,12 +56,16 @@ Abgerufen am 01.01.2027, 06:14 UTC.
 Lauf vom 01.01.2027:
 - Server geprüft: Startseite, `/health`, `tools/list` (7 Werkzeuge), `katalog_status`, `pflichten`, `rechnung_vorpruefen` ohne Fehler.
 - Backlog: neuer Eintrag `lu-rechnung` (Pflichtangaben auf Rechnungen in Luxemburg, Art. 63 Abs. 8 und 10 Loi TVA), am koordinierten Text der Steuerverwaltung geprüft. Katalog jetzt 27 Einträge.
-- Vorlagenbau: siehe Pull Request auf `claude/dutykit-vorlagen` (eigener Abschnitt unten).
+- Vorlagenbau (Branch `claude/dutykit-vorlagen`): neuer Entwurf `de-auskunft-dsgvo` (Auskunft nach Art. 15 DSGVO), Art. 12 und 15 im Wortlaut gelesen, `zu_pruefen`.
+- Prüf-Agent (eigener Agent, frischer Kontext): 0 freigegeben, 0 abgelehnt, 3 nicht prüfbar (`de-widerruf-kauf`, `de-kuendigung-abo`, `de-kuendigung-mietwohnung`). Grund: BGB-Quellen bei gesetze-im-internet.de nicht abrufbar, das Bundesportal führt das BGB nicht. `de-auskunft-dsgvo` kam wegen der Obergrenze von 3 je Lauf nicht dran.
+- Aus dem Prüflauf: `eu-dsgvo-information` um Vertreter, Weiterverarbeitung (Abs. 3) und Ausnahme (Abs. 4) ergänzt, am Wortlaut geprüft.
+- Veröffentlichte Vorlagen: 0. Verbrauch: nicht messbar (Skill `explain-usage` nicht verfügbar).
 
 ## Nicht geschafft
 - Lauf vom 31.12.: Die tägliche Vorlagenaufgabe (Auftrag vom 30.12.) wurde nicht ausgeführt. Grund: Der Lauf las `AUFGABEN.md` aus dem lokalen Stand statt frisch von `origin/main` und hielt den Donnerstag für einen Tag ohne Aufgaben.
 - Prüfsumme § 14 UStG neu setzen: weiter nicht möglich, gesetze-im-internet.de von hier nicht erreichbar.
 - Einreichung: keine. Keinen weiteren kostenlosen Weg ohne fremdes Repository gefunden.
+- Vorlagen: keine Freigabe möglich, solange gesetze-im-internet.de von hier nicht erreichbar ist. Drei der vier Entwürfe stützen sich auf das BGB.
 - Frankreich und Belgien: nicht erneut geprüft.
 
 ## Braucht Sie

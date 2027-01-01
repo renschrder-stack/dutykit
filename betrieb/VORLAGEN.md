@@ -37,9 +37,9 @@ Am Ende jedes Laufs den Skill `explain-usage` aufrufen und die gelieferten Zahle
 Vier Wochen nach dem Livegang: Abrufe von `vorlagen_suchen` und `vorlage_holen` je Vorlage-Thema aus `/health` in den Wochenbericht, mit einem Satz, ob sich weiterer Ausbau lohnt.
 
 ## Warteschlange
-Freizuprüfen: de-widerruf-kauf, de-kuendigung-abo, de-kuendigung-mietwohnung.
+Freizuprüfen: de-widerruf-kauf, de-kuendigung-abo, de-kuendigung-mietwohnung, de-auskunft-dsgvo (Stand 01.01.2027: alle vier `zu_pruefen`; die drei BGB-Entwürfe am 01.01. nicht prüfbar, weil gesetze-im-internet.de nicht erreichbar war).
 
-Deutschland: Mangel reklamieren (Nacherfüllung) · Kaution zurückfordern · Mietmangel anzeigen · Belege zur Nebenkostenabrechnung verlangen · Arbeitsvertrag selbst kündigen · Arbeitszeugnis verlangen · Zwischenzeugnis · Elternzeit anmelden · Teilzeit beantragen · Datenauskunft (Art. 15 DSGVO) · Datenlöschung (Art. 17) · Werbewiderspruch (Art. 21) · Rechnung mahnen · Lieferverzug, Frist setzen · Versicherung kündigen · Beitragserhöhung, Sonderkündigung · Bankkonto kündigen · Lastschrift widerrufen · Vollmacht für einen Vorgang · Untervermietung erfragen
+Deutschland: Mangel reklamieren (Nacherfüllung) · Kaution zurückfordern · Mietmangel anzeigen · Belege zur Nebenkostenabrechnung verlangen · Arbeitsvertrag selbst kündigen · Arbeitszeugnis verlangen · Zwischenzeugnis · Elternzeit anmelden · Teilzeit beantragen · Datenlöschung (Art. 17) · Werbewiderspruch (Art. 21) · Rechnung mahnen · Lieferverzug, Frist setzen · Versicherung kündigen · Beitragserhöhung, Sonderkündigung · Bankkonto kündigen · Lastschrift widerrufen · Vollmacht für einen Vorgang · Untervermietung erfragen
 
 Luxemburg (deutsch und französisch): Kauf widerrufen · Handy- oder Internetvertrag kündigen · Mietwohnung kündigen · Kaution zurückfordern · Arbeitsvertrag selbst kündigen (amtliches Muster prüfen und verlinken) · Arbeitszeugnis verlangen · Congé parental beantragen (amtliches Formular verlinken) · Datenauskunft · Rechnung mahnen · Versicherung kündigen
 
