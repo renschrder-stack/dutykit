@@ -3,6 +3,7 @@
 Öffentlich geführt, damit nachvollziehbar ist, wann und warum sich Aussagen geändert haben. Neueste zuerst.
 
 ## 2027-01-01
+- **Präzisierung `eu-dsgvo-information`:** Art. 13 DSGVO am Wortlaut (über Cellar) geprüft, Prüfsumme unverändert. Ergänzt: Vertreter des Verantwortlichen (Abs. 1 lit. a), Information vor Weiterverarbeitung zu einem anderen Zweck (Abs. 3), Ausnahme, wenn die Person die Informationen schon hat (Abs. 4). Hinweis kam aus dem Prüflauf der Vorlagen.
 - **Neu `lu-rechnung`:** Pflichtangaben auf Rechnungen in Luxemburg nach Art. 63 Abs. 8 Loi TVA, dazu die vereinfachte Rechnung nach Abs. 10 (unter anderem bis 100 € und für Unternehmer in der Franchise). Geprüft am koordinierten Text der Steuerverwaltung (Stand 01.01.2025, Abzug nach `quellen/quellen.json`, Prüfsumme unverändert seit 25.12.2026). Nicht verbindliche Fassung; Änderungen nach dem 20.12.2024 sind nicht geprüft. Der Katalog hat jetzt 27 Einträge.
 
 ## 2026-12-29

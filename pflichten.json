@@ -49,11 +49,11 @@
         "online_handel",
         "datenschutz"
       ],
-      "pflicht": "Bei Erhebung personenbezogener Daten bei der betroffenen Person zum Zeitpunkt der Erhebung mitteilen: Verantwortlicher, ggf. Datenschutzbeauftragter, Zwecke und Rechtsgrundlage, berechtigte Interessen, Empfänger, Drittlandübermittlung, plus die weiteren Angaben nach Abs. 2.",
-      "grundlage": "Art. 13 DSGVO (VO (EU) 2016/679)",
+      "pflicht": "Bei Erhebung personenbezogener Daten bei der betroffenen Person zum Zeitpunkt der Erhebung mitteilen: Name und Kontaktdaten des Verantwortlichen und ggf. seines Vertreters, ggf. Kontaktdaten des Datenschutzbeauftragten, Zwecke und Rechtsgrundlage, berechtigte Interessen, Empfänger, Drittlandübermittlung, plus die weiteren Angaben nach Abs. 2. Vor einer Weiterverarbeitung für einen anderen Zweck über diesen Zweck und die Angaben nach Abs. 2 informieren (Abs. 3). Entfällt, soweit die Person die Informationen bereits hat (Abs. 4).",
+      "grundlage": "Art. 13 Abs. 1–4 DSGVO (VO (EU) 2016/679)",
       "quelle": "https://eur-lex.europa.eu/eli/reg/2016/679/oj",
       "pruefstand": "belegt",
-      "geprueft": "2026-11-08",
+      "geprueft": "2027-01-01",
       "pruefquellen": [
         {
           "url": "https://eur-lex.europa.eu/legal-content/DE/TXT/HTML/?uri=CELEX:32016R0679",
