@@ -277,6 +277,82 @@
       "pruefstand": "zu_pruefen",
       "geprueft": "2026-12-30",
       "anmerkung": "Quellen am 30.12.2026 nur als Zusammenfassung gelesen, nicht im Wortlaut verglichen. Vor der Freigabe jede Quelle im Wortlaut abrufen und jede Aussage in form, frist und versand daran prüfen."
+    },
+    {
+      "id": "de-auskunft-dsgvo",
+      "land": "DE",
+      "sprache": "de",
+      "titel": "Auskunft über die eigenen personenbezogenen Daten verlangen (Art. 15 DSGVO)",
+      "anliegen": [
+        "datenauskunft",
+        "auskunft dsgvo",
+        "welche daten",
+        "kopie meiner daten",
+        "art 15"
+      ],
+      "fuer_wen": "Personen, deren personenbezogene Daten ein Unternehmen, ein Verein oder eine andere Stelle verarbeitet",
+      "nicht_fuer": [
+        "Auskunft über Daten anderer Personen"
+      ],
+      "form": "Keine besondere Form. Der Antrag kann elektronisch gestellt werden; dann soll die Antwort nach Möglichkeit ebenfalls elektronisch kommen. Eine Begründung ist nicht nötig.",
+      "frist": "Der Verantwortliche antwortet unverzüglich, spätestens innerhalb eines Monats nach Eingang. Verlängerung um weitere zwei Monate ist möglich, wenn Umfang oder Zahl der Anträge es erfordern; darüber muss er innerhalb eines Monats mit Gründen unterrichten.",
+      "versand": [
+        "E-Mail an die in der Datenschutzerklärung genannte Adresse oder Brief an den Verantwortlichen",
+        "Datum und Text des Antrags aufbewahren"
+      ],
+      "mensch_noetig": "Freigabe durch die betroffene Person. Der Verantwortliche darf bei begründeten Zweifeln zusätzliche Angaben zur Identität verlangen.",
+      "vorher_klaeren": [
+        "Wer ist der Verantwortliche (Name und Anschrift laut Impressum oder Datenschutzerklärung)?",
+        "Unter welchen Angaben ist die Person dort bekannt (E-Mail-Adresse, Kundennummer)?"
+      ],
+      "felder": [
+        {
+          "name": "absender_name",
+          "bedeutung": "Vollständiger Name der betroffenen Person",
+          "pflicht": true
+        },
+        {
+          "name": "absender_anschrift",
+          "bedeutung": "Anschrift der betroffenen Person",
+          "pflicht": true
+        },
+        {
+          "name": "empfaenger_name",
+          "bedeutung": "Verantwortlicher laut Impressum oder Datenschutzerklärung",
+          "pflicht": true
+        },
+        {
+          "name": "empfaenger_anschrift",
+          "bedeutung": "Anschrift oder Datenschutz-E-Mail-Adresse des Verantwortlichen",
+          "pflicht": true
+        },
+        {
+          "name": "ort_datum",
+          "bedeutung": "Ort und Datum des Antrags",
+          "pflicht": true
+        },
+        {
+          "name": "kennung",
+          "bedeutung": "Angaben, unter denen die Person dort bekannt ist, z. B. E-Mail-Adresse oder Kundennummer",
+          "pflicht": true
+        }
+      ],
+      "text": "{absender_name}\n{absender_anschrift}\n\nAn\n{empfaenger_name}\n{empfaenger_anschrift}\n\n{ort_datum}\n\nAuskunft nach Art. 15 DSGVO\n\nGuten Tag,\n\nbitte teilen Sie mir mit, ob Sie personenbezogene Daten über mich verarbeiten. Bei Ihnen bin ich unter folgenden Angaben bekannt: {kennung}.\n\nFalls ja, bitte ich um Auskunft über diese Daten und um eine Kopie. Bitte nennen Sie mir außerdem die Zwecke der Verarbeitung, die Kategorien der Daten, die Empfänger oder Kategorien von Empfängern, die geplante Speicherdauer oder die Kriterien dafür, die Herkunft der Daten, soweit Sie sie nicht bei mir erhoben haben, und ob eine automatisierte Entscheidungsfindung einschließlich Profiling stattfindet.\n\nBitte antworten Sie innerhalb eines Monats nach Eingang dieses Schreibens (Art. 12 Abs. 3 DSGVO).\n\nMit freundlichen Grüßen\n{absender_name}",
+      "quellen": [
+        {
+          "fundstelle": "Art. 15 DSGVO (VO (EU) 2016/679)",
+          "url": "https://eur-lex.europa.eu/legal-content/DE/TXT/HTML/?uri=CELEX:32016R0679",
+          "stuetzt": "Recht auf Bestätigung, Auskunft, Inhalt der Auskunft, Kopie, elektronisches Format"
+        },
+        {
+          "fundstelle": "Art. 12 Abs. 3, 5 und 6 DSGVO (VO (EU) 2016/679)",
+          "url": "https://eur-lex.europa.eu/legal-content/DE/TXT/HTML/?uri=CELEX:32016R0679",
+          "stuetzt": "Frist ein Monat, Verlängerung um zwei Monate, elektronische Antwort, unentgeltlich, Identitätsnachweis bei Zweifeln"
+        }
+      ],
+      "pruefstand": "zu_pruefen",
+      "geprueft": "2027-01-01",
+      "anmerkung": "Art. 12 und 15 DSGVO am 01.01.2027 im Wortlaut gelesen (Urfassung, abgerufen über Cellar, das EUR-Lex-Adressen automatisch nutzt). Nicht gelesen: Einschränkungen des Auskunftsrechts nach § 34 BDSG, weil gesetze-im-internet.de von hier nicht erreichbar war. Vor der Freigabe prüfen, ob diese Einschränkungen in nicht_fuer oder vorher_klaeren gehören."
     }
   ]
 }
