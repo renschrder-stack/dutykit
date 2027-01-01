@@ -609,6 +609,18 @@
           "sha256": "4a8bbce5dce411b95661404a231e90d529905698b780416213b5f35661960425"
         }
       ]
+    },
+    {
+      "id": "lu-rechnung",
+      "taetigkeiten": [
+        "rechnung"
+      ],
+      "pflicht": "Pflichtangaben auf Rechnungen in Luxemburg (Art. 63 Abs. 8 Loi TVA): Ausstellungsdatum; fortlaufende Nummer, die die Rechnung einmalig kennzeichnet; TVA-Nummer des leistenden Unternehmers; TVA-Nummer des Empfängers, wenn dieser die Steuer schuldet oder bei innergemeinschaftlicher Lieferung; vollständiger Name und Anschrift beider Seiten; Menge und Art der Waren bzw. Umfang und Art der Leistung; Datum der Lieferung oder Leistung (oder der Anzahlung), wenn abweichend vom Ausstellungsdatum; Bemessungsgrundlage je Steuersatz oder Befreiung, Einzelpreis ohne Steuer sowie nicht im Preis enthaltene Rabatte; angewandter Steuersatz; zu zahlender TVA-Betrag. Je nach Fall zusätzlich: „Comptabilité de caisse“, „Autofacturation“, Verweis auf die Befreiungsvorschrift, „Autoliquidation“, Angaben zu neuen Fahrzeugen, Sonderregelungen für Reisebüros und Differenzbesteuerung, Angaben zum Fiskalvertreter. Vereinfachte Rechnung erlaubt u. a. bis 100 € einschließlich Steuer und für Unternehmer in der Franchise (Art. 63 Abs. 10).",
+      "grundlage": "Loi TVA Art. 63 Abs. 8 und 10 (koordinierter Text der Steuerverwaltung, Stand 01.01.2025)",
+      "quelle": "https://pfi.public.lu/dam-assets/pdf/tva/loi-tva-2025-01-01.pdf",
+      "pruefstand": "belegt",
+      "geprueft": "2027-01-01",
+      "anmerkung": "Geprüft am koordinierten Text der Steuerverwaltung (Abzug nach quellen/quellen.json, Abruf 25.12.2026 und 01.01.2027, gleiche Prüfsumme). Der koordinierte Text ist laut Deckblatt nicht verbindlich; verbindlich ist der Wortlaut im Journal officiel. Änderungen nach dem 20.12.2024 sind nicht geprüft. Die Mindestangaben der vereinfachten Rechnung (Art. 63 Abs. 11) sind hier nicht aufgeführt. Überwachung über die Prüfsumme der Datei in quellen/quellen.json."
     }
   ],
   "_pruefung": {

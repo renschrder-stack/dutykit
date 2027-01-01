@@ -1,6 +1,6 @@
 # DutyKit: Stand
 
-Stand: 2026-12-30. Der Agent schreibt diese Seite bei jedem Lauf neu. Kurze Sätze, keine Erklärungen.
+Stand: 2027-01-01. Der Agent schreibt diese Seite bei jedem Lauf neu. Kurze Sätze, keine Erklärungen.
 
 ## Läuft allein
 | Was | Wer | Wann |
@@ -17,6 +17,7 @@ Stand: 2026-12-30. Der Agent schreibt diese Seite bei jedem Lauf neu. Kurze Sät
 | Weiterentwickeln | Agent | freitags |
 | LinkedIn-Beitrag zu DutyKit | Auftrag „LinkedIn-Post PontoIt“ (Repo pontoit-betrieb) | donnerstags, eingeplant für 11:47 |
 | Wochenbericht mailen | Agent | montags |
+| Vorlagen bauen und prüfen lassen | Agent, Prüf-Agent | täglich |
 
 ## Läuft nicht allein
 | Was | Warum |
@@ -26,23 +27,24 @@ Stand: 2026-12-30. Der Agent schreibt diese Seite bei jedem Lauf neu. Kurze Sät
 | Alles, was Geld kostet | nur der Inhaber |
 
 ## Zahlen
-Abgerufen am 30.12.2026, 06:14 UTC.
-- Aufrufe 24.–30.12.: 45 ohne Prüfsonden. Je Werkzeug: katalog_status 15, rechnung_vorpruefen 8, ki_hinweis 5, pflichten 5, vat_pruefen 5, werbung_vorpruefen 4, angebot 3.
-- Prüfsonden: 20.
-- Unterschiedliche Aufrufer je Tag: 24.12.: 3, 25.12.: 2, 26.12.: 3, 27.12.: 2, 28.12.: 3, 29.12.: 4.
-- Seitenaufrufe 24.–30.12.: 185. Leitfaden Widerrufsbutton 70, Startseite 38, Leitfaden 30-Tage-Preis 15.
-- Klicks auf den nächsten Schritt: 33. Herkunft nach Domain: 1 (aocr.org). Kopierknopf: 0.
-- Katalog: 26 von 26 Einträgen belegt.
-- Quellenabgleich 29.12. (neuer Ablauf): 26 unverändert (6 über Cellar, 10 über das Bundesportal), 1 Abweichung geklärt (§ 14 UStG, nur Abs. 7 geändert), 10 nicht prüfbar.
-- Server: gesund. Tests: 44 bestanden.
+Abgerufen am 01.01.2027, 06:14 UTC.
+- Zielzahl 1.000 Abrufe je Woche. Stand 26.12.–01.01.: 38 ohne Prüfsonden, davon katalog_status 14 und angebot 2 (können von Verzeichnissen kommen), übrige Werkzeuge 22.
+- Je Werkzeug: katalog_status 14, rechnung_vorpruefen 7, ki_hinweis 4, pflichten 4, vat_pruefen 4, werbung_vorpruefen 3, angebot 2.
+- Prüfsonden: 19.
+- Unterschiedliche Aufrufer je Tag: 26.12.: 3, 27.12.: 2, 28.12.: 3, 29.12.: 4, 30.12.: 2, 31.12.: 2.
+- Seitenaufrufe 26.12.–01.01.: 137. Startseite 38, Leitfaden Widerrufsbutton 29, Leitfaden 30-Tage-Preis 14, neuer Leitfaden Franchise Luxemburg 1.
+- Klicks auf den nächsten Schritt: 30. Herkunft nach Domain: 0. Kopierknopf: 0.
+- Katalog: 27 von 27 Einträgen belegt.
+- Quellenabgleich: zuletzt 29.12. (26 unverändert, 1 Abweichung geklärt, 10 nicht prüfbar). Nächster am Montag.
+- Server: gesund. Tests: 51 bestanden.
 
 ## Verzeichnisse
-- Offizielle MCP-Registry: eingetragen (0.2.0), am 30.12. geprüft.
-- Glama: eingetragen, Note A, am 30.12. geprüft.
-- awesome-remote-mcp-servers (punkpeye): eingetragen, am 30.12. geprüft.
+- Offizielle MCP-Registry: eingetragen (0.2.0), am 01.01. geprüft.
+- Glama: eingetragen, Note A, am 01.01. geprüft.
+- awesome-remote-mcp-servers (punkpeye): eingetragen, am 01.01. geprüft.
 - mcpub.dev: eingetragen seit 25.12., am 30.12. geprüft.
 - MCP Harbor: gelistet, automatisch aus der Registry, am 28.12. gefunden.
-- awesome-mcp-servers: offen. Pull Request 19292; die Liste enthält den Eintrag am 30.12. nicht.
+- awesome-mcp-servers: offen. Pull Request 19292; die Liste enthält den Eintrag am 01.01. nicht.
 - awesome-remote-mcp-servers (jaw9c): abgelehnt am 16.12. Nicht erneut einreichen.
 - mcp.directory: am 23.11. eingereicht, am 21.12. nicht gefunden.
 - mcpservers.org: am 25.11. eingereicht, Sichtbarkeit nicht prüfbar.
@@ -51,17 +53,16 @@ Abgerufen am 30.12.2026, 06:14 UTC.
 - mcp.so: nicht möglich ohne Geld (39 $).
 
 ## Zuletzt erledigt
-Lauf vom 30.12.2026:
+Lauf vom 01.01.2027:
 - Server geprüft: Startseite, `/health`, `tools/list` (7 Werkzeuge), `katalog_status`, `pflichten`, `rechnung_vorpruefen` ohne Fehler.
-- Neuer Leitfaden: Franchise-Regelung Luxemburg und Rechnungsvermerk nach Art. 57bis Loi TVA, am Journal officiel geprüft (Prüfsumme unverändert). Eingetragen in Blog, Startseite, Sitemap, `llms.txt`; verlinkt vom Leitfaden zur Kleinunternehmer-Rechnung und vom Leitfaden zur Anbieterkennzeichnung.
-- Auswertung: `rechnung_vorpruefen` ist das zweithäufigste Werkzeug (8). Für andere Länder als DE nennt es jetzt den nächsten Schritt (`pflichten` für das Land) und für Luxemburg den Rechnungsvermerk der Franchise. Test erweitert.
-- Wettbewerb: `Ansvar-Systems/EU_compliance_MCP` und `AiAgentKarl/germany-mcp-server` angesehen. Keine Änderung.
-- Am 29.12. auf Wunsch des Inhabers: Quellenabgleich umgebaut (EU über Cellar, Ersatz über das Bundesportal).
+- Backlog: neuer Eintrag `lu-rechnung` (Pflichtangaben auf Rechnungen in Luxemburg, Art. 63 Abs. 8 und 10 Loi TVA), am koordinierten Text der Steuerverwaltung geprüft. Katalog jetzt 27 Einträge.
+- Vorlagenbau: siehe Pull Request auf `claude/dutykit-vorlagen` (eigener Abschnitt unten).
 
 ## Nicht geschafft
-- Prüfsumme § 14 UStG neu setzen (nur Abs. 4): nicht möglich, gesetze-im-internet.de von hier nicht erreichbar (Proxy: „tunnel closed“).
+- Lauf vom 31.12.: Die tägliche Vorlagenaufgabe (Auftrag vom 30.12.) wurde nicht ausgeführt. Grund: Der Lauf las `AUFGABEN.md` aus dem lokalen Stand statt frisch von `origin/main` und hielt den Donnerstag für einen Tag ohne Aufgaben.
+- Prüfsumme § 14 UStG neu setzen: weiter nicht möglich, gesetze-im-internet.de von hier nicht erreichbar.
 - Einreichung: keine. Keinen weiteren kostenlosen Weg ohne fremdes Repository gefunden.
-- BMF-Regel zur E-Rechnung: nicht erneut versucht.
+- Frankreich und Belgien: nicht erneut geprüft.
 
 ## Braucht Sie
 - Weiterhin offen seit KW 50: Bitte die Absätze zur Zählung auf https://dutykit.dev/datenschutz.html lesen (Aufrufer unter „Freistufe“, Klickzähler).
