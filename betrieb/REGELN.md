@@ -74,9 +74,9 @@ Ziel: Bis Januar gibt es echte Datenpunkte, an denen sich entscheiden lässt, wa
 **LinkedIn-Entscheidung:** Sobald vier Wochenberichte Tageswerte enthalten, steht im Bericht ein Satz: Muster an Donnerstag und Freitag erkennbar, ja oder nein. Bei nein schlägt der Agent vor, den DutyKit-Donnerstag im Auftrag „LinkedIn-Post PontoIt“ zurückzufahren (diesen Auftrag ändert der Inhaber, nicht der Agent).
 
 ### Wartet auf Punkt 4
-1. LU-Einträge mit gesicherter legilux-Quelle: RCS und RBE (27.11.2026) und Überwachung von Beschäftigten mit CNPD-Verfahren (04.12.2026) sind im Katalog. Rechnungsangaben: seit 25.12.2026 nicht mehr blockiert, der koordinierte Text der Loi TVA (Stand 01.01.2025) ist abrufbar; verbindlich bleibt der Wortlaut im Journal officiel.
+1. LU-Einträge mit gesicherter legilux-Quelle: RCS und RBE (27.11.2026) und Überwachung von Beschäftigten mit CNPD-Verfahren (04.12.2026) sind im Katalog. Rechnungsangaben: erledigt am 01.01.2027 (`lu-rechnung`, Art. 63 Abs. 8 und 10 Loi TVA, am koordinierten Text der Steuerverwaltung geprüft).
 2. FR und BE (Kataloglücke laut README). Stand 04.12.2026 blockiert: legifrance.gouv.fr antwortet mit HTTP 403, ejustice.just.fgov.be verlangt eine Bildabfrage. Bei jedem Freitagslauf kurz erneut prüfen.
-3. `rechnung_vorpruefen` für LU. Blockiert aus demselben Grund wie die Rechnungsangaben in Punkt 1.
+3. `rechnung_vorpruefen` für LU. Nicht mehr blockiert: Die Pflichtangaben stehen seit 01.01.2027 in `lu-rechnung`; als nächster Schritt die Prüfung nach Art. 63 Abs. 8 bauen.
 4. Stripe-Webhook für Schlüsselvergabe (nur vorbereiten, nicht aktivieren). Berührt `billing.py` (geschützter Pfad): der Pull Request dazu bleibt offen und geht über „Braucht Sie“.
 
 ## Automatische Auslieferung

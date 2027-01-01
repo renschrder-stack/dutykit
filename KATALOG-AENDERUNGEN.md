@@ -2,6 +2,9 @@
 
 Öffentlich geführt, damit nachvollziehbar ist, wann und warum sich Aussagen geändert haben. Neueste zuerst.
 
+## 2027-01-01
+- **Neu `lu-rechnung`:** Pflichtangaben auf Rechnungen in Luxemburg nach Art. 63 Abs. 8 Loi TVA, dazu die vereinfachte Rechnung nach Abs. 10 (unter anderem bis 100 € und für Unternehmer in der Franchise). Geprüft am koordinierten Text der Steuerverwaltung (Stand 01.01.2025, Abzug nach `quellen/quellen.json`, Prüfsumme unverändert seit 25.12.2026). Nicht verbindliche Fassung; Änderungen nach dem 20.12.2024 sind nicht geprüft. Der Katalog hat jetzt 27 Einträge.
+
 ## 2026-12-29
 - **Quellenabgleich umgebaut (Wunsch des Inhabers):** EUR-Lex-Quellen werden jetzt über Cellar abgerufen, die Schnittstelle des Amts für Veröffentlichungen der EU (gleicher amtlicher Text, gleiche Prüfsumme). EUR-Lex selbst sperrt automatische Abrufe nach dem ersten Aufruf. Für 11 deutsche Quellen (PAngV §§ 2, 3, 4, 11; DDG § 5; UStDV § 34a; VerpackDG §§ 6, 7, 9; BFSG §§ 1, 3) gibt es eine Ersatzprüfung im Rechtsinformationsportal des Bundes (BMJ, Testphase), jeweils nach Lesen des Portaltextes; PAngV und DDG stimmten Wort für Wort mit gesetze-im-internet.de überein.
 - **Quellenabgleich:** 26 Quellen unverändert (6 über Cellar, 10 über das Bundesportal), 1 Abweichung (geklärt, nächste Zeile), 10 nicht prüfbar (gesetze-im-internet.de von dieser Umgebung aus nicht erreichbar; der Proxy der Umgebung meldete „Tunnel geschlossen“).
