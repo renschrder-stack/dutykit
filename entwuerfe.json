@@ -5,7 +5,7 @@
       "id": "de-widerruf-kauf",
       "land": "DE",
       "sprache": "de",
-      "titel": "Widerruf eines Online- oder Haustürkaufs",
+      "titel": "Widerruf eines Online- oder Haustürkaufs von Waren",
       "anliegen": [
         "widerruf",
         "online kauf",
@@ -13,20 +13,22 @@
         "zurückgeben",
         "rücktritt"
       ],
-      "fuer_wen": "Verbraucher, die im Fernabsatz oder außerhalb von Geschäftsräumen gekauft haben",
+      "fuer_wen": "Verbraucher, die Waren im Fernabsatz oder außerhalb von Geschäftsräumen gekauft haben",
       "nicht_fuer": [
         "Käufe im Ladengeschäft",
-        "Ausnahmen des § 312g Abs. 2 BGB, z. B. Maßanfertigungen, schnell verderbliche Waren, geöffnete Hygieneartikel"
+        "Ausnahmen des § 312g Abs. 2 BGB, z. B. Maßanfertigungen, schnell verderbliche Waren, geöffnete Hygieneartikel",
+        "Dienstleistungen und digitale Inhalte ohne körperlichen Datenträger: Dort kann das Widerrufsrecht schon vorher erlöschen (§ 356 Abs. 5 und 6 BGB)"
       ],
       "form": "Keine Schriftform nötig: eine eindeutige Erklärung genügt, eine Begründung ist nicht nötig.",
-      "frist": "14 Tage. Bei Waren beginnt die Frist grundsätzlich mit dem Erhalt, sonst mit Vertragsschluss; nicht, bevor der Unternehmer über das Widerrufsrecht belehrt hat. Rechtzeitiges Absenden genügt.",
+      "frist": "14 Tage. Bei Waren beginnt die Frist grundsätzlich, sobald die Ware beim Verbraucher angekommen ist, bei getrennter Lieferung oder Teilsendungen mit der letzten Ware oder dem letzten Teil; nicht, bevor der Unternehmer über das Widerrufsrecht belehrt hat. Ohne Belehrung erlischt das Widerrufsrecht spätestens zwölf Monate und 14 Tage nach diesem Zeitpunkt (§ 356 Abs. 4 BGB). Rechtzeitiges Absenden genügt.",
       "versand": [
         "E-Mail oder Widerrufsfunktion des Shops",
         "Sendezeit und Text aufbewahren"
       ],
       "mensch_noetig": "Freigabe durch die Person, in deren Namen widerrufen wird",
       "vorher_klaeren": [
-        "Wann kam die Ware an?",
+        "Wann kam die Ware an (bei mehreren Lieferungen: die letzte)?",
+        "Hat der Händler über das Widerrufsrecht belehrt, und wann?",
         "Greift eine Ausnahme nach § 312g Abs. 2 BGB?"
       ],
       "felder": [
@@ -67,7 +69,7 @@
         },
         {
           "name": "ware",
-          "bedeutung": "Bezeichnung der Ware oder Leistung",
+          "bedeutung": "Bezeichnung der Ware",
           "pflicht": true
         }
       ],
@@ -81,17 +83,24 @@
         {
           "fundstelle": "§ 356 BGB",
           "url": "https://www.gesetze-im-internet.de/bgb/__356.html",
-          "stuetzt": "Fristbeginn bei Waren, Belehrung"
+          "stuetzt": "Fristbeginn bei Waren, Belehrung, Erlöschen nach zwölf Monaten und 14 Tagen, Sonderregeln für Dienstleistungen und digitale Inhalte"
         },
         {
           "fundstelle": "§ 312g BGB",
           "url": "https://www.gesetze-im-internet.de/bgb/__312g.html",
           "stuetzt": "Wann das Widerrufsrecht besteht, Ausnahmen"
+        },
+        {
+          "fundstelle": "§ 356a BGB",
+          "url": "https://www.gesetze-im-internet.de/bgb/__356a.html",
+          "stuetzt": "Widerrufsfunktion auf der Online-Benutzeroberfläche, Eingangsbestätigung"
         }
       ],
       "pruefstand": "zu_pruefen",
-      "geprueft": "2026-12-30",
-      "anmerkung": "Quellen am 30.12.2026 nur als Zusammenfassung gelesen, nicht im Wortlaut verglichen. Vor der Freigabe jede Quelle im Wortlaut abrufen und jede Aussage in form, frist und versand daran prüfen."
+      "geprueft": "2027-01-02",
+      "anmerkung": "Nachgebessert am 02.01.2027 nach der 1. Ablehnung: Erlöschen nach § 356 Abs. 4 ergänzt, Vorlage auf Waren beschränkt (§ 356 Abs. 5 und 6 in nicht_fuer), § 356a als Quelle für die Widerrufsfunktion. § 355 und § 356 BGB am 02.01.2027 im Wortlaut gelesen, § 356a am 21.12.2026. § 312g BGB war nicht abrufbar (gesetze-im-internet.de von hier nicht erreichbar).",
+      "ablehnungen": 1,
+      "ablehnungsgrund": "frist verschweigt § 356 Abs. 4 BGB: Das Widerrufsrecht erlischt spätestens zwölf Monate und 14 Tage nach Fristbeginn (Abs. 2 bzw. § 355 Abs. 2 S. 2), auch ohne Belehrung; 'nicht, bevor belehrt' liest sich sonst als unbefristet. Für Dienstleistungen (Feld 'ware': 'Ware oder Leistung') fehlt zudem das Erlöschen nach § 356 Abs. 5 BGB bei vollständiger Erbringung, für digitale Inhalte § 356 Abs. 6 BGB. § 312g BGB (Ausnahmen) war nicht im Wortlaut abrufbar und ist noch ungeprüft."
     },
     {
       "id": "de-kuendigung-abo",
