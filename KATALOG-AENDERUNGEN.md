@@ -2,6 +2,9 @@
 
 Öffentlich geführt, damit nachvollziehbar ist, wann und warum sich Aussagen geändert haben. Neueste zuerst.
 
+## 2027-01-02
+- **Korrektur `eu-dsgvo-verzeichnis`:** Der Eintrag nannte als Bedingung für die Ausnahme (weniger als 250 Beschäftigte), die Verarbeitung sei „nicht nur gelegentlich“. Das ist falsch herum: Die Ausnahme gilt nur, wenn die Verarbeitung **nur gelegentlich** erfolgt, kein Risiko birgt und weder besondere Datenkategorien (Art. 9 Abs. 1) noch Daten über Straftaten (Art. 10) betrifft. Die deutsche Fassung von Art. 30 Abs. 5 ist hier missverständlich; die englische und französische Fassung sind eindeutig (alle drei über Cellar gelesen). Ergänzt: Art. 10. Der Fehler stand seit 08.11.2026 im Katalog. Gefunden im Prüflauf der Vorlagen.
+
 ## 2027-01-01
 - **Präzisierung `eu-dsgvo-information`:** Art. 13 DSGVO am Wortlaut (über Cellar) geprüft, Prüfsumme unverändert. Ergänzt: Vertreter des Verantwortlichen (Abs. 1 lit. a), Information vor Weiterverarbeitung zu einem anderen Zweck (Abs. 3), Ausnahme, wenn die Person die Informationen schon hat (Abs. 4). Hinweis kam aus dem Prüflauf der Vorlagen.
 - **Neu `lu-rechnung`:** Pflichtangaben auf Rechnungen in Luxemburg nach Art. 63 Abs. 8 Loi TVA, dazu die vereinfachte Rechnung nach Abs. 10 (unter anderem bis 100 € und für Unternehmer in der Franchise). Geprüft am koordinierten Text der Steuerverwaltung (Stand 01.01.2025, Abzug nach `quellen/quellen.json`, Prüfsumme unverändert seit 25.12.2026). Nicht verbindliche Fassung; Änderungen nach dem 20.12.2024 sind nicht geprüft. Der Katalog hat jetzt 27 Einträge.

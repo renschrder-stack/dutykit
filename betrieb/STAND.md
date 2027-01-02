@@ -1,6 +1,6 @@
 # DutyKit: Stand
 
-Stand: 2027-01-01. Der Agent schreibt diese Seite bei jedem Lauf neu. Kurze Sätze, keine Erklärungen.
+Stand: 2027-01-02. Der Agent schreibt diese Seite bei jedem Lauf neu. Kurze Sätze, keine Erklärungen.
 
 ## Läuft allein
 | Was | Wer | Wann |
@@ -60,6 +60,13 @@ Lauf vom 01.01.2027:
 - Prüf-Agent (eigener Agent, frischer Kontext): 0 freigegeben, 0 abgelehnt, 3 nicht prüfbar (`de-widerruf-kauf`, `de-kuendigung-abo`, `de-kuendigung-mietwohnung`). Grund: BGB-Quellen bei gesetze-im-internet.de nicht abrufbar, das Bundesportal führt das BGB nicht. `de-auskunft-dsgvo` kam wegen der Obergrenze von 3 je Lauf nicht dran.
 - Aus dem Prüflauf: `eu-dsgvo-information` um Vertreter, Weiterverarbeitung (Abs. 3) und Ausnahme (Abs. 4) ergänzt, am Wortlaut geprüft.
 - Veröffentlichte Vorlagen: 0. Verbrauch: nicht messbar (Skill `explain-usage` nicht verfügbar).
+
+Lauf vom 02.01.2027 (nur Vorlagen):
+- Neuer Entwurf `de-loeschung-dsgvo` (Löschung nach Art. 17 DSGVO), Art. 12 und 17 im Wortlaut gelesen, `zu_pruefen`.
+- Prüf-Agent: 0 freigegeben, 1 abgelehnt (`de-widerruf-kauf`: Erlöschen nach § 356 Abs. 4 BGB fehlte, Sonderregeln für Dienstleistungen und digitale Inhalte fehlten), 2 nicht prüfbar (BGB nicht abrufbar).
+- `de-widerruf-kauf` nach der Ablehnung am Wortlaut von § 356 BGB nachgebessert, wieder `zu_pruefen`.
+- Korrektur im Katalog: `eu-dsgvo-verzeichnis` nannte die Ausnahme für Betriebe unter 250 Beschäftigten falsch herum („nicht nur gelegentlich“). Richtig: nur bei gelegentlicher Verarbeitung. Am englischen und französischen Wortlaut bestätigt. Art. 10 ergänzt.
+- Verbrauch: nicht messbar.
 
 ## Nicht geschafft
 - Lauf vom 31.12.: Die tägliche Vorlagenaufgabe (Auftrag vom 30.12.) wurde nicht ausgeführt. Grund: Der Lauf las `AUFGABEN.md` aus dem lokalen Stand statt frisch von `origin/main` und hielt den Donnerstag für einen Tag ohne Aufgaben.
