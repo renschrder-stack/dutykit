@@ -353,6 +353,89 @@
       "pruefstand": "zu_pruefen",
       "geprueft": "2027-01-01",
       "anmerkung": "Art. 12 und 15 DSGVO am 01.01.2027 im Wortlaut gelesen (Urfassung, abgerufen über Cellar, das EUR-Lex-Adressen automatisch nutzt). Nicht gelesen: Einschränkungen des Auskunftsrechts nach § 34 BDSG, weil gesetze-im-internet.de von hier nicht erreichbar war. Vor der Freigabe prüfen, ob diese Einschränkungen in nicht_fuer oder vorher_klaeren gehören."
+    },
+    {
+      "id": "de-loeschung-dsgvo",
+      "land": "DE",
+      "sprache": "de",
+      "titel": "Löschung der eigenen personenbezogenen Daten verlangen (Art. 17 DSGVO)",
+      "anliegen": [
+        "daten löschen",
+        "löschung dsgvo",
+        "recht auf vergessenwerden",
+        "konto löschen daten",
+        "art 17"
+      ],
+      "fuer_wen": "Personen, deren personenbezogene Daten ein Unternehmen, ein Verein oder eine andere Stelle verarbeitet",
+      "nicht_fuer": [
+        "Fälle, in denen die Verarbeitung nach Art. 17 Abs. 3 DSGVO erforderlich ist, z. B. zur Erfüllung einer rechtlichen Verpflichtung wie gesetzlicher Aufbewahrungspflichten, zur Meinungs- und Informationsfreiheit oder zur Geltendmachung, Ausübung oder Verteidigung von Rechtsansprüchen",
+        "Daten anderer Personen"
+      ],
+      "form": "Keine besondere Form. Der Antrag kann elektronisch gestellt werden; dann soll die Antwort nach Möglichkeit ebenfalls elektronisch kommen. Der Grund für die Löschung muss einer der Gründe in Art. 17 Abs. 1 DSGVO sein.",
+      "frist": "Der Verantwortliche löscht unverzüglich, wenn ein Grund nach Art. 17 Abs. 1 vorliegt. Über die ergriffenen Maßnahmen informiert er unverzüglich, spätestens innerhalb eines Monats nach Eingang; Verlängerung um weitere zwei Monate ist möglich, wenn Umfang oder Zahl der Anträge es erfordern, mit Unterrichtung innerhalb eines Monats.",
+      "versand": [
+        "E-Mail an die in der Datenschutzerklärung genannte Adresse oder Brief an den Verantwortlichen",
+        "Datum und Text des Antrags aufbewahren"
+      ],
+      "mensch_noetig": "Freigabe durch die betroffene Person; sie muss den Löschgrund bestätigen. Der Verantwortliche darf bei begründeten Zweifeln zusätzliche Angaben zur Identität verlangen.",
+      "vorher_klaeren": [
+        "Welcher Grund nach Art. 17 Abs. 1 DSGVO trifft zu (Daten nicht mehr nötig, Einwilligung widerrufen, Widerspruch eingelegt, unrechtmäßige Verarbeitung, rechtliche Pflicht zur Löschung, Daten in Bezug auf angebotene Dienste der Informationsgesellschaft nach Art. 8 Abs. 1 DSGVO erhoben)?",
+        "Wer ist der Verantwortliche, und unter welchen Angaben ist die Person dort bekannt?",
+        "Muss der Verantwortliche die Daten aufbewahren, z. B. Rechnungen?"
+      ],
+      "felder": [
+        {
+          "name": "absender_name",
+          "bedeutung": "Vollständiger Name der betroffenen Person",
+          "pflicht": true
+        },
+        {
+          "name": "absender_anschrift",
+          "bedeutung": "Anschrift der betroffenen Person",
+          "pflicht": true
+        },
+        {
+          "name": "empfaenger_name",
+          "bedeutung": "Verantwortlicher laut Impressum oder Datenschutzerklärung",
+          "pflicht": true
+        },
+        {
+          "name": "empfaenger_anschrift",
+          "bedeutung": "Anschrift oder Datenschutz-E-Mail-Adresse des Verantwortlichen",
+          "pflicht": true
+        },
+        {
+          "name": "ort_datum",
+          "bedeutung": "Ort und Datum des Antrags",
+          "pflicht": true
+        },
+        {
+          "name": "kennung",
+          "bedeutung": "Angaben, unter denen die Person dort bekannt ist, z. B. E-Mail-Adresse oder Kundennummer",
+          "pflicht": true
+        },
+        {
+          "name": "loeschgrund",
+          "bedeutung": "Zutreffender Grund nach Art. 17 Abs. 1 DSGVO in eigenen Worten, z. B. „Ich widerrufe meine Einwilligung.“",
+          "pflicht": true
+        }
+      ],
+      "text": "{absender_name}\n{absender_anschrift}\n\nAn\n{empfaenger_name}\n{empfaenger_anschrift}\n\n{ort_datum}\n\nLöschung meiner Daten nach Art. 17 DSGVO\n\nGuten Tag,\n\nich verlange die Löschung aller personenbezogenen Daten, die Sie über mich verarbeiten. Bei Ihnen bin ich unter folgenden Angaben bekannt: {kennung}.\n\nGrund: {loeschgrund}\n\nSollten Sie Daten wegen einer gesetzlichen Pflicht nicht löschen dürfen, nennen Sie mir bitte, welche Daten das sind und auf welcher Grundlage Sie sie aufbewahren.\n\nBitte bestätigen Sie mir die Löschung innerhalb eines Monats nach Eingang dieses Schreibens (Art. 12 Abs. 3 DSGVO).\n\nMit freundlichen Grüßen\n{absender_name}",
+      "quellen": [
+        {
+          "fundstelle": "Art. 17 DSGVO (VO (EU) 2016/679)",
+          "url": "https://eur-lex.europa.eu/legal-content/DE/TXT/HTML/?uri=CELEX:32016R0679",
+          "stuetzt": "Recht auf Löschung, Gründe nach Abs. 1, unverzüglich, Ausnahmen nach Abs. 3"
+        },
+        {
+          "fundstelle": "Art. 12 Abs. 3 und 6 DSGVO (VO (EU) 2016/679)",
+          "url": "https://eur-lex.europa.eu/legal-content/DE/TXT/HTML/?uri=CELEX:32016R0679",
+          "stuetzt": "Frist ein Monat, Verlängerung um zwei Monate, elektronische Antwort, Identitätsnachweis bei Zweifeln"
+        }
+      ],
+      "pruefstand": "zu_pruefen",
+      "geprueft": "2027-01-02",
+      "anmerkung": "Art. 12 und 17 DSGVO am 02.01.2027 im Wortlaut gelesen (Urfassung, über Cellar). Nicht gelesen: Einschränkungen der Löschpflicht nach § 35 BDSG, weil gesetze-im-internet.de von hier nicht erreichbar war. Vor der Freigabe prüfen, ob diese Einschränkungen in nicht_fuer oder vorher_klaeren gehören."
     }
   ]
 }
